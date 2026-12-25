@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="求职星图">
+<title>曾鹏宇的求职星图</title>
+
+<meta name="description" content="大陆高校心理学相关教职与研究员岗位：星图、地图、截止日、要交的材料和官网链接。">
+<meta name="theme-color" content="#0a1020" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{
+  --bg:#f2f2f7;--card:#fff;--fill:rgba(118,118,128,.12);--fill2:rgba(118,118,128,.08);
+  --ink:#000;--ink2:rgba(60,60,67,.78);--ink3:rgba(60,60,67,.55);--sep:rgba(60,60,67,.18);
+  --accent:#0a63d6;--accentBg:rgba(10,99,214,.1);--red:#d70015;--redBg:rgba(215,0,21,.08);--warn:#a05a00;--warnBg:rgba(255,149,0,.12);--ok:#1b7f3b;
+  --bar:rgba(242,242,247,.86);--land:#e6ebf3;--shadow:0 10px 40px rgba(0,0,0,.18);
+  --r:12px;--pad:16px;
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);
+  color-scheme:light dark;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#000;--card:#1c1c1e;--fill:rgba(118,118,128,.24);--fill2:rgba(118,118,128,.16);
+  --ink:#fff;--ink2:rgba(235,235,245,.78);--ink3:rgba(235,235,245,.5);--sep:rgba(84,84,88,.6);
+  --accent:#4d9bff;--accentBg:rgba(77,155,255,.16);--red:#ff6961;--redBg:rgba(255,69,58,.14);--warn:#ffb340;--warnBg:rgba(255,159,10,.16);--ok:#4cd97b;
+  --bar:rgba(0,0,0,.84);--land:#26282e;--shadow:0 10px 40px rgba(0,0,0,.6);
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC","WenQuanYi Zen Hei",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;font-feature-settings:"palt" 0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- layout ---------- */
+.app{min-height:100vh;min-height:100dvh}
+.side{padding:0 calc(var(--pad) + var(--sr)) calc(40px + var(--sb)) calc(var(--pad) + var(--sl))}
+.detail{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;transform:translateX(100%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s linear .32s}
+.app.show .detail{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:900px){
+  .app{display:grid;grid-template-columns:minmax(360px,420px) minmax(0,1fr);height:100vh;height:100dvh}
+  .side{overflow-y:auto;border-right:1px solid var(--sep);padding-bottom:40px}
+  .detail{position:static;transform:none;visibility:visible;transition:none;z-index:auto}
+  .detail .navback{display:none}
+}
+@media(prefers-reduced-motion:reduce){.detail,.app.show .detail{transition:none}}
+
+/* ---------- list header ---------- */
+.head{padding-top:calc(var(--st) + 14px)}
+.titlerow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:.01em;margin:6px 0 2px}
+.sum{color:var(--ink2);font-size:15px;margin:0 0 12px}
+.sum b{color:var(--ink);font-weight:600}
+.sum .hot{color:var(--red)}
+.iconbtn{flex:none;min-width:44px;height:44px;border:0;background:transparent;color:var(--accent);border-radius:22px;font-size:16px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.iconbtn:hover{background:var(--fill2)}
+.iconbtn svg{width:22px;height:22px}
+.sticky{position:sticky;top:0;z-index:5;margin:0 calc(-1*(var(--pad) + var(--sr))) 0 calc(-1*(var(--pad) + var(--sl)));padding:8px calc(var(--pad) + var(--sr)) 10px calc(var(--pad) + var(--sl));background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 .5px 0 var(--sep)}
+.searchrow{display:flex;gap:8px;align-items:center}
+.search{flex:1;position:relative}
+.search svg{position:absolute;left:10px;top:50%;width:17px;height:17px;transform:translateY(-50%);color:var(--ink3);pointer-events:none}
+.search input{width:100%;height:40px;border:0;border-radius:11px;background:var(--fill);padding:0 12px 0 34px;font-size:16px;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--ink3)}
+.search input:focus-visible{outline:none;box-shadow:inset 0 0 0 1.5px var(--accent)}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.fbtn{position:relative}
+.fbtn .dot{position:absolute;top:8px;right:7px;width:8px;height:8px;border-radius:50%;background:var(--accent);display:none}
+.fbtn.on .dot{display:block}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--fill);border-radius:10px;padding:2px;margin-top:10px}
+.seg button{border:0;background:transparent;border-radius:8px;height:34px;font-size:15px;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--card);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+@media(prefers-color-scheme:dark){.seg button[aria-pressed=true]{background:#636366}}
+.net{font-size:14px;color:var(--warn);background:var(--warnBg);border-radius:10px;padding:8px 12px;margin:10px 0 0}
+.net:empty{display:none}
+.active{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.active:empty{display:none}
+.pill{border:0;background:var(--accentBg);color:var(--accent);border-radius:999px;height:30px;padding:0 10px 0 12px;font-size:14px;display:inline-flex;align-items:center;gap:4px}
+.pill span{font-size:16px;opacity:.8}
+
+/* ---------- grouped list ---------- */
+.grp{margin-top:22px}
+.grp h2{font-size:13px;font-weight:500;color:var(--ink3);text-transform:none;margin:0 0 6px 16px;letter-spacing:.02em}
+.grp h2 em{font-style:normal;color:var(--ink3)}
+.rows{background:var(--card);border-radius:var(--r);overflow:hidden;list-style:none;margin:0;padding:0}
+.rows>li+li .row{border-top:.5px solid var(--sep)}
+.rows>li+li{position:relative}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto 10px;gap:4px 12px;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:12px 14px 12px 16px;min-height:64px}
+.rows>li+li .row{border-top:0}
+.rows>li+li::before{content:"";position:absolute;left:16px;right:0;top:0;border-top:.5px solid var(--sep)}
+.row:active{background:var(--fill2)}
+@media(hover:hover){.row:hover{background:var(--fill2)}}
+.row[aria-current=true]{background:var(--accentBg)}
+.r1{font-size:16px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.r2{font-size:13px;color:var(--ink3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r3{font-size:13px;margin-top:3px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r3 .a{color:var(--accent)}.r3 .w{color:var(--warn)}.r3 .x{color:var(--red)}.r3 .g{color:var(--ok)}
+.due{text-align:right;font-size:15px;font-weight:600;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.due small{display:block;font-size:12px;font-weight:400;color:var(--ink3)}
+.due.hot{color:var(--red)}.due.near{color:var(--accent)}.due.dim{color:var(--ink3);font-weight:400}
+.chev{width:8px;height:13px;color:var(--ink3);opacity:.6}
+.row.closed .r1,.row.closed .due{color:var(--ink3)}
+.empty{text-align:center;color:var(--ink3);padding:48px 20px}
+.empty b{display:block;color:var(--ink2);font-size:17px;margin-bottom:6px}
+.empty button{margin-top:14px}
+.more{font-size:14px;color:var(--ink3);text-align:center;margin:18px 0 0}
+.more button{border:0;background:none;color:var(--accent);font-size:14px;padding:8px 4px;min-height:44px}
+.foot{font-size:13px;color:var(--ink3);margin:22px 16px 0;line-height:1.55}
+
+/* ---------- detail ---------- */
+.navbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:4px;min-height:calc(44px + var(--st));padding:var(--st) calc(8px + var(--sr)) 0 calc(4px + var(--sl));background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid transparent}
+.navbar.scrolled{border-bottom-color:var(--sep)}
+.navback{border:0;background:none;color:var(--accent);font-size:17px;height:44px;padding:0 8px;display:inline-flex;align-items:center;gap:2px}
+.navback svg{width:13px;height:21px}
+.navtitle{flex:1;font-weight:600;font-size:16px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .15s}
+.navbar.scrolled .navtitle{opacity:1}
+.navspacer{width:72px;flex:none}
+@media(min-width:900px){.navspacer{display:none}.navtitle{text-align:left;padding-left:12px}}
+.dbody{max-width:720px;margin:0 auto;padding:4px calc(var(--pad) + var(--sr)) calc(48px + var(--sb)) calc(var(--pad) + var(--sl))}
+.dhead h2{font-size:26px;line-height:1.25;font-weight:700;margin:6px 0 6px}
+.dmeta{color:var(--ink2);font-size:15px;margin:0}
+.dbig{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:14px 0 4px}
+.dbig b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.dbig b.hot{color:var(--red)}.dbig b.near{color:var(--accent)}
+.dbig span{color:var(--ink2);font-size:15px}
+.dline{font-size:15px;color:var(--ink2);margin:2px 0 0}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.badge{font-size:13px;border-radius:7px;padding:3px 8px;background:var(--fill2);color:var(--ink2)}
+.badge.a{background:var(--accentBg);color:var(--accent)}
+.badge.x{background:var(--redBg);color:var(--red)}
+.badge.w{background:var(--warnBg);color:var(--warn)}
+.badge.g{color:var(--ok)}
+.callout{border-radius:var(--r);padding:12px 14px;margin:14px 0 0;font-size:15px;line-height:1.5}
+.callout.x{background:var(--redBg);color:var(--red)}
+.callout.w{background:var(--warnBg);color:var(--warn)}
+.callout.g{background:var(--fill2);color:var(--ink2)}
+.callout b{font-weight:600}
+.sec{margin-top:28px}
+.sec>h3{font-size:13px;font-weight:500;color:var(--ink3);margin:0 0 6px 16px;letter-spacing:.02em}
+.box{background:var(--card);border-radius:var(--r);overflow:hidden}
+.item{padding:12px 16px;position:relative}
+.item+.item::before{content:"";position:absolute;left:16px;right:0;top:0;border-top:.5px solid var(--sep)}
+.kv{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;font-size:15px}
+.kv dt{color:var(--ink3)}.kv dd{margin:0;overflow-wrap:anywhere;color:var(--ink)}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.field .lab{font-size:13px;color:var(--ink3)}
+.field .val{font-size:16px;overflow-wrap:anywhere;margin-top:1px}
+.cbtn{border:0;background:var(--accentBg);color:var(--accent);border-radius:999px;height:34px;min-width:60px;padding:0 14px;font-size:15px;font-weight:500}
+.cbtn:active{opacity:.7}
+.pbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;background:var(--accent);color:#fff;border-radius:12px;height:50px;font-size:17px;font-weight:600}
+.pbtn:active{opacity:.8}
+.pbtn.ghost{background:var(--accentBg);color:var(--accent)}
+a.pbtn{text-decoration:none}
+.letter{font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.65;color:var(--ink);max-height:16.5em;overflow:hidden;position:relative;margin:0;-webkit-user-select:text;user-select:text}
+.letter.open{max-height:none}
+.letter:not(.open)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3.5em;background:linear-gradient(transparent,var(--card))}
+.linkbtn{border:0;background:none;color:var(--accent);font-size:15px;padding:6px 0;min-height:44px}
+.subj{font-size:13px;color:var(--ink3);margin:6px 0 0}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;font-size:15px;padding:5px 0}
+.steps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--fill);color:var(--ink2);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.bul{margin:0;padding-left:1.1em;font-size:15px}
+.bul li{margin:3px 0}
+.methods{font-size:15px;color:var(--ink2)}
+.check{display:flex;align-items:flex-start;gap:12px;min-height:48px;padding:12px 16px;cursor:pointer;font-size:16px;position:relative}
+.check+.check::before{content:"";position:absolute;left:52px;right:0;top:0;border-top:.5px solid var(--sep)}
+.check input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ink3);margin:0;display:grid;place-content:center;transition:background .15s,border-color .15s}
+.check input:checked{background:var(--accent);border-color:var(--accent)}
+.check input:checked::after{content:"";width:10px;height:6px;border:2.2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.check input:checked+span{color:var(--ink3);text-decoration:line-through}
+.statebox{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;min-height:52px}
+.statebox label{font-size:16px}
+.sel{position:relative}
+.sel select{-webkit-appearance:none;appearance:none;border:0;background:var(--fill);border-radius:9px;height:36px;padding:0 30px 0 12px;font-size:16px;color:var(--accent);font-weight:500}
+.sel svg{position:absolute;right:10px;top:50%;width:10px;height:10px;transform:translateY(-50%);color:var(--accent);pointer-events:none}
+textarea.note{display:block;width:100%;min-height:96px;border:0;background:transparent;padding:12px 16px;font-size:16px;line-height:1.5;resize:vertical;color:var(--ink)}
+textarea.note::placeholder{color:var(--ink3)}
+.saved{font-size:13px;color:var(--ink3);margin:6px 16px 0;min-height:1.2em}
+.prog{display:flex;align-items:center;padding:14px 16px 6px}
+
+.bar{flex:1;height:6px;border-radius:3px;background:var(--fill);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.lnk{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;min-height:48px;font-size:15px;position:relative;color:var(--accent)}
+.lnk+.lnk::before{content:"";position:absolute;left:16px;right:0;top:0;border-top:.5px solid var(--sep)}
+.lnk span{overflow-wrap:anywhere}
+.lnk svg{flex:none;width:14px;height:14px;opacity:.7}
+.small{font-size:13px;color:var(--ink3);margin:8px 16px 0;line-height:1.5}
+.placeholder{display:none}
+@media(min-width:900px){.placeholder{display:flex;height:100%;align-items:center;justify-content:center;color:var(--ink3);font-size:15px}}
+table.cov{width:100%;border-collapse:collapse;font-size:15px}
+table.cov td{padding:10px 16px;vertical-align:top;border-top:.5px solid var(--sep)}
+table.cov tr:first-child td{border-top:0}
+table.cov td:first-child{width:38%;color:var(--ink2)}
+@media(max-width:520px){table.cov td{display:block;width:auto!important;padding:2px 16px}table.cov tr{display:block;padding:10px 0;border-top:.5px solid var(--sep)}table.cov tr:first-child{border-top:0}table.cov td{border:0}table.cov td:first-child{font-weight:600;color:var(--ink)}}
+
+/* ---------- sheet ---------- */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.32);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s linear .25s}
+.scrim.on{opacity:1;visibility:visible;transition:opacity .25s}
+.sheet{position:fixed;z-index:41;left:0;right:0;bottom:0;max-height:88vh;max-height:88dvh;overflow-y:auto;background:var(--bg);border-radius:14px 14px 0 0;box-shadow:var(--shadow);padding:0 calc(var(--pad) + var(--sr)) calc(20px + var(--sb)) calc(var(--pad) + var(--sl));transform:translateY(105%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s}
+.sheet.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:700px){.sheet{left:50%;right:auto;bottom:auto;top:50%;width:460px;max-height:80vh;border-radius:16px;transform:translate(-50%,-46%);opacity:0;transition:opacity .2s,transform .2s,visibility 0s linear .2s}.sheet.on{transform:translate(-50%,-50%);opacity:1;transition:opacity .2s,transform .2s}}
+@media(prefers-reduced-motion:reduce){.sheet,.sheet.on,.scrim,.scrim.on{transition:none}}
+.sheethead{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;background:var(--bg);padding:8px 0 6px;margin:0 -4px}
+.sheethead::before{content:"";position:absolute;top:6px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--fill)}
+@media(min-width:700px){.sheethead::before{display:none}}
+.sheethead h2{font-size:17px;font-weight:600;margin:14px 0 4px}
+.sheethead button{border:0;background:none;color:var(--accent);font-size:17px;height:44px;padding:0 4px;margin-top:8px}
+.sheethead .done{font-weight:600}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;background:transparent;text-align:left;min-height:46px;padding:10px 16px;font-size:16px;position:relative}
+.opt+.opt::before{content:"";position:absolute;left:16px;right:0;top:0;border-top:.5px solid var(--sep)}
+.opt .tick{color:var(--accent);font-weight:600;visibility:hidden}
+.opt[aria-pressed=true] .tick{visibility:visible}
+.opt small{color:var(--ink3);font-size:13px}
+
+/* ---------- visual layer: tiles, rings, map, path ---------- */
+.tile{--h:210;flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:15px;font-weight:700;letter-spacing:-.03em;background:hsl(var(--h) 70% 93%);color:hsl(var(--h) 60% 30%);line-height:1}
+.tile.s3{font-size:12.5px}
+.tile.big{width:60px;height:60px;border-radius:16px;font-size:21px}.tile.big.s3{font-size:17px}
+@media(prefers-color-scheme:dark){.tile{background:hsl(var(--h) 32% 24%);color:hsl(var(--h) 75% 84%)}}
+.row{grid-template-columns:42px minmax(0,1fr) auto 10px}
+.rows>li+li::before{left:72px}
+.ring{display:block}
+.ring .trk{stroke:var(--fill)}
+.ring .val{stroke:var(--accent);transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+.ring.hot .val{stroke:var(--red)}
+.ring.dim .val{stroke:var(--ink3)}
+.ring text{fill:var(--ink);font-weight:700;font-family:inherit}
+.ring.hot text.n{fill:var(--red)}
+.ring text.u{fill:var(--ink3);font-weight:500}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:18px}
+.hero>*{min-width:0}
+.htitle{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 8px}
+.htitle h2{font-size:20px;font-weight:700;margin:0}
+.htitle span{font-size:13px;color:var(--ink3)}
+.next{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*(var(--pad) + var(--sr))) 0 calc(-1*(var(--pad) + var(--sl)));padding:2px calc(var(--pad) + var(--sr)) 6px calc(var(--pad) + var(--sl));scrollbar-width:none;scroll-padding-left:calc(var(--pad) + var(--sl))}
+.next::-webkit-scrollbar{display:none}
+.ncard{flex:none;width:min(74vw,250px);scroll-snap-align:start;border:0;text-align:left;background:var(--card);border-radius:18px;padding:14px;display:grid;grid-template-rows:auto 1fr auto;gap:10px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+@media(min-width:900px){.ncard{width:220px}}
+.ncard:active{transform:scale(.98)}
+.ncard .top{display:flex;justify-content:space-between;align-items:center}
+.ncard .nm{font-size:15px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ncard .sb{font-size:13px;color:var(--ink3);margin-top:2px}
+.ncard .go{font-size:14px;color:var(--accent);font-weight:500}
+.ncard.calm{width:min(80vw,300px);color:var(--ink2);font-size:15px;line-height:1.5;display:block}
+.mapcard{background:var(--card);border-radius:18px;padding:12px 12px 8px;position:relative;overflow:hidden}
+.mapcard svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.map .prov{fill:var(--land);stroke:var(--card);stroke-width:2.2;stroke-linejoin:round}
+.map .outl{fill:none;stroke:var(--ink3);stroke-opacity:.55;stroke-width:2;stroke-linejoin:round}
+.map .lead{stroke:var(--ink3);stroke-width:2;opacity:.7}
+.mapchoose{position:absolute;z-index:2;display:flex;gap:6px;flex-wrap:wrap;max-width:80%;background:var(--card);border-radius:14px;padding:8px;box-shadow:var(--shadow)}
+.mapchoose .cchip{background:var(--fill)}
+.map .hit{fill:transparent;cursor:pointer}
+.map .dot{fill:var(--accent);opacity:.9}
+.map .halo{fill:var(--accent);opacity:.16}
+.map .dot.hot{fill:#f08a00}.map .halo.hot{fill:#f08a00;opacity:.2}
+@media(prefers-color-scheme:dark){.map .dot.hot,.map .halo.hot{fill:#ffb340}}
+.lg{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f08a00;margin:0 4px 1px 0;vertical-align:middle}
+.map .dot.off{fill:var(--ink3);opacity:.6}.map .halo.off{fill:var(--ink3);opacity:.1}
+.map .sel .halo{opacity:.38}
+.map text{font-size:34px;fill:var(--ink2);font-family:inherit;paint-order:stroke;stroke:var(--card);stroke-width:8px;stroke-linejoin:round;pointer-events:none}
+.map text.c{font-weight:700;fill:var(--ink)}
+.map .pop{opacity:0;animation:pop .5s cubic-bezier(.2,.8,.2,1.2) forwards}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.mapnote{position:absolute;left:14px;top:10px;font-size:13px;color:var(--ink3)}
+.cities{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:4px -12px 0;padding:4px 12px 6px}
+.cities::-webkit-scrollbar{display:none}
+.cchip{flex:none;border:0;background:var(--fill2);color:var(--ink);border-radius:999px;height:34px;padding:0 12px;font-size:14px}
+.cchip b{font-weight:600;color:var(--accent);margin-left:3px}
+.cchip[aria-pressed=true]{background:var(--accent);color:#fff}.cchip[aria-pressed=true] b{color:#fff}
+.journey{background:var(--card);border-radius:18px;padding:14px 14px 12px}
+.jpath{display:grid;grid-template-columns:repeat(5,1fr);position:relative;margin-top:4px}
+.jpath::before{content:"";position:absolute;left:10%;right:10%;top:15px;height:3px;border-radius:2px;background:var(--fill)}
+.jfill{position:absolute;left:10%;top:15px;height:3px;border-radius:2px;background:var(--accent);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.jn{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0;min-height:44px}
+.jn i{width:33px;height:33px;border-radius:50%;background:var(--card);border:2.5px solid var(--fill);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700;color:var(--ink3);font-variant-numeric:tabular-nums}
+.jn.on i{border-color:var(--accent);background:var(--accent);color:#fff}
+.jn span{font-size:12.5px;color:var(--ink2)}
+.jmsg{font-size:14px;color:var(--ink2);margin:10px 2px 0;line-height:1.5}
+.dhero{display:flex;gap:14px;align-items:center;margin-top:8px}
+.dhero .grow{flex:1;min-width:0}
+.dhero h2{margin:0 0 4px}
+.path{display:grid;grid-template-columns:repeat(5,1fr);position:relative;padding:16px 8px 6px}
+.path::before{content:"";position:absolute;left:14%;right:14%;top:33px;height:3px;border-radius:2px;background:var(--fill)}
+.path .pf{position:absolute;left:14%;top:33px;height:3px;border-radius:2px;background:var(--accent);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.step{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0;min-height:56px;font-size:13px;color:var(--ink2)}
+.step i{width:36px;height:36px;border-radius:50%;background:var(--card);border:2.5px solid var(--fill);display:grid;place-items:center;font-style:normal;transition:background .2s,border-color .2s,transform .2s}
+.step i svg{width:16px;height:16px;opacity:0}
+.step.done i{background:var(--accent);border-color:var(--accent)}
+.step.done i svg{opacity:1;color:#fff}
+.step.cur i{transform:scale(1.12);box-shadow:0 0 0 5px var(--accentBg)}
+.step.cur span{color:var(--accent);font-weight:600}
+.pathx{display:flex;justify-content:space-between;align-items:center;padding:4px 16px 10px;font-size:14px;color:var(--ink3);border-top:.5px solid var(--sep);margin-left:16px;padding-left:0}
+.pathx button{border:0;background:none;color:var(--accent);font-size:15px;min-height:44px;padding:0 4px}
+.dropped .path{opacity:.45}
+.spark{position:fixed;z-index:70;width:8px;height:8px;border-radius:2px;pointer-events:none;animation:spark .9s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@media(prefers-reduced-motion:reduce){.map .pop{animation:none;opacity:1}.ring .val,.jfill,.path .pf,.step i{transition:none}.ncard:active{transform:none}}
+
+.r4{font-size:13px;margin-top:3px;color:var(--ink2);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.r4 .a{color:var(--accent);font-weight:600}.r4 .w{color:var(--warn);font-weight:600}.r4 .q{color:var(--ink3)}
+.r4 .k{color:var(--ink3)}
+.rec{font-size:13px;margin-top:3px;color:var(--ok);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ncard .r4{-webkit-line-clamp:2;margin-top:6px}
+.kbad{display:inline-block;font-size:12px;font-weight:600;line-height:1.6;border-radius:6px;padding:0 6px;margin-left:8px;vertical-align:middle;white-space:nowrap}
+.kbad.k-letter{background:var(--accentBg);color:var(--accent)}.kbad.k-sign{background:var(--warnBg);color:var(--warn)}.kbad.k-get{background:var(--fill);color:var(--ink2)}
+.tipbox{border:1.5px dashed var(--sep);background:transparent}
+.tipbox .check input{border-style:dashed}
+.stepl{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:11px 16px;font-size:15px;color:var(--ink2);position:relative}
+.stepl+.stepl::before{content:"";position:absolute;left:48px;right:0;top:0;border-top:.5px solid var(--sep)}
+.stepl svg{width:18px;height:18px;margin-top:2px;color:var(--ink3)}
+.lv{padding:12px 16px;position:relative}
+.lv+.lv::before{content:"";position:absolute;left:16px;right:0;top:0;border-top:.5px solid var(--sep)}
+.lv h4{margin:0;font-size:16px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lv .t{font-size:14px;color:var(--ink2);margin-top:2px}
+.lv .rq{font-size:14px;color:var(--ink2);margin:6px 0 0;padding-left:1.1em}
+.lv .why{font-size:14px;margin-top:6px}
+.vd{font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px}
+.vd.ok{background:rgba(52,199,89,.14);color:var(--ok)}.vd.ask{background:var(--warnBg);color:var(--warn)}.vd.no{background:var(--redBg);color:var(--red)}
+.vd.rec{background:var(--accent);color:#fff}
+.lv.recd{background:var(--accentBg)}
+.grp.fold>summary{list-style:none;cursor:pointer;padding:2px 0 8px}.grp.fold>summary::-webkit-details-marker{display:none}
+.grp.fold>summary h2{display:flex;align-items:center;gap:6px}.grp.fold>summary h2::after{content:"›";font-size:20px;color:var(--ink3);transition:transform .2s}.grp.fold[open]>summary h2::after{transform:rotate(90deg)}
+.fhint{display:block;font-size:13px;color:var(--ink3);margin:-2px 0 0 16px}
+.iconbtn.spin svg{animation:spin 0.9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.iconbtn.spin svg{animation:none;opacity:.5}}
+.quick{display:flex;align-items:center;gap:10px;width:100%;border:0;background:var(--card);border-radius:14px;padding:12px 16px;margin:0 0 18px;font-size:15px;color:var(--ink);text-align:left;cursor:pointer}
+.quick span{flex:1}.quick b{color:var(--accent);font-size:17px}.quick .chev{width:8px;height:13px;color:var(--ink3)}
+.kbad.k-plan{background:var(--accentBg);color:var(--accent)}
+.plan{padding:12px 16px}.plan .check{padding-left:0;padding-right:0}
+.bf{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--warnBg)}.bfh{margin:0 0 2px;font-size:13px;font-weight:600;color:var(--warn)}
+.bf .check span{font-size:14px;line-height:1.5}.bfn summary{font-size:13px;color:var(--accent);padding:8px 0 0;cursor:pointer}.bfn p{font-size:13px;color:var(--ink2);margin:6px 0 0;line-height:1.5}
+.md{font-size:15px;line-height:1.65;padding:4px 0}.md h4{font-size:17px;margin:12px 0 6px}.md h5{font-size:15px;margin:14px 0 4px}.md h6{font-size:14px;margin:10px 0 4px}.md p{margin:6px 0}.md ol,.md ul{margin:6px 0;padding-left:1.3em}
+.md mark{background:var(--warnBg);color:var(--warn);border-radius:3px;padding:0 2px}
+.planbt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.planhd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.planhd b{font-size:16px;font-weight:600}
+.plantx summary{font-size:14px;color:var(--accent);padding:8px 0;cursor:pointer}.plantx pre{margin:4px 0 0}.planbt{margin-top:8px}
+.aibox{background:var(--card);border-radius:16px;padding:14px 16px;margin:16px 0 0}
+.aihd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.aihd>b{font-size:15px;font-weight:600}
+.aib{font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;white-space:nowrap}.aib.big{font-size:15px;padding:3px 10px;border-radius:8px}
+.aib.ok{background:rgba(52,199,89,.14);color:var(--ok)}.aib.mid{background:var(--accentBg);color:var(--accent)}.aib.low{background:var(--warnBg);color:var(--warn)}.aib.bad{background:var(--redBg);color:var(--red)}.aib.q{background:var(--fill);color:var(--ink3)}
+.gate{display:flex;justify-content:space-between;margin:10px 0 0;padding:8px 12px;border-radius:10px;font-size:14px}.gate b{font-weight:600}
+.gate.ok{background:rgba(52,199,89,.12);color:var(--ok)}.gate.bad{background:var(--redBg);color:var(--red)}.gate.low{background:var(--warnBg);color:var(--warn)}
+.aidims{list-style:none;margin:8px 0 0;padding:0}.aidims li{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:14px}.aidims .an{min-width:5.5em;color:var(--ink2)}
+.bars.bad i.on{background:var(--red)}
+.ail{margin:8px 0 0;font-size:14px;line-height:1.5}.ail b{font-weight:600;margin-right:6px}.ail.g b{color:var(--ok)}.ail.w b{color:var(--warn)}
+.aione{margin:8px 0 0;font-size:15px;line-height:1.55}
+.rep{padding:0}.repd{border-top:.5px solid var(--sep)}.repd:first-child{border-top:0}.repd summary{list-style:none;padding:14px 16px;font-size:16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}.repd summary::-webkit-details-marker{display:none}.repd summary::after{content:'›';color:var(--ink3);font-size:20px;transition:transform .2s}.repd[open] summary::after{transform:rotate(90deg)}.repd .md{padding:0 16px 14px}.repd .src{display:block;font-size:13px;color:var(--ink3);margin-top:2px}.repd a{color:var(--accent)}
+.aiwhy summary{font-size:14px;color:var(--accent);padding:8px 0 0;cursor:pointer}.aiwhy p{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--ink2)}
+.cvtab .searchrow{display:none}
+.cvc{background:var(--card);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.cvc h3{margin:0 0 8px;font-size:13px;font-weight:500;color:var(--ink3)}
+.cvhead{background:var(--accentBg)}.cvtag{margin:0;font-size:13px;color:var(--accent);font-weight:600}.cvsum{margin:6px 0 0;font-size:16px;line-height:1.5}
+.dims{list-style:none;margin:0;padding:0}.dims li{padding:10px 0}.dims li+li{border-top:.5px solid var(--sep)}
+.dl{display:flex;align-items:center;gap:10px}.dl b{font-weight:600;font-size:15px;min-width:5.5em}
+.bars{display:inline-flex;gap:3px;flex:1;max-width:150px}.bars i{flex:1;height:8px;border-radius:4px;background:var(--fill)}
+.bars.ok i.on{background:var(--ok)}.bars.mid i.on{background:var(--accent)}.bars.low i.on{background:var(--warn)}
+.lvw{font-size:14px;font-weight:600;min-width:2.5em;text-align:right}.lvw.ok{color:var(--ok)}.lvw.mid{color:var(--accent)}.lvw.low{color:var(--warn)}
+.dims p{margin:6px 0 0;font-size:14px;line-height:1.5}.dims p.ev{font-size:13px;color:var(--ink3)}
+.cvp{margin:0;font-size:15px;line-height:1.55}
+.cvl{margin:0;padding-left:1.1em;font-size:14px;line-height:1.5}.cvl li+li{margin-top:6px}
+.cvc.good h3{color:var(--ok)}.cvc.bad h3{color:var(--warn)}.cvc.ask{background:var(--warnBg)}.cvc.ask h3{color:var(--warn)}
+.cvgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media(min-width:620px){.cvgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}}
+.cvimp .chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer}.cvimp .chk+.chk{border-top:.5px solid var(--sep)}
+.cvimp input{position:absolute;opacity:0;pointer-events:none}
+.box2{flex:none;width:24px;height:24px;border-radius:50%;border:1.6px solid var(--ink3);display:grid;place-items:center;color:transparent;margin-top:1px}
+.box2 svg{width:14px;height:14px}.cvimp input:checked+.box2{background:var(--ok);border-color:var(--ok);color:#fff}
+.cvimp input:focus-visible+.box2{outline:2px solid var(--accent);outline-offset:2px}
+.cvit{display:flex;flex-direction:column;font-size:15px;line-height:1.45}.cvit small{font-size:13px;color:var(--ink3);margin-top:2px}
+.cvimp input:checked~.cvit>span{color:var(--ink3);text-decoration:line-through}
+.upd{margin:10px 0 18px;padding:10px 14px;border-radius:14px;background:var(--card)}
+.updtop{display:flex;align-items:center;gap:12px}.updwhen{flex:1;margin:0;font-size:14px;color:var(--ink2);line-height:1.4}.updwhen b{color:var(--ink);font-weight:600}
+.updbtn{flex:none;border:0;border-radius:999px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;padding:7px 14px;min-height:34px;cursor:pointer}
+.updbtn:disabled{opacity:.5}
+.updnote{margin:4px 0 0;font-size:13px;color:var(--ink3);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.updalt{margin:4px 0 0;font-size:13px;color:var(--ink3)}
+.linkbtn{border:0;background:none;color:var(--accent);font-size:13px;padding:8px 6px;margin:-8px 0;cursor:pointer}
+.updmsg{margin:4px 0 0;font-size:13px;color:var(--accent)}.updmsg:empty{display:none}
+
+.wl{list-style:none;margin:6px 0 0;padding:0;font-size:14px;color:var(--ink)}.wl li{margin-top:2px}.wl li b{font-weight:500;color:var(--ink2);margin-right:8px}.wl li.q{color:var(--ink3)}.wl li.q b{color:var(--ink3)}
+.lsrc{font-size:13px;margin-top:2px}.lsrc a{color:var(--accent);text-decoration:none;display:inline-block;padding:8px 0}
+.lvhead{margin:0 0 10px;padding:0 4px;font-size:15px}.lvhead b{display:block;font-weight:600;color:var(--accent)}.lvhead span{display:block;color:var(--ink2);font-size:14px;margin-top:2px}
+.lvask{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--warnBg);color:var(--warn);font-size:14px}.lvask b{display:block;font-weight:600;margin-bottom:2px}
+.lvmore summary{padding:12px 16px;font-size:15px;color:var(--accent);cursor:pointer;list-style:none;border-top:.5px solid var(--sep)}.lvmore summary::-webkit-details-marker{display:none}
+.lvmore[open] summary{color:var(--ink2)}
+.rec.no{color:var(--ink3)}
+.toast{position:fixed;left:50%;bottom:calc(28px + var(--sb));z-index:60;transform:translate(-50%,20px);background:rgba(28,28,30,.92);color:#fff;font-size:15px;border-radius:999px;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ================= star atlas theme ================= */
+:root{--bg:#f5f6f8;--card:#fff;--fill:rgba(20,30,60,.07);--fill2:rgba(20,30,60,.045);--ink:#121a2e;--ink2:rgba(18,26,46,.76);--ink3:rgba(18,26,46,.56);--sep:rgba(18,26,46,.14);
+  --accent:#22407c;--accentBg:rgba(34,64,124,.08);--red:#c4441f;--redBg:rgba(196,68,31,.09);--warn:#9a5a12;--warnBg:rgba(196,120,31,.1);--ok:#2d6a4f;
+  --hot:#c4441f;--star:#121a2e;--skyline:rgba(18,26,46,.22);--skydim:rgba(18,26,46,.45);--bar:rgba(245,246,248,.9);--land:#e5e8ef;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;--sans:-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1020;--card:#111a2e;--fill:rgba(190,205,240,.09);--fill2:rgba(190,205,240,.06);--ink:#eef1f8;--ink2:rgba(238,241,248,.76);--ink3:rgba(238,241,248,.54);--sep:rgba(190,205,240,.15);
+  --accent:#a9c2f5;--accentBg:rgba(169,194,245,.12);--red:#ff8a66;--redBg:rgba(255,138,102,.13);--warn:#f2b46b;--warnBg:rgba(242,180,107,.13);--ok:#8fd3b0;
+  --hot:#ff8a66;--star:#f4f6fb;--skyline:rgba(190,205,240,.2);--skydim:rgba(190,205,240,.5);--bar:rgba(10,16,32,.88);--land:#1a2440}}
+body{font-family:var(--sans);background:var(--bg)}
+@media(prefers-color-scheme:dark){body{background:radial-gradient(130% 60% at 30% 0%,#152042 0%,var(--bg) 60%) fixed,var(--bg)}}
+h1,.r1,.dhead h2,.nm,.ln,.cvsum,.cv-t,.shlv b,.ld b,.due{font-family:var(--serif)}
+h1{font-weight:600;letter-spacing:.02em}
+.box,.ncard,.mapcard,.journey,.cvc,.aibox,.upd,.quick,.skycard,.lead{border-radius:14px;box-shadow:none;border:.5px solid var(--sep)}
+.row .r1{font-weight:600}
+.ncard .nm{font-weight:600}
+/* lead */
+.lead{background:var(--card);padding:14px 16px;margin:4px 0 12px}
+.lk{margin:0;font-size:13px;color:var(--hot);font-weight:500}
+.lrow{display:flex;align-items:flex-end;gap:12px}
+.ln{flex:1;margin:4px 0 0;font-size:28px;line-height:1.15;font-weight:600}.ln small{display:block;font:400 14px/1.4 var(--sans);color:var(--ink2);margin-top:4px}
+.ld{text-align:right;color:var(--hot)}.ld b{display:block;font-size:56px;line-height:.9;font-weight:600}.ld span{font-size:13px}
+.lbtn{margin-top:12px;height:44px;padding:0 20px;border-radius:22px;border:0;background:var(--hot);color:#fff;font-weight:600;font-size:15px}
+@media(prefers-color-scheme:dark){.lbtn{color:#1b0c06}}
+/* views */
+.vseg{display:flex;gap:4px;margin:0 0 8px}
+.vseg button{flex:1;height:44px;border:0;border-bottom:1.5px solid var(--sep);background:none;color:var(--ink3);font-size:15px}
+.vseg button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.skycard{background:var(--card);padding:6px 6px 10px;margin-bottom:16px;position:relative}
+@media(prefers-color-scheme:dark){.skycard{background:rgba(10,16,32,.6)}}
+.skyw{position:relative}.sky{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation}
+.sk-ring{fill:none;stroke:var(--skyline);stroke-width:.8;stroke-dasharray:2 4}.sk-ring.hot{stroke:var(--hot);stroke-opacity:.55;stroke-dasharray:none}.sk-ring.out{stroke-dasharray:1 6}
+.sk-sec{stroke:var(--skyline);stroke-width:.6}.sk-rl{font-size:10px;fill:var(--skydim);text-anchor:middle}.sk-rg{font-size:11px;fill:var(--skydim);text-anchor:middle;dominant-baseline:middle;letter-spacing:.1em}
+.sk-c{fill:var(--hot)}.sk-now{font-size:10px;fill:var(--hot)}.sk-con{fill:none;stroke:var(--skydim);stroke-width:.7;stroke-opacity:.5}
+.sk-st circle{fill:var(--star)}.sk-st.hol circle{fill:var(--card);stroke:var(--star);stroke-width:1.2}
+@media(prefers-color-scheme:dark){.sk-st.hol circle{fill:#0a1020}}
+.sk-st.hot circle{fill:var(--hot)}.sk-st.hot.hol circle{fill:var(--card);stroke:var(--hot)}.sk-st .sk-glow{fill:var(--hot)!important;stroke:none!important;opacity:.16}
+.sk-st.sel circle:last-child{stroke:var(--accent);stroke-width:2.2}
+.sk-lb{font-size:11.5px;fill:var(--ink);font-weight:500;paint-order:stroke;stroke:var(--card);stroke-width:3px}.sk-lb.hot{fill:var(--hot)}
+@media(prefers-color-scheme:dark){.sk-lb{stroke:#0d152a}}
+.sk-dust{fill:var(--skydim)}.sk-tick{stroke:var(--skydim);stroke-width:1}
+@media(prefers-reduced-motion:no-preference){.sk-st.in{animation:settle .7s cubic-bezier(.2,.8,.2,1) both}@keyframes settle{from{opacity:0;transform:scale(.2)}}}
+.skey{display:flex;flex-wrap:wrap;gap:4px 14px;margin:2px 10px 0;font-size:12px;color:var(--ink3)}
+.skey .k{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--star)}.skey .k.hot{background:var(--hot)}.skey .k.hol{background:none;border:1.2px solid var(--star)}
+#spop{position:absolute;left:0;top:0;width:0;height:0}
+.spop{position:absolute;width:228px;background:var(--card);border:.5px solid var(--sep);border-radius:12px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.22);left:inherit;top:inherit}
+#spop{width:228px;height:auto}
+.spn{font:600 15px/1.35 var(--serif)}.spm{font-size:13px;color:var(--ink3);margin-top:2px}.spo{margin-top:8px;width:100%;height:44px;border-radius:10px;border:1px solid var(--ink);background:none;color:var(--ink);font-weight:600}
+.pub #upd{display:none!important}
+.pub .net{color:var(--ink2)}
+.ovhead{margin:6px 0 14px}.ovk{font-family:var(--serif);font-size:22px;margin:0 0 6px}.ovm{font-size:17px;line-height:1.55;margin:0 0 6px}.ovs{font-size:13px;color:var(--ink2);line-height:1.55;margin:4px 0}
+.ovc{background:var(--card);border:1px solid var(--sep);border-radius:18px;padding:16px;margin:0 0 14px}.ovc h3{font-family:var(--serif);font-size:18px;margin:0 0 4px}.ovl{font-size:14px;color:var(--ink2);line-height:1.55;margin:0 0 10px}
+.hb{display:grid;gap:7px;margin:6px 0}.hbr{display:grid;grid-template-columns:minmax(84px,38%) 1fr auto;gap:8px;align-items:center;font-size:13px}.hbl{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbt{display:block;height:9px;border-radius:9px;background:rgba(127,127,127,.15);overflow:hidden}.hbt i{display:block;height:100%;border-radius:9px;background:var(--accent)}.hbr b{font-variant-numeric:tabular-nums;font-size:14px}.hbr b small{color:var(--ink3,var(--ink2));font-weight:400}
+.stk{display:flex;height:10px;border-radius:10px;overflow:hidden;background:rgba(127,127,127,.15)}.stk i{display:block;height:100%}
+.ovln{display:grid;grid-template-columns:minmax(84px,38%) 28px 1fr;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.lvleg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:8px 0 0}.lvleg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:0}
+.ovsub{font-size:14px;margin:14px 0 6px;color:var(--ink)}
+.ovg{border-top:1px solid var(--sep);padding:10px 0 4px}.ovg.bk{opacity:.78}.ovgh{display:flex;justify-content:space-between;align-items:baseline}.ovgh b{font-size:16px}.ovgh span{font-size:12px;color:var(--ink2)}.ovgw{font-size:13px;color:var(--ink2);margin:2px 0 6px}
+.ovp{display:grid;grid-template-columns:1fr auto;gap:2px 8px;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:8px 6px;color:inherit;font:inherit;cursor:pointer}.ovp:hover{background:rgba(127,127,127,.08)}.ovpn{font-weight:500;font-size:15px}.ovpl{font-size:13px;font-weight:600}.ovpx{grid-column:1/-1;font-size:13px;color:var(--ink2);line-height:1.5}
+.ovmiss{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--warnBg)}.ovmiss b{font-size:13px}.ovmiss p{font-size:13px;margin:4px 0 0;line-height:1.5}
+.ovcal{display:grid;gap:8px}.ovci{display:grid;grid-template-columns:64px 40px 1fr;gap:8px;font-size:13px;line-height:1.5;align-items:start}.ovcd{font-family:var(--serif);font-weight:600}.ovck{font-size:12px;color:var(--ink2)}.ovci.k-deadline .ovck{color:var(--hot,#e0785a);font-weight:600}
+.ovlv{margin:10px 0}.ovlvh{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}.ovlvh span{color:var(--ink2);font-size:13px}.ovlv p{font-size:13px;color:var(--ink2);line-height:1.5;margin:6px 0 0}
+.ovrq{margin:10px 0 14px}.ovrqh{display:flex;justify-content:space-between}.rqs.ok{color:#3f8f5a}.rqs.no{color:var(--warn)}.rqs.ask{color:var(--ink2)}.ovyou{font-size:13px;margin:2px 0 0;color:var(--ink)}
+.ovpat{font-size:13px;line-height:1.55;padding-left:18px;color:var(--ink2)}.ovai{border-top:1px solid var(--sep);padding:8px 0}.ovaih{display:flex;justify-content:space-between;gap:8px;font-size:14px}.ovai p{font-size:13px;margin:4px 0 0;line-height:1.5}
+.wwk{margin-top:10px;font-size:14px}.wwk b{font-size:13px;color:var(--ink2);font-weight:500}.wwk ul{margin:4px 0 0;padding-left:18px;line-height:1.6}
+.vd.na{background:rgba(127,127,127,.14);color:var(--ink2)}
+.blk{font-size:13px;color:var(--ink2);margin-top:6px;padding-left:10px;border-left:2px solid rgba(127,127,127,.35);line-height:1.55}
+.offm{display:inline-block;font-size:12px;font-weight:500;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:1px;letter-spacing:0}
+.offm.ok{color:#3f8f5a;background:rgba(63,143,90,.13)}.offm.no{color:var(--warn);background:var(--warnBg)}
+.snapnote{font-size:13px;color:var(--ink3,var(--ink2));margin:4px 0 0;line-height:1.5}
+.snapnote:empty{display:none}
+.bkt{display:block;margin:8px auto 0;min-height:36px;padding:0 14px;border-radius:18px;border:.5px dashed var(--skydim);background:none;color:var(--ink3);font-size:13px}
+.sk-st.bk circle{fill:var(--skydim);opacity:.6}
+.vd.st{background:var(--accentBg);color:var(--accent)}
+.twol{margin:4px 16px 8px;color:var(--warn)!important;font-weight:500}
+.ovw{padding:18px 14px}.ovt{margin:0 0 6px;font:600 18px var(--serif)}.ovw p{font-size:14px;color:var(--ink2)}
+/* rows */
+.ris{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ri{display:inline-flex;align-items:center;gap:3px;height:22px;padding:0 7px;border-radius:11px;border:.5px solid var(--sep);font-size:12px;color:var(--ink2)}
+.ri svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.due.hot,.due .hot{color:var(--hot)}
+/* post page */
+.starhd{position:relative;margin:-8px -16px 0;height:150px}
+.shead{position:absolute;inset:0;width:100%;height:100%}
+.shead .sk-st.big circle:last-child{fill:var(--star)}.shead .sk-st.big.hot circle:last-child{fill:var(--hot)}.shead .sk-st.big.hol circle:last-child{fill:none;stroke:var(--star);stroke-width:2}
+.shlv{position:absolute;left:16px;bottom:14px}.shlv b{display:block;font-size:40px;line-height:1;font-weight:600}.shlv span{font-size:13px;color:var(--ink3)}
+.lv-ok{color:var(--ok)}.lv-mid{color:var(--accent)}.lv-low{color:var(--warn)}.lv-bad{color:var(--red)}.lv-q{color:var(--ink3);font-size:28px!important}
+.dhero .tile{display:none}
+.aione{font-size:16px!important}
+.gpill{font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;margin-left:auto}.gpill.ok{background:rgba(45,106,79,.12);color:var(--ok)}.gpill.bad{background:var(--redBg);color:var(--red)}.gpill.low{background:var(--warnBg);color:var(--warn)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chip{font-size:13px;border-radius:999px;padding:3px 10px;border:.5px solid var(--sep)}.chip.g{color:var(--ok);border-color:currentColor}.chip.w{color:var(--warn);border-color:currentColor}
+.chartbox{padding:12px 14px}
+.rdw svg{display:block;width:100%;max-width:380px;margin:0 auto;height:auto}
+.rd-g{fill:none;stroke:var(--skyline);stroke-width:.8}.rd-g.o{stroke:var(--skydim);stroke-width:1}.rd-ax{stroke:var(--skyline);stroke-width:.6}
+.rd-you{fill:var(--accent);fill-opacity:.16;stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round}.rd-pt{fill:var(--accent)}
+.rd-bar{stroke:var(--hot);stroke-width:2.4;stroke-linecap:round}
+.rd-l{font-size:12px;fill:var(--ink2)}.rd-v{font-size:12px;fill:var(--ink);font-weight:600}
+.rdk{display:flex;justify-content:center;gap:14px;font-size:12px;color:var(--ink3);margin:0}.rdk span{display:inline-block;width:14px;height:3px;vertical-align:3px;margin-right:4px}.rdk .k1{background:var(--accent)}.rdk .k2{background:var(--hot)}
+.rq6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:.5px solid var(--sep);border-left:.5px solid var(--sep);background:var(--card);border-radius:12px;overflow:hidden}
+.rq6>div{border-right:.5px solid var(--sep);border-bottom:.5px solid var(--sep);padding:10px 10px 9px;display:flex;flex-direction:column;gap:2px}
+.rq6 .mk{font:700 17px/1 var(--sans)}.rq6 .ok .mk{color:var(--ok)}.rq6 .no .mk{color:var(--red)}.rq6 .q .mk{color:var(--warn)}
+.rq6 b{font-size:14px;font-weight:600}.rq6 small{font-size:12px;color:var(--ink3);line-height:1.35}
+.chartbox:has(.tlw){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.tlw h4,.vis .vt{margin:0 0 6px;font-size:13px;font-weight:500;color:var(--ink3)}
+.tln{position:relative;padding-left:14px}.tln:before{content:"";position:absolute;left:4px;top:6px;bottom:6px;border-left:1px solid var(--sep)}
+.tli{position:relative;padding:3px 0 7px;font-size:14px}.tli i{position:absolute;left:-14px;top:8px;width:9px;height:9px;border-radius:50%;border:1.2px solid var(--ink3);background:var(--card)}
+.tli.now i{background:var(--hot);border-color:var(--hot)}.tli.dl i{border-color:var(--hot)}.tli.past{color:var(--ink3)}
+.tli b{font-weight:500;margin-right:6px}.tli small{color:var(--ink3);font-size:12px}
+.mring{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--ink3);text-align:center}.mring>div{margin-top:-50px;height:50px}.mring b{display:block;font:600 17px var(--serif);color:var(--ink)}
+.mr-t{fill:none;stroke:var(--fill);stroke-width:6}.mr-v{fill:none;stroke:var(--hot);stroke-width:6;stroke-linecap:round}
+.vb{display:grid;grid-template-columns:4.5em minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:13px;margin:4px 0}.vb i{height:8px;border-radius:4px;background:var(--accent);opacity:.75}.vb b{font-weight:600;text-align:right}
+/* detailed analysis */
+.an{padding:4px 16px 14px}.an .anl{margin:12px 0 4px;font-size:16px;line-height:1.6;font-weight:500}
+.an h4{margin:16px 0 2px;font-size:14px;font-weight:600;color:var(--ink2)}.an h4.g{color:var(--ok)}.an h4.w{color:var(--warn)}
+.ani{padding:9px 0}.ani+.ani{border-top:.5px solid var(--sep)}.ani b{display:block;font-size:15px;line-height:1.45;font-weight:600}.ani p{margin:3px 0 0;font-size:14px;line-height:1.6;color:var(--ink2)}
+.sv{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:1px;white-space:nowrap}
+.sv.ok{background:rgba(45,106,79,.12);color:var(--ok)}.sv.bad{background:var(--redBg);color:var(--red)}.sv.low{background:var(--warnBg);color:var(--warn)}.sv.mid{background:var(--accentBg);color:var(--accent)}.sv.q{background:var(--fill);color:var(--ink2)}
+.ang{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 10px;padding:9px 0;position:relative}.ang>i{width:26px;height:26px;border-radius:50%;background:var(--fill);display:grid;place-items:center;font:600 13px/1 var(--sans);color:var(--ink2)}
+.ang b{font-size:15px;font-weight:600;margin-right:8px}.ang p{margin:3px 0 0;font-size:14px;line-height:1.6;color:var(--ink2)}
+.anw{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--fill2);font-size:15px;line-height:1.65}
+.anm{margin:10px 0 0;font-size:14px;line-height:1.6;color:var(--ink2)}.anm b{color:var(--ink);font-weight:600}
+.dmr{padding:11px 0;border-top:.5px solid var(--sep)}.dmr .dmh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.dmr b{font-size:15px;font-weight:600}.dmr .dms{font-size:13px;color:var(--ink3)}.dmr p{margin:3px 0 0;font-size:14px;line-height:1.6;color:var(--ink2)}.dmr .src{font-size:12px;color:var(--ink3)}
+.dmw{margin-top:10px}
+/* cv */
+.cvsky svg{display:block;width:100%;max-width:360px;margin:0 auto;height:auto}
+.cvsky .sk-st circle{fill:var(--accent)}.cvsky .sk-st.sel circle{fill:var(--hot)}
+.cvax{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.cvax button{min-height:36px;padding:0 12px;border-radius:18px;border:.5px solid var(--sep);background:none;color:var(--ink2);font-size:13px}
+.cvax button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cvwhy{margin:10px 0 0;font-size:14px;line-height:1.55;color:var(--ink2)}.cvwhy b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.pap{display:flex;gap:14px;align-items:flex-end;height:150px;padding-top:6px}
+.pc{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;font-size:12px;color:var(--ink3)}.pc b{font:600 14px var(--serif);color:var(--ink);margin-top:6px}
+.pbar{flex:1;width:100%;max-width:44px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}.pbar i{display:block;border-radius:3px}
+.pbar .first,.pkey .first{background:var(--accent)}.pbar .conf,.pkey .conf{background:var(--accent);opacity:.5}.pbar .co,.pkey .co{background:var(--skydim)}.pbar .pre,.pkey .pre{background:none;border:1.2px dashed var(--skydim)}
+.pkey{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--ink3);margin:8px 0 0}.pkey span{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.cvc.rep{padding:0}.cvc.rep .repd:first-child{border-top:0}
+/* cover */
+.cover{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;cursor:pointer}
+@media(prefers-color-scheme:dark){.cover{background:radial-gradient(120% 70% at 50% 25%,#1a2750 0%,#0a1020 65%)}}
+.cover.out{opacity:0;transform:scale(1.04);transition:opacity .4s,transform .4s}
+@media(prefers-reduced-motion:reduce){.cover.out{transition:none}}
+body.covered{overflow:hidden}
+.cv-sky{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:calc(var(--st) + 10px) 8px 0}
+.cv-sky svg{width:100%;max-width:520px;max-height:100%;height:auto}
+.cv-leg{padding:0 24px calc(var(--sb) + 26px);max-width:560px;margin:0 auto;width:100%}
+.cv-k{margin:0;font-size:13px;color:var(--ink3);letter-spacing:.08em}
+.cv-t{margin:4px 0 12px;font-size:min(44px,9vw);line-height:1.15;font-weight:600}
+.titlerow h1{font-size:clamp(20px,6vw,28px)!important;line-height:1.2}
+.cv-leg dl{margin:0;border-top:.5px solid var(--sep)}.cv-leg dl>div{display:flex;gap:14px;padding:9px 0;border-bottom:.5px solid var(--sep);font-size:15px}
+.cv-leg dt{width:3.5em;color:var(--ink3)}.cv-leg dd{margin:0}.cv-leg dd b{font:600 18px var(--serif)}.cv-leg .hot dd,.cv-leg .hot dd b{color:var(--hot)}
+.cv-go{margin-top:16px;width:100%;height:50px;border-radius:25px;border:0;background:var(--ink);color:var(--bg);font-size:16px;font-weight:600}
+.cv-h{text-align:center;font-size:12px;color:var(--ink3);margin:8px 0 0}
+.pub .journey,.pub #tabs,.pub .tabs{display:none!important}
+.pub label.check input{display:none}.pub label.check{cursor:default}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<main class="side" id="side">
+  <header class="head">
+    <div class="titlerow">
+      <h1>曾鹏宇的求职星图</h1>
+      <div>
+        <button class="iconbtn" id="refBtn" aria-label="刷新数据"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg></button>
+        <button class="iconbtn" id="infoBtn" aria-label="说明与覆盖范围"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.5" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.1" fill="currentColor" stroke="none"/></svg></button>
+      </div>
+    </div>
+    <p class="sum" id="sum">正在读取数据…</p>
+    <p class="snapnote" id="snapnote"></p>
+    <div class="upd" id="upd" hidden>
+      <div class="updtop"><p class="updwhen" id="updWhen"></p><button class="updbtn" id="updBtn" type="button" hidden>查新岗位</button></div>
+      <p class="updnote" id="updNote"></p>
+      <p class="updalt">想查新岗位，也可以在频道里说「<span id="updPhrase">更新教职清单</span>」<button class="linkbtn" id="updCopy" type="button">复制</button></p>
+      <p class="updmsg" id="updMsg" role="status" aria-live="polite"></p>
+    </div>
+  </header>
+  <div class="hero" id="hero"></div>
+  <div class="sticky">
+    <div class="searchrow">
+      <label class="search"><span class="vh">搜索</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="学校、方向、导师、邮箱" autocomplete="off" enterkeyhint="search"></label>
+      <button class="iconbtn fbtn" id="fBtn" aria-label="筛选和排序"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><i class="dot"></i></button>
+    </div>
+    <div class="seg" role="group" aria-label="岗位列表" id="tabs">
+      <button data-tab="todo" aria-pressed="true">教职·研究员</button>
+    </div>
+    <div class="active" id="activeF"></div>
+    <p class="net" id="net"></p>
+  </div>
+  <div id="list"></div>
+</main>
+<section class="detail" id="detail" aria-label="岗位详情">
+  <div class="placeholder" id="ph">从左边选一个岗位</div>
+  <div id="dwrap"></div>
+</section>
+</div>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"></div>
+<div class="cover" id="cover" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STATES=[['','未标记'],['watch','关注'],['prep','准备材料'],['applied','已投递'],['interview','面试中'],['offer','已录用'],['drop','不投']];
+const SNAME=Object.fromEntries(STATES);
+const SECS={faculty:'心理院系教职',cross:'交叉院系',postdoc:'博士后',research:'研究员岗'};
+const FITRANK={'高':0,'部分':1,'待确认':2};
+const F={sec:[['faculty','心理院系教职'],['cross','交叉院系'],['postdoc','博士后'],['research','研究员岗']],
+  fit:[['高','高相符'],['部分','部分相符'],['待确认','待确认']],
+  tier:[['985','985'],['211','211'],['非211','非 211'],['中科院','中科院']],
+  flags:[['plan','要写研究、教学或工作计划'],['soon','14 天内截止'],['new','本版新增'],['gap','有待补信息']]};
+const SORTS=[['deadline','按截止日'],['ai','按 AI 估计的成功率'],['fit','按相符度'],['order','按清单顺序'],['checked','按核验日期']];
+const CHEV='<svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 1.5 5 5-5 5"/></svg>';
+const EXT='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5.5 2.5h-3v9h9v-3M8 2.5h3.5V6M11.5 2.5 6.5 7.5"/></svg>';
+
+const CITY={'北京':[116.40,39.90],'上海':[121.47,31.23],'天津':[117.20,39.13],'重庆':[106.55,29.56],'西安':[108.94,34.34],'杭州':[120.16,30.27],'广州':[113.26,23.13],'深圳':[114.06,22.54],'珠海':[113.58,22.27],'长沙':[112.94,28.23],'成都':[104.07,30.57],'武汉':[114.31,30.59],'南京':[118.80,32.06],'苏州':[120.58,31.30],'哈尔滨':[126.53,45.80],'南昌':[115.86,28.68],'郑州':[113.63,34.75],'济南':[117.12,36.65],'青岛':[120.38,36.07],'威海':[122.12,37.51],'大连':[121.61,38.91],'合肥':[117.23,31.82],'厦门':[118.09,24.48],'长春':[125.32,43.82],'沈阳':[123.43,41.80],'太原':[112.55,37.87],'石家庄':[114.51,38.04],'兰州':[103.83,36.06],'昆明':[102.83,24.88],'贵阳':[106.63,26.65],'南宁':[108.37,22.82],'福州':[119.30,26.08],'海口':[110.20,20.04],'乌鲁木齐':[87.62,43.83],'呼和浩特':[111.75,40.84],'银川':[106.23,38.49],'西宁':[101.78,36.62],'拉萨':[91.14,29.65],'宁波':[121.55,29.87],'无锡':[120.31,31.49],'温州':[120.70,28.00],'桂林':[110.29,25.27],'汕头':[116.68,23.35]};
+const PROV={'北京':'北京','上海':'上海','天津':'天津','重庆':'重庆','陕西':'西安','浙江':'杭州','广东':'广州','湖南':'长沙','四川':'成都','湖北':'武汉','江苏':'南京','黑龙江':'哈尔滨','江西':'南昌','河南':'郑州','山东':'济南','辽宁':'沈阳','安徽':'合肥','福建':'福州','吉林':'长春','山西':'太原','河北':'石家庄','甘肃':'兰州','云南':'昆明','贵州':'贵阳','广西':'南宁','海南':'海口','新疆':'乌鲁木齐','内蒙古':'呼和浩特','宁夏':'银川','青海':'西宁','西藏':'拉萨'};
+const MAPD={"o": "M560,630L556,627L550,628L544,622L539,621L537,611L540,605L530,602L525,602L516,594L510,598L507,604L502,607L498,605L495,610L490,605L488,609L485,606L480,612L472,606L466,613L459,611L456,616L460,624L460,637L452,636L449,625L442,631L434,631L431,620L419,617L424,602L414,597L411,583L413,579L403,579L393,583L395,577L392,569L396,564L397,557L400,556L402,551L405,550L411,545L409,541L412,529L410,512L407,510L405,512L402,501L395,494L393,493L389,499L378,494L372,495L377,488L375,483L370,485L370,482L374,479L369,475L358,483L348,480L346,478L332,489L324,491L313,506L304,509L298,508L298,505L292,502L288,504L278,502L278,499L270,498L264,502L254,517L252,513L253,503L250,502L242,506L234,507L226,507L218,501L215,505L210,501L208,505L203,498L194,497L195,492L189,492L180,486L178,480L175,478L169,480L162,472L148,463L145,458L135,458L130,464L123,456L115,453L114,449L104,445L98,437L92,439L92,426L86,415L91,414L95,418L100,416L98,402L93,396L92,386L95,380L84,374L80,362L81,357L65,356L58,353L57,350L51,351L47,346L48,340L45,335L39,333L38,329L25,327L22,325L28,322L30,323L34,320L30,316L29,300L20,295L16,298L13,296L10,280L15,278L13,273L16,268L29,263L29,260L36,260L40,257L43,263L52,261L53,262L63,249L82,248L86,243L92,239L109,230L116,229L115,217L121,213L118,210L125,208L118,189L118,180L120,177L110,174L113,172L139,165L142,168L152,169L154,163L149,160L160,129L176,133L187,133L189,136L200,131L203,128L200,115L203,107L217,103L220,100L220,94L225,92L237,90L238,94L236,96L241,99L240,102L248,106L249,109L257,113L264,113L268,117L272,116L277,119L288,141L287,147L288,151L283,161L286,168L328,173L347,184L358,186L357,190L360,192L366,205L374,216L387,215L423,219L432,217L456,220L467,227L481,230L491,235L504,233L504,237L512,238L540,225L583,221L598,215L608,204L623,197L614,184L618,175L622,170L631,171L635,174L649,177L657,172L665,164L683,163L691,157L697,147L709,145L711,141L716,142L721,139L733,137L741,140L750,139L747,130L728,113L716,113L710,120L700,116L692,116L686,119L682,116L680,111L685,108L685,102L699,78L718,84L727,77L740,73L742,69L739,66L753,43L764,33L763,24L753,23L754,20L768,10L805,5L812,6L829,13L833,12L842,15L853,28L863,53L869,60L869,67L873,70L873,78L880,83L891,82L897,86L904,86L915,96L921,96L921,101L925,107L924,113L927,119L952,119L960,112L968,111L981,106L987,108L985,113L988,119L979,127L974,147L968,155L967,160L963,162L962,169L959,171L942,165L935,172L928,175L932,190L932,203L929,213L919,216L920,220L917,217L916,213L910,211L907,222L901,222L895,230L881,230L885,238L882,242L867,239L862,235L860,236L848,252L830,260L820,271L818,272L810,272L797,277L784,288L779,289L778,291L771,294L770,290L779,287L778,284L781,281L772,281L772,278L776,276L776,272L781,270L788,260L781,250L780,253L771,252L760,265L742,274L736,285L725,287L721,284L717,286L713,295L714,300L720,305L735,307L737,314L735,321L738,324L748,325L756,315L764,312L778,319L785,317L795,320L791,326L792,329L789,331L783,329L769,335L765,335L766,339L763,339L762,345L758,346L757,343L755,343L754,345L757,348L743,361L739,370L756,381L766,406L766,412L773,417L775,422L781,427L782,431L780,431L768,428L760,423L753,427L763,426L765,429L779,439L781,444L782,446L775,449L765,457L759,457L755,460L760,458L762,462L772,458L779,465L785,467L776,474L782,472L783,474L783,481L780,479L775,481L779,485L777,485L779,487L776,491L778,498L772,499L770,497L767,503L764,503L765,506L761,512L762,515L753,530L750,531L749,526L747,528L745,527L750,536L743,541L738,540L741,543L746,542L746,554L739,553L741,557L736,558L735,563L730,565L730,569L721,569L720,572L717,572L721,577L714,585L711,585L710,589L709,587L705,590L703,588L696,602L692,601L686,605L682,604L680,606L675,605L670,608L666,606L665,610L656,611L650,604L650,598L648,599L645,603L649,609L649,616L642,619L641,616L639,622L637,622L633,625L630,621L629,626L623,623L618,629L608,630L601,636L599,633L594,641L598,643L597,646L600,649L598,654L590,652L591,651L587,642L591,631L587,630L585,627L585,630L578,632L578,628L572,628L568,622L568,628L565,626L564,629L560,630ZM606,660L608,666L602,673L599,684L592,690L584,694L571,688L571,673L580,664L579,664L580,662L595,658L601,660L602,657L606,660Z", "p": "M374,216L387,215L398,238L394,241L395,243L405,253L404,259L410,258L419,253L433,253L434,259L423,272L445,281L446,287L451,288L453,293L461,295L464,291L461,288L470,284L479,286L496,280L500,287L493,297L488,300L487,311L500,320L507,320L506,323L515,328L519,342L517,349L525,357L529,357L534,362L535,353L543,351L543,346L536,342L535,337L538,331L538,324L547,326L549,330L571,340L571,347L568,350L570,359L568,362L556,361L557,367L555,368L547,369L543,365L536,366L537,370L533,375L539,379L535,387L537,394L528,394L525,396L523,398L527,401L526,406L519,408L519,410L514,413L505,412L501,409L502,405L499,394L488,392L489,390L484,391L479,381L467,387L472,397L462,403L462,395L458,396L456,392L451,393L445,381L447,379L460,385L464,383L467,379L466,377L460,373L468,366L469,359L475,357L475,350L480,351L481,343L474,334L475,332L471,329L473,325L465,318L463,314L460,318L434,299L434,302L429,301L413,287L410,290L405,288L401,293L384,285L382,301L369,295L357,285L338,282L319,286L316,273L319,261L329,258L345,238L353,234L366,233L369,230L369,219L374,216ZM460,396L458,403L455,401L451,403L451,412L443,412L440,417L438,411L436,413L433,407L428,407L427,411L421,408L414,402L407,389L401,387L396,389L395,386L390,389L390,394L396,398L390,408L395,415L394,417L390,416L388,424L380,426L380,432L371,428L371,434L370,431L360,430L358,422L353,420L345,412L338,416L328,415L320,411L308,411L307,408L304,409L297,404L294,399L285,403L277,400L266,385L269,379L268,372L269,370L265,368L263,363L268,358L269,351L263,348L272,345L272,342L285,347L290,346L288,337L283,334L285,330L293,328L293,325L289,318L279,313L274,300L282,295L332,283L357,285L369,295L382,301L384,285L401,293L405,288L410,290L413,287L418,290L429,301L434,302L434,299L460,318L463,314L465,318L473,325L471,329L475,332L474,334L481,343L480,351L475,350L475,357L469,359L468,366L460,373L466,377L467,379L464,383L460,385L447,379L445,381L451,393L456,392L458,396L460,396ZM520,598L526,591L530,590L531,582L522,579L516,580L513,573L508,572L507,575L505,567L508,569L515,562L528,569L531,566L530,563L544,557L544,552L548,551L552,558L558,559L565,551L569,554L571,550L576,550L575,547L581,547L583,542L586,541L587,545L591,539L596,543L601,536L612,537L611,544L615,544L615,546L607,561L609,563L612,559L615,560L615,568L623,566L625,574L621,584L616,589L614,603L604,609L604,615L597,617L598,623L591,623L588,630L584,626L585,630L577,631L578,628L572,628L569,622L568,622L568,628L565,626L564,629L550,628L544,622L539,621L537,611L540,605L530,602L525,602L520,598ZM534,492L536,493L537,488L537,493L540,494L544,486L551,486L552,479L558,484L565,482L565,490L569,492L569,496L573,495L572,499L578,499L580,494L583,512L573,521L584,522L584,526L581,528L583,542L581,547L575,547L576,550L571,550L569,554L565,551L558,559L552,558L548,551L544,553L544,557L530,563L531,566L528,569L515,562L508,569L505,567L508,558L501,549L506,533L503,529L493,532L492,524L490,521L495,515L499,518L502,514L510,517L515,515L518,508L522,510L532,508L534,507L531,501L526,500L522,494L528,489L533,494L534,492ZM580,494L578,499L572,499L573,495L569,496L569,492L565,490L565,482L558,484L552,479L551,486L544,486L540,494L537,493L537,488L536,493L534,492L532,486L525,485L523,480L517,475L517,472L523,467L524,464L521,462L525,456L532,460L537,458L539,463L545,463L552,448L559,447L561,441L568,431L564,426L566,422L581,431L587,431L594,438L593,448L590,447L582,453L571,453L566,457L569,458L567,470L570,467L580,483L580,494ZM701,277L694,280L691,278L684,279L679,274L679,270L687,264L684,259L695,254L698,249L705,256L711,256L707,260L709,267L700,270L703,274L701,277ZM759,519L751,531L749,526L747,528L745,527L750,536L743,541L738,540L741,543L746,542L746,554L739,553L741,557L736,558L735,563L730,565L731,569L721,569L717,572L721,577L714,585L711,585L711,589L709,587L707,589L700,568L696,569L694,565L686,564L685,558L690,545L698,535L697,526L705,521L709,506L713,504L716,507L726,501L727,498L732,497L736,514L740,515L746,510L748,517L756,515L759,519ZM690,469L684,451L689,445L681,441L678,437L681,431L686,429L686,418L675,414L675,409L670,406L672,403L676,403L678,397L682,394L682,385L687,386L691,392L698,387L697,381L691,378L690,375L695,374L703,379L705,383L714,387L716,392L722,391L719,401L723,402L725,410L732,411L734,406L736,407L739,414L737,417L734,414L729,414L731,419L726,426L734,433L733,440L739,439L746,442L743,452L740,454L742,456L734,458L734,465L726,475L723,476L720,473L712,472L708,466L700,473L699,470L702,466L698,463L690,469ZM588,629L591,623L598,623L597,617L604,615L604,609L614,603L614,593L622,582L622,577L625,574L623,568L626,566L627,558L635,560L637,563L640,563L639,556L643,552L649,556L656,553L656,557L665,554L668,560L659,568L663,572L679,566L683,571L686,564L694,565L696,569L700,568L707,589L703,588L696,602L682,604L680,606L675,605L670,608L666,606L665,610L656,610L650,604L650,598L648,599L645,603L649,609L649,616L642,619L641,616L639,622L633,625L630,621L629,626L623,623L618,629L608,630L601,636L599,633L594,641L598,643L597,646L600,649L598,654L590,652L591,651L587,642L591,631L588,629ZM95,380L109,378L111,373L110,368L117,357L128,361L129,359L139,362L144,361L151,353L157,353L159,354L162,359L178,359L194,352L207,352L215,343L240,339L253,340L267,346L263,348L269,351L268,358L263,363L265,368L269,370L268,372L269,379L266,385L277,400L285,403L294,399L297,404L304,409L307,408L308,411L320,411L328,415L338,416L345,412L353,420L358,422L360,430L370,431L371,434L371,428L380,432L380,426L388,424L390,416L394,417L395,415L403,418L407,429L414,438L410,440L415,450L418,480L416,480L415,487L411,484L409,497L407,499L405,496L402,501L394,493L389,499L378,494L373,496L377,489L375,483L370,485L370,482L374,479L369,475L358,483L346,478L332,489L324,491L314,502L315,504L304,509L298,508L298,505L292,502L288,504L278,502L278,499L272,497L264,502L254,517L252,513L253,503L250,502L234,507L226,507L218,501L215,505L210,501L208,505L203,498L194,497L195,492L189,492L180,486L178,480L169,480L162,472L148,463L145,458L135,458L130,464L123,456L115,453L114,449L102,444L98,437L92,439L92,426L86,415L91,414L96,418L104,411L102,403L93,396L92,385L95,380ZM95,380L85,374L81,357L65,356L58,353L57,350L51,351L47,346L48,340L45,335L39,333L38,329L22,325L34,320L30,316L29,300L20,295L16,298L13,296L10,280L15,277L13,273L16,268L29,263L29,260L41,257L43,263L52,261L53,262L63,249L82,248L92,239L116,229L115,217L121,213L118,210L125,208L118,189L120,177L110,174L139,165L143,169L152,169L154,163L149,160L160,129L176,133L187,133L189,136L200,131L203,128L200,115L204,106L217,103L222,92L237,90L236,96L241,99L240,102L248,106L249,109L257,113L264,113L277,120L288,141L287,147L288,151L283,161L286,168L328,173L347,184L358,186L357,190L360,192L366,205L373,214L374,216L369,220L369,230L366,233L353,234L345,238L329,258L319,261L316,273L319,286L282,295L274,300L279,313L289,318L293,325L293,328L285,330L283,334L288,337L290,346L285,347L272,342L272,345L267,346L253,340L240,339L215,343L207,352L194,352L178,359L162,359L159,354L157,353L151,353L144,361L139,362L129,359L128,361L117,357L110,368L111,373L109,378L95,380ZM608,662L608,666L602,673L599,684L592,690L584,694L571,688L571,673L580,664L580,662L595,658L601,660L602,657L608,662ZM555,311L549,316L549,326L538,324L538,331L535,337L536,342L543,346L543,351L535,353L535,360L533,361L519,352L517,349L519,342L516,334L517,332L510,324L506,323L507,320L502,320L525,312L526,294L532,284L538,282L541,282L544,288L536,303L547,306L555,311ZM549,326L549,316L552,313L555,311L561,315L572,314L573,309L576,309L576,302L587,289L595,283L594,280L603,284L610,278L609,281L612,283L606,298L600,304L605,317L598,327L602,355L596,371L599,381L602,383L602,389L607,394L608,399L603,404L601,401L596,403L584,401L584,403L588,404L588,407L594,409L595,413L585,415L586,430L581,431L568,420L559,422L551,415L545,415L545,412L532,414L529,411L529,408L521,411L520,408L527,405L527,401L523,398L525,396L528,394L537,394L535,387L539,379L533,375L537,370L536,366L543,365L547,369L555,368L557,367L556,361L560,362L568,362L570,359L568,350L571,347L571,340L549,330L549,326ZM597,374L596,368L602,355L598,327L605,317L600,304L606,298L612,283L610,281L616,276L623,275L630,264L636,266L641,261L648,263L657,260L658,255L663,264L655,269L662,272L665,278L662,285L654,287L653,292L649,298L649,304L653,305L658,314L652,326L652,330L647,333L652,340L650,354L638,362L625,362L625,365L617,369L597,374ZM654,483L650,481L649,478L652,475L648,467L642,475L639,474L638,468L630,473L620,466L604,463L599,464L601,469L598,471L594,469L584,473L579,482L570,467L567,470L569,464L567,455L582,453L588,448L594,447L594,438L586,430L587,425L584,419L586,414L592,415L594,411L588,407L588,404L584,403L584,401L596,403L601,401L603,404L608,401L617,413L629,419L643,417L647,420L652,417L656,430L658,428L664,430L665,434L668,435L674,433L681,441L689,445L684,451L690,469L686,469L680,467L676,472L669,476L661,477L654,483ZM579,482L584,473L594,469L598,471L601,469L599,464L604,463L620,466L630,473L638,468L639,474L642,475L648,467L652,475L649,478L650,481L654,483L658,488L657,492L660,495L652,504L649,511L650,516L654,516L652,520L654,530L657,531L655,538L659,539L657,541L653,555L649,556L643,552L639,556L640,563L637,563L635,560L627,558L626,566L619,566L616,569L615,560L612,559L609,563L607,561L615,546L615,544L611,544L612,537L601,536L596,543L591,539L587,545L586,541L583,542L581,528L584,526L584,522L573,521L583,510L579,482ZM520,408L522,412L529,408L529,411L532,414L545,412L545,415L551,415L559,422L568,420L564,426L568,431L561,441L559,447L552,448L545,463L539,463L537,458L532,460L525,456L521,462L524,464L523,467L517,472L517,475L523,480L525,485L532,486L534,492L533,494L528,489L523,492L523,497L531,501L534,507L517,509L517,503L513,502L510,505L506,506L501,503L503,501L500,493L503,491L493,492L494,497L487,501L488,506L478,517L480,535L476,538L473,535L462,542L458,538L458,536L455,531L456,527L450,522L451,519L448,519L443,506L438,508L433,502L434,497L427,487L422,493L422,500L419,495L415,450L410,440L414,438L407,429L403,418L391,412L390,408L396,398L390,394L390,389L395,386L396,389L401,387L407,389L414,402L427,411L428,407L433,407L434,412L438,411L440,412L440,417L443,412L451,412L451,403L455,401L458,403L460,396L463,398L462,403L472,397L467,387L479,381L484,391L489,390L488,392L499,394L502,405L501,409L505,412L514,413L520,408ZM402,501L405,496L407,499L409,497L411,484L415,487L416,480L418,480L420,498L422,500L422,493L427,487L434,497L433,502L438,508L443,506L448,519L451,519L450,522L456,527L455,531L458,536L458,538L462,542L473,535L476,538L479,536L481,532L478,517L488,506L487,501L494,497L493,492L503,491L500,493L502,504L506,506L510,505L513,502L517,503L515,515L506,517L502,514L499,518L495,515L490,521L492,524L493,532L503,529L507,535L501,549L508,558L504,568L506,574L513,573L515,578L519,581L522,579L525,581L528,580L531,584L530,590L526,591L520,598L516,594L510,598L507,604L502,607L498,605L495,610L490,605L488,609L485,606L480,612L472,606L466,613L459,611L456,616L460,624L460,637L452,636L449,625L442,631L434,631L431,620L419,617L424,602L414,597L411,583L413,579L403,579L393,583L395,577L392,569L397,557L411,545L410,512L407,510L405,512L402,501ZM713,296L717,303L716,305L711,311L700,312L695,318L694,316L692,320L688,322L676,338L679,342L678,346L674,344L671,346L665,345L649,338L647,333L652,330L652,326L658,314L653,305L649,304L649,298L653,292L654,287L662,285L665,278L662,272L655,269L663,264L654,248L655,242L664,229L669,227L670,238L676,238L686,232L689,234L694,230L698,232L702,230L702,223L716,219L720,223L722,230L724,229L725,233L723,236L726,244L740,244L734,253L741,259L745,259L750,270L742,274L735,286L725,287L720,284L718,278L714,278L713,274L712,269L716,270L716,268L707,260L711,256L705,256L698,249L695,254L684,259L687,264L679,270L679,276L684,279L691,278L694,280L701,277L702,287L699,289L699,292L708,297L713,296ZM678,437L674,433L668,435L665,434L665,430L658,428L656,430L652,417L647,420L643,417L629,419L617,413L608,402L607,394L602,389L602,383L599,381L597,374L617,369L625,365L625,362L638,362L648,357L652,340L671,346L674,344L678,346L679,344L677,351L689,345L673,359L669,367L675,368L681,375L690,375L694,381L697,381L698,387L691,392L687,386L682,385L682,394L678,397L676,403L670,404L675,409L675,414L686,418L686,429L681,431L678,437ZM843,253L830,260L818,272L810,272L801,276L789,282L784,288L779,289L778,291L771,294L770,290L779,287L781,281L772,281L772,278L776,276L776,272L781,270L788,260L781,250L780,253L771,252L760,265L750,270L745,259L741,259L734,253L742,242L741,225L745,223L749,226L754,236L760,227L769,225L774,220L780,221L785,216L790,217L792,214L796,216L802,214L810,209L812,202L821,206L824,213L830,209L830,213L835,224L840,227L837,231L837,236L839,236L844,245L841,251L843,253ZM717,303L735,307L737,314L735,321L741,325L748,325L756,315L764,312L778,319L785,317L795,320L791,326L792,329L789,331L783,329L769,335L765,335L766,339L763,339L763,344L758,346L757,343L755,343L754,345L757,348L748,355L741,365L734,366L732,372L728,373L726,378L723,379L719,373L716,376L712,377L709,375L707,378L701,368L696,369L692,375L681,375L675,368L669,367L670,363L689,345L677,351L679,344L677,336L684,329L688,322L692,320L694,316L695,318L701,312L711,311L717,303ZM720,284L717,286L713,296L708,297L699,292L699,289L702,287L701,277L706,277L706,270L710,264L716,268L716,270L712,269L713,274L714,278L718,278L720,284ZM655,553L655,547L659,539L655,538L657,531L654,530L652,520L654,516L650,516L649,511L652,504L660,495L654,483L661,477L669,476L676,472L680,467L686,469L692,469L698,463L702,466L699,470L700,473L705,470L706,466L711,468L712,472L722,474L720,481L727,490L726,501L716,507L713,504L709,506L705,521L697,526L698,535L688,550L685,570L679,566L663,572L659,568L668,560L667,556L665,554L656,557L655,553ZM741,365L739,372L756,381L766,406L766,412L773,417L774,421L782,429L782,431L779,431L760,423L753,427L763,426L774,435L760,449L751,442L732,439L734,433L726,426L731,419L729,414L734,414L737,417L739,414L738,409L734,406L732,411L725,410L723,402L719,401L722,391L716,392L714,387L705,383L703,379L694,374L696,369L701,368L707,378L709,375L712,377L716,376L719,373L723,379L726,378L728,373L732,372L734,366L741,365ZM774,435L779,439L782,446L772,451L768,448L766,442L774,435ZM772,451L765,457L759,457L755,460L760,458L762,462L772,458L779,465L785,467L776,474L782,472L783,474L783,481L779,479L775,481L779,485L777,485L779,487L776,491L778,498L772,499L770,497L767,503L764,503L765,506L759,519L756,515L748,517L746,510L740,515L736,514L732,504L733,499L732,497L727,498L727,490L720,481L721,479L732,470L734,465L734,458L742,456L740,454L743,452L746,442L751,442L760,449L763,445L768,445L768,448L772,451ZM932,202L929,213L919,216L920,220L916,213L910,211L907,221L901,222L895,229L881,230L885,238L882,242L867,239L862,235L858,237L856,243L848,252L843,253L841,251L844,245L839,236L837,236L837,231L840,227L835,224L830,213L830,209L824,213L821,206L812,202L811,204L806,202L808,197L802,182L788,186L784,169L788,166L783,158L779,158L780,152L788,156L790,153L794,158L797,150L804,147L815,147L816,156L822,163L832,162L834,164L843,162L845,167L850,169L857,167L863,169L865,180L873,180L872,183L876,190L881,189L881,185L886,181L894,200L900,199L900,195L908,194L911,191L913,194L916,192L919,198L927,202L932,202ZM387,215L423,219L432,217L456,220L467,227L481,230L491,235L504,233L504,237L512,238L540,225L583,221L598,215L608,204L623,197L614,184L622,170L631,171L635,174L649,177L665,164L683,163L691,157L697,147L709,145L711,141L716,142L734,137L741,140L750,139L747,130L728,113L716,113L710,120L700,116L692,116L686,119L682,116L680,111L685,108L685,102L699,78L718,84L727,77L740,73L742,69L739,66L753,43L764,33L762,24L753,21L763,12L774,9L778,11L781,15L771,24L781,30L787,26L796,30L795,41L801,49L809,51L822,49L829,47L834,43L840,45L849,55L845,63L836,72L834,81L836,89L830,90L825,102L824,111L820,103L790,126L800,136L803,137L806,135L810,137L806,141L800,140L800,144L803,148L801,150L797,150L794,158L790,153L788,156L780,152L779,158L783,158L788,166L784,169L788,186L802,182L808,197L806,202L811,204L810,209L798,216L792,214L790,217L785,216L780,221L774,220L769,225L760,227L754,236L749,226L745,223L741,225L742,241L740,244L726,244L723,236L725,233L724,229L722,230L720,223L716,219L702,223L702,230L698,232L694,230L689,234L686,232L676,238L670,238L669,227L666,227L655,242L654,248L658,255L657,260L645,263L641,261L636,266L630,264L623,275L616,276L610,281L610,278L608,278L603,284L594,280L595,283L587,289L576,302L576,309L573,309L572,314L561,315L547,306L536,303L544,288L541,282L538,282L532,284L526,294L525,312L500,320L487,311L486,308L488,306L488,300L499,290L496,280L479,286L470,284L461,288L464,291L461,295L453,293L451,288L446,287L445,281L423,272L435,257L432,252L419,253L410,258L404,259L405,253L395,243L394,241L398,238L387,215ZM774,9L810,5L829,13L833,12L842,15L853,28L863,53L869,60L869,67L873,70L873,78L880,83L891,82L897,86L904,86L915,96L921,96L921,101L925,107L924,113L928,119L952,119L962,111L981,106L987,108L985,113L988,119L979,127L974,147L967,160L963,162L962,169L959,171L942,165L935,172L928,175L932,190L932,202L927,202L919,198L916,192L913,194L911,191L908,194L900,195L900,199L894,200L886,181L881,185L881,189L876,190L872,183L873,180L865,180L863,169L857,167L850,169L845,167L843,162L834,164L832,162L822,163L816,156L815,147L803,148L800,144L800,140L806,141L810,137L806,135L803,137L800,136L790,126L820,103L824,111L825,102L830,90L836,89L834,81L836,72L845,63L849,55L840,45L834,43L829,47L822,49L809,51L801,49L795,41L796,30L787,26L781,30L771,24L781,15L774,9Z"};
+const REF_UNUSED=[[87.62,43.83],[91.14,29.65],[101.78,36.62],[103.83,36.06],[106.23,38.49],[111.75,40.84],[112.55,37.87],[114.51,38.04],[123.43,41.80],[120.38,36.07],[119.30,26.08],[108.37,22.82],[110.20,20.04],[102.83,24.88],[106.63,26.65],[113.58,22.27],[122.12,37.51],[121.55,29.87],[120.31,31.49],[112.45,34.62],[75.99,39.47],[93.51,42.83],[119.77,49.21],[123.92,47.35],[109.84,40.66],[98.49,39.73],[94.90,36.40],[88.88,29.27],[100.27,25.61],[110.29,25.27],[116.68,23.35],[114.93,25.83],[111.29,30.69],[112.14,32.04],[117.28,34.20],[121.45,37.46],[118.18,39.63],[113.30,40.08],[109.49,36.59],[104.68,31.47],[106.11,30.84],[106.93,27.73],[120.70,28.00],[118.68,24.87],[109.51,18.25],[86.15,41.76],[80.26,41.17],[81.32,43.92],[84.89,45.58],[79.92,37.11],[92.05,31.48],[94.36,29.65],[97.17,31.14],[97.01,33.00],[100.45,38.93],[94.66,40.14],[109.78,39.61],[118.89,42.26],[116.08,43.94],[111.98,43.65],[117.38,49.60],[127.53,50.24],[130.32,46.80],[129.63,44.55],[129.51,42.89],[124.35,40.00],[126.55,43.84],[101.72,26.58],[102.26,27.89],[100.80,22.00],[106.62,23.90],[109.12,21.48],[110.36,21.27],[109.41,24.33],[116.00,29.71],[118.34,29.71],[119.22,34.60],[119.53,35.42],[119.60,39.94],[114.88,40.82],[109.73,38.29],[105.72,34.58],[107.02,33.07],[107.47,31.21],[109.49,30.27],[110.00,27.57],[112.57,26.89],[113.01,25.77],[116.12,24.29],[112.53,33.00],[115.81,32.89],[115.65,34.41],[114.54,36.63],[118.36,35.10],[89.19,42.95],[82.98,46.75],[124.82,48.66],[121.97,41.12],[125.94,41.73],[103.37,23.36],[99.17,25.12],[105.94,26.25],[108.98,25.43],[113.12,23.02],[114.42,23.11],[115.97,26.29],[117.01,25.08],[119.65,29.08],[118.88,28.94],[117.62,26.27],[116.36,27.95],[111.52,36.08],[110.99,35.03],[104.61,35.58],[102.61,37.93],[106.65,35.54],[108.31,34.33],[111.00,32.63],[113.65,32.13],[113.39,31.72],[114.89,30.39],[116.98,30.54],[118.43,31.35],[116.80,33.96],[112.88,36.19],[115.49,38.87],[117.94,40.95],[120.84,40.71],[122.24,43.65],[123.80,45.62],[125.10,46.59],[126.95,47.62],[132.97,45.30],[128.88,47.73],[96.38,40.53],[99.61,31.62],[100.50,33.81],[103.17,29.98],[101.53,31.60]];
+const SHORT={'上海交通大学':'上交','中南大学':'中南','中国人民大学':'人大','中国科学技术大学':'中科大','中国科学院心理研究所':'心理所','中央财经大学':'央财','中山大学':'中大','北京大学':'北大','北京师范大学':'北师','北京航空航天大学':'北航','华东师范大学':'华东师','华中师范大学':'华中师','华中科技大学':'华科','华南师范大学':'华南师','华南理工大学':'华工','南京大学':'南大','南京师范大学':'南师','南开大学':'南开','南昌大学':'昌大','厦门大学':'厦大','吉林大学':'吉大','哈尔滨工程大学':'哈工程','四川大学':'川大','复旦大学':'复旦','大连理工大学':'大工','天津大学':'天大','山东大学':'山大','浙江大学':'浙大','深圳大学':'深大','清华大学':'清华','湖南师范大学':'湖南师','苏州大学':'苏大','西北大学':'西北','西南大学':'西南','西南财经大学':'西财','西安交通大学':'西交','郑州大学':'郑大','陕西师范大学':'陕师'};
+function school(p){return String(p.unit||'').split(/\s+/)[0];}
+function short(p){const k=school(p);return SHORT[k]||k.replace(/大学|学院|研究所/g,'').slice(0,2)||'岗';}
+function hue(str){let h=2166136261;for(const c of String(str)){h^=c.codePointAt(0);h=Math.imul(h,16777619);}return Math.abs(h)%360;}
+function tile(p,big){const t=short(p);return `<span class="tile${big?' big':''}${t.length>2?' s3':''}" style="--h:${hue(school(p))}" aria-hidden="true">${esc(t)}</span>`;}
+function cityOf(p){
+  if(p.geo&&isFinite(p.geo.lon)&&isFinite(p.geo.lat))return {name:p.geo.name||String(p.place||'').split(' · ').pop().split('/')[0]||'',ll:[+p.geo.lon,+p.geo.lat]};
+  const parts=String(p.place||'').split(/\s*·\s*/);const last=(parts[parts.length-1]||'').split('/')[0].trim();
+  if(CITY[last])return {name:last,ll:CITY[last]};
+  for(const pr in PROV)if(String(p.place||'').startsWith(pr)){const c=PROV[pr];return {name:c,ll:CITY[c]};}
+  return null;}
+const X0=73,X1=135.5,Y0=17.6,Y1=53.8,KX=.82,MW=(X1-X0)*KX,MH=Y1-Y0;
+function proj([lon,lat]){return [(lon-X0)*KX/MW*1000,(Y1-lat)/MH*1000*MH/MW];}
+function ring(n,size,cls){
+  const r=size/2-4,c=2*Math.PI*r,f=n===null?0:Math.max(.06,Math.min(1,1-n/45));
+  return `<svg class="ring ${cls||''}" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle class="trk" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke-width="5"/><circle class="val" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-f)).toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/><text class="n" x="50%" y="${size/2+(size>60?2:1)}" text-anchor="middle" dominant-baseline="middle" font-size="${size>60?22:17}">${n===null?'∞':n}</text><text class="u" x="50%" y="${size/2+(size>60?19:15)}" text-anchor="middle" font-size="${size>60?11:9.5}">${n===null?'长期':'天'}</text></svg>`;}
+const PATH=[['watch','关注'],['prep','准备'],['applied','已投'],['interview','面试'],['offer','录用']];
+const RANK={watch:0,prep:1,applied:2,interview:3,offer:4};
+let posts=[],marks={},meta={},apply={},db=null;
+let cv=null,fits={};
+let ui={view:'sky',star:'',cvAxis:0,q:'',sort:'deadline',tab:'todo',sec:[],fit:[],tier:[],flags:[],sel:null,letterOpen:[],city:''};
+const pending={},timers={};
+const wide=()=>matchMedia('(min-width:900px)').matches;
+
+// ---------- data helpers ----------
+function today(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
+function parseDay(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null;}
+function daysLeft(p){const d=parseDay(p.deadline);return d?Math.round((d-today())/864e5):null;}
+function isClosed(p){if(p.status==='closed')return true;const n=daysLeft(p);return n!==null&&n<0&&p.status!=='partial';}
+function latestVer(){return 'v'+(meta.listVersion?meta.listVersion-1:5);}
+function linkify(t){return esc(t).replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,m=>`<a href="mailto:${m}">${m}</a>`);}
+function safeUrl(u){return /^https?:\/\//.test(u||'')?u:'';}
+function fitInfo(p){const e=p.eligibility;if(e&&e.fits!==undefined&&e.fits!==true)return {fits:e.fits,reason:e.reason||'',on:e.checkedOn||''};
+  const a=apply[p.id],g=a&&a.graduation_fit;if(!g||typeof g!=='object')return null;
+  const on=a.checked_at||'';
+  if(g.status==='not_fit')return {fits:false,reason:g.note||'',on};
+  if(g.status==='partial')return {fits:'partial',reason:g.note||'',on};
+  if(['ask','needs_certificate'].includes(g.status))return {fits:'unsure',reason:g.note||'',on};
+  if(['fits_2027','accepts_pending'].includes(g.status))return {fits:true,reason:g.note||'',on};
+  return null;}
+
+function isFocus(p){return p.section!=='postdoc';}
+function isPd(p){return p.section==='postdoc';}
+function isBk(p){return p.section==='backup'||p.tier==='非211';}
+function pinned(p){return Array.isArray(meta.pinned)&&meta.pinned.includes(p.id);}
+function inTodo(p){return isFocus(p)||pinned(p);}
+const REQ=['doc','letter','sign','get'];
+function needOf(p){if(Array.isArray(p.need)&&p.need.length)return p.need.filter(x=>x&&x.key&&x.label);return (p.materials||[]).map(m=>({key:m.key,kind:'doc',label:m.label}));}
+function needLine(p,withProg){
+  const t=p.needShort||'';if(!t)return '';
+  const cl=x=>/推荐/.test(x)?'a':/签名|认证|学历|证书|在读|决议书|申请表/.test(x)?'w':/没写|没查到|以系统为准|没列/.test(x)?'q':'';
+  const rank={a:0,w:1,'':2,q:3};
+  const segs=t.split(/\s*·\s*/).map((x,i)=>[x,cl(x),i]).sort((a,b)=>rank[a[1]]-rank[b[1]]||a[2]-b[2]).map(([x,c])=>c?`<span class="${c}">${esc(x)}</span>`:esc(x)).join(' · ');
+  const mt=mats(p);const pr=withProg&&mt.done?` <span class="k">· 已备 ${mt.done}/${mt.all}</span>`:'';
+  return `<div class="r4"><span class="k">要交：</span>${segs}${pr}</div>`;}
+let levels={};
+function lvOf(p){const r=levels[p.id];if(!r)return null;const L=(r.levels||r.items||[]).map(x=>({program:x.program||x.name||x.title||'',title:x.title&&x.program?x.title:(x.position||x.rank||''),req:x.requirements||x.requirement||x.req||'',verdict:String(x.verdict||x.status||x.eligibility||x.can_apply||''),reason:x.reason||x.note||'',rec:!!(x.recommended||x.recommend),sources:x.sources||(x.source?[x.source]:[]),track:x.track||'',bianzhi:x.bianzhi||'',pay:x.pay||'',wants:x.wants||null,competition:x.competition||'',stretch:!!x.stretch,blocked:x.blocked_by||''}));
+  let ri=L.findIndex(x=>x.rec);const top=r.recommended||r.recommend||r.recommended_level;
+  if(ri<0&&top!=null){if(typeof top==='number')ri=top;else{const t=String(typeof top==='object'?(top.program||top.title||top.name||''):top);ri=L.findIndex(x=>t&&(t.includes(x.program)||x.program.includes(t)));}}
+  for(const x of L)if(isPdLevel(x.program))x.rec=false;
+  if(r.stretch){const st=String(typeof r.stretch==='object'?(r.stretch.program||''):r.stretch);for(const x of L)if(st&&(x.program===st||x.program.includes(st)))x.stretch=true;}
+  if(ri>=0&&L[ri]&&!isPdLevel(L[ri].program))L[ri].rec=true;else ri=-1;
+  const ck=r.checked_at||r.checkedOn||(L.map(x=>(r.levels||[])[0]&&r.levels[0].checked_at).find(Boolean))||'';
+  return {levels:L,rec:ri>=0?L[ri]:null,recText:typeof top==='string'?top:'',recWhy:r.recommended_reason||'',ask:r.ask_first||[],checked:ck,note:r.note||''};}
+function isPdLevel(t){return /博士后|博后/.test(t||'')&&!/出站/.test(t||'');}
+function recName(v){if(!v)return '';if(!v.rec)return isPdLevel(v.recText)?'':v.recText;if(isPdLevel(v.rec.program))return '';const pg=v.rec.program.replace(/（[^）]*）/g,'').trim(),tt=v.rec.title;return tt&&!/公告没写|须有/.test(tt)&&!pg.includes(tt)?`${pg}（${tt}）`:pg;}
+function recLine(p){const v=lvOf(p);if(!v)return '';const t=recName(v);const st=v.levels.find(x=>x.stretch);const sn=st?st.program.replace(/（[^）]*）/g,''):'';if(t)return `<div class="rec">建议报：${esc(t)}${sn&&sn!==t?` · 可以冲：${esc(sn)}`:''}</div>`;return v.levels.length&&v.levels.every(x=>vcls(x.verdict)==='no')?'<div class="rec no">层级：这次都报不了</div>':'';}
+function vcls(s){return /不走这一类/.test(s)?'na':/不能|不可|no|false/i.test(s)?'no':/先问|ask|待|确认/i.test(s)?'ask':/能报|可报|yes|true|ok/i.test(s)?'ok':'ask';}
+function isUnfit(p){const f=fitInfo(p);return !!f&&f.fits===false;}
+function batchUnfit(p){const f=fitInfo(p);return !!f&&f.fits==='partial';}
+function urgentOk(p){return !isUnfit(p)&&!batchUnfit(p)&&p.lead!==false;}
+function live(p){return !isClosed(p)&&!isUnfit(p);}
+function dropped(p){return (marks[p.id]||{}).state==='drop';}
+function active(p){return live(p)&&!dropped(p);}
+function hasMark(m){return !!(m&&(m.state||m.note||Object.values(m.checked||{}).some(Boolean)));}
+function md(s){const d=parseDay(s);return d?`${d.getMonth()+1} 月 ${d.getDate()} 日`:'';}
+function due(p){
+  const n=daysLeft(p);
+  if(isClosed(p))return {t:'已截止',c:'dim'};
+  if(isUnfit(p)||dropped(p))return {t:'',c:'dim'};
+  if(batchUnfit(p))return {t:/长期|常年|全年/.test(p.deadlineText)?'长期':'另有批次',c:'dim'};
+  if(n===null)return {t:/长期|常年|全年|随时|滚动/.test(p.deadlineText)?'长期':'未注明',c:'dim'};
+  if(n<0)return {t:'部分已过',c:'dim'};
+  if(n===0)return {t:'今天',c:'hot',s:'截止'};
+  return {t:`${n} 天`,c:n<=3?'hot':n<=14?'near':'',s:md(p.deadline)};
+}
+function mats(p){const m=marks[p.id]||{};const ch=m.checked||{};const L=needOf(p).filter(x=>REQ.includes(x.kind||'doc'));return {done:L.filter(x=>ch[x.key]).length,all:L.length};}
+
+// ---------- filtering ----------
+function filtered(){return posts.filter(p=>{
+  const m=marks[p.id];
+  if(ui.tab==='mine'&&!hasMark(m))return false;
+  if(ui.city){const c=cityOf(p);if(!c||c.name!==ui.city)return false;}
+  if(ui.sec.length&&!ui.sec.includes(p.section))return false;
+  if(ui.fit.length&&!ui.fit.includes(p.fit))return false;
+  if(ui.tier.length&&!ui.tier.includes(p.tier))return false;
+  const n=daysLeft(p);
+  if(ui.flags.includes('soon')&&!(active(p)&&urgentOk(p)&&n!==null&&n>=0&&n<=14))return false;
+  if(ui.flags.includes('new')&&p.addedIn!==latestVer())return false;
+  if(ui.flags.includes('gap')&&!(p.gaps||[]).length)return false;
+  if(ui.flags.includes('plan')&&!planKind(p))return false;
+  if(ui.q){const a=apply[p.id]||{};const hay=[p.unit,p.note,p.place,p.kind,p.deadlineText,SECS[p.section],p.tierLabel,...(p.rows||[]).map(r=>r.v),...(p.links||[]).map(l=>l.title),(m&&m.note)||'',...((a.email||{}).to||[])].join(' ').toLowerCase();
+    if(!ui.q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>hay.includes(w)))return false;}
+  return true;});}
+function dk(p){const n=daysLeft(p);return isClosed(p)?1e6:isUnfit(p)?5e5:batchUnfit(p)?1e5:(n===null||n<0?1e5:n);}
+function sorted(a){a=a.slice();
+  if(ui.sort==='deadline')a.sort((x,y)=>dk(x)-dk(y)||FITRANK[x.fit]-FITRANK[y.fit]||x.order-y.order);
+  else if(ui.sort==='fit')a.sort((x,y)=>(isClosed(x)-isClosed(y))||(isUnfit(x)-isUnfit(y))||FITRANK[x.fit]-FITRANK[y.fit]||dk(x)-dk(y)||x.order-y.order);
+  else if(ui.sort==='ai')a.sort((x,y)=>aiRank(x)-aiRank(y)||dk(x)-dk(y)||x.order-y.order);
+  else if(ui.sort==='checked')a.sort((x,y)=>String(x.checkedOn).localeCompare(String(y.checkedOn))||x.order-y.order);
+  else a.sort((x,y)=>x.order-y.order);
+  return a;}
+function groups(list){
+  const out=[];const add=(t,items,note)=>{if(items.length)out.push({t,items,note});};
+  if(ui.tab==='mine'){for(const [v,l] of STATES.slice(1).concat([['','有备注或勾选']]))add(l,list.filter(p=>((marks[p.id]||{}).state||'')===v));return out;}
+  const pd=ui.tab==='todo'?list.filter(isPd):[];if(pd.length)list=list.filter(p=>!isPd(p));
+  const bk=ui.tab==='todo'?list.filter(p=>isBk(p)&&!isClosed(p)):[];if(bk.length)list=list.filter(p=>!bk.includes(p));
+  const rest=list.filter(p=>active(p));const drop=list.filter(p=>live(p)&&dropped(p));const closed=list.filter(p=>isClosed(p));const unfit=list.filter(p=>!isClosed(p)&&isUnfit(p));
+  if(ui.flags.includes('plan')){
+    add('要写研究、教学或工作计划',rest.filter(p=>planKind(p)==='plan'));
+    add('要写综述（类似的材料）',rest.filter(p=>planKind(p)==='related'));
+  }else if(ui.sort==='ai'){
+    for(const l of AIL)add('AI 估计：'+l,rest.filter(p=>fitOf(p)&&fitOf(p).overall===l));
+    add('AI 估计：分析中',rest.filter(p=>!fitOf(p)||!AIL.includes(fitOf(p).overall)));
+  }else if(ui.sort==='deadline'){
+    add('14 天内截止',rest.filter(p=>{const n=daysLeft(p);return urgentOk(p)&&n!==null&&n>=0&&n<=14;}));
+    add('之后截止',rest.filter(p=>{const n=daysLeft(p);return urgentOk(p)&&n!==null&&n>14;}));
+    add('长期有效或未注明截止',rest.filter(p=>{const n=daysLeft(p);return !urgentOk(p)||n===null||n<0;}));
+  }else add('在招岗位',rest);
+  add('不投了',drop);add('你不符合条件',unfit);add('已截止',closed);
+  if(bk.length)out.push({t:'一本备选（下下策）',items:bk});
+  if(pd.length)out.push({t:'博士后（暂不考虑）',items:pd,fold:true});
+  return out;}
+
+// ---------- list ----------
+function rowHtml(p){
+  const d=due(p),m=marks[p.id]||{},fi=fitInfo(p),mt=mats(p);
+  const bits=[];
+  if(!isClosed(p)&&fi&&fi.fits===false)bits.push('<span class="x">你不符合条件</span>');
+  if(m.state)bits.push(`<span class="a">${esc(SNAME[m.state])}</span>${mt.all&&['watch','prep'].includes(m.state)?` · 材料 ${mt.done}/${mt.all}`:''}`);
+  if(!m.state&&!isClosed(p)&&!(fi&&fi.fits===false)){
+    if(p.fit==='高')bits.push('<span class="a">高相符</span>');
+    if(pinned(p))bits.push(`<span class="w">${esc(meta.pinnedNote||'投不投等你决定')}</span>`);
+    else if(fi&&fi.fits==='unsure')bits.push('<span class="w">毕业时间要先确认</span>');
+    else if(fi&&fi.fits==='partial')bits.push('<span class="w">近一批不符合</span>');
+  }
+  const ab=!isClosed(p)&&!isPd(p)?aiBadge(p):'';if(ab)bits.unshift(ab);
+  return `<li><button class="row${isClosed(p)?' closed':''}" data-open="${esc(p.id)}"${ui.sel===p.id?' aria-current="true"':''}>
+   ${tile(p)}<div><div class="r1">${esc(p.unit)}</div><div class="r2">${esc(SECS[p.section]||p.kind)} · ${esc(p.tierLabel||p.tier)} · ${esc((p.place||'').replace(/ · /g,' '))}</div>${bits.length?`<div class="r3">${bits.join(' · ')}</div>`:''}${isClosed(p)?'':recLine(p)+(isUnfit(p)?'':rowIcons(p))}</div>
+   <div class="due ${d.c}">${esc(d.t)}${d.s?`<small>${esc(d.s)}</small>`:''}</div>${CHEV}</button></li>`;}
+
+const TICK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>';
+let mapShown=false;
+function heroHtml(){
+  if(!posts.length)return '';
+  const L=posts.filter(p=>active(p)&&inTodo(p)&&!isBk(p));
+  const up=L.filter(p=>{const n=daysLeft(p);return urgentOk(p)&&n!==null&&n>=0;}).sort((a,b)=>daysLeft(a)-daysLeft(b)||FITRANK[a.fit]-FITRANK[b.fit]||a.order-b.order).slice(0,8);
+  let h='';let nextH=`<section aria-label="最近截止"><div class="htitle"><h2>最近截止</h2><span>${up.length?`最近 ${up.length} 个截止`:''}</span></div><div class="next">`;
+  nextH+=up.length?up.map(p=>{const n=daysLeft(p),a=apply[p.id]||{},ms=a.method||[];const act=ms.includes('email')?'看申请信':ms.length?'看报名步骤':'看详情';
+    return `<button class="ncard" data-open="${esc(p.id)}"><div class="top">${tile(p)}${ring(n,54,n<=3?'hot':'')}</div><div><div class="nm">${esc(p.unit)}</div><div class="sb">${n===0?'今天截止':esc(md(p.deadline))+'截止'}${pinned(p)?' · <span style="color:var(--warn)">投不投等你决定</span>':''}</div>${rowIcons(p)}</div><div class="go">${act} ›</div></button>`;}).join('')
+    :`<div class="ncard calm">最近没有快截止的岗位。可以从长期有效的岗位里慢慢挑，准备好了再投。</div>`;
+  nextH+=`</div></section>`;
+  // map
+  const C={};
+  for(const p of posts){if(!inTodo(p))continue;const c=cityOf(p);if(!c)continue;const o=C[c.name]||(C[c.name]={name:c.name,ll:c.ll,n:0,all:0,hot:false});o.all++;if(active(p)){o.n++;const d=daysLeft(p);if(urgentOk(p)&&d!==null&&d>=0&&d<=14)o.hot=true;}}
+  const cs=Object.values(C).sort((a,b)=>b.n-a.n||b.all-a.all);
+  const H=Math.round(1000*MH/MW);
+  const anim=!mapShown&&!matchMedia('(prefers-reduced-motion:reduce)').matches;mapShown=true;
+  let svg=`<svg class="map" viewBox="0 0 1000 ${H}" role="img" aria-label="岗位分布示意图：各城市的岗位数量">`;
+  svg+=`<path class="prov" d="${MAPD.p}"/><path class="outl" d="${MAPD.o}"/>`;
+  const big=[...cs].sort((a,b)=>a.n-b.n);
+  const R=c=>8+5.5*Math.sqrt(Math.max(c.n,1));
+  svg+=big.map((c,i)=>{const [x,y]=proj(c.ll);const r=R(c);const k=c.n?(c.hot?' hot':''):' off';const sel=ui.city===c.name;
+    return `<g class="${sel?'sel':''}${anim?' pop':''}" style="${anim?`animation-delay:${(i*35)}ms;`:''}transform-origin:${x.toFixed(0)}px ${y.toFixed(0)}px"><circle class="halo${k}" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(r*1.9).toFixed(0)}"/><circle class="dot${k}" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(0)}"/></g>`;}).join('');
+  // labels: biggest cities plus the selected one, placed so nothing overlaps
+  const FS=34;const boxes=cs.map(c=>{const [x,y]=proj(c.ll);const r=R(c)+2;return [x-r,y-r,x+r,y+r];});
+  const hit=(b)=>boxes.some(o=>!(b[2]<o[0]||b[0]>o[2]||b[3]<o[1]||b[1]>o[3]));
+  const want=cs.filter(c=>c.n>=3||ui.city===c.name).slice(0,6);
+  for(const c of want){const [x,y]=proj(c.ll);const r=R(c);const txt=`${c.name}${c.n?' '+c.n:''}`;const w=[...txt].reduce((a,ch)=>a+(/[\u4e00-\u9fff]/.test(ch)?FS:FS*.6),0),h=FS;
+    let placed=null;
+    for(const d of [r+8,r+44,r+84])for(const [dx,dy] of [[1,0],[-1,0],[0,-1],[0,1],[1,-1],[1,1],[-1,-1],[-1,1]]){
+      if(placed)break;
+      const ax=x+dx*d,ay=y+dy*d;const lx=dx>0?ax:dx<0?ax-w:ax-w/2;const ly=dy>0?ay:dy<0?ay-h:ay-h/2;const b=[lx-4,ly-2,lx+w+4,ly+h+2];
+      if(b[0]<0||b[2]>1000||b[1]<0||b[3]>H||hit(b))continue;placed={lx,ly,b,ax,ay,far:d>r+10};}
+    if(!placed)continue;boxes.push(placed.b);
+    if(placed.far)svg+=`<line class="lead" x1="${x.toFixed(0)}" y1="${y.toFixed(0)}" x2="${placed.ax.toFixed(0)}" y2="${placed.ay.toFixed(0)}"/>`;
+    svg+=`<text class="${ui.city===c.name?'c':''}" x="${placed.lx.toFixed(0)}" y="${(placed.ly+h*.82).toFixed(0)}" font-size="${FS}">${esc(txt)}</text>`;}
+  svg+=`</svg>`;
+  const mapH=`<section class="mapcard" aria-label="岗位分布示意"><div class="htitle" style="margin:2px 4px 0"><h2>岗位分布示意</h2><span><i class="lg"></i>两周内有截止 · 点城市筛选</span></div><div class="mapwrap" style="position:relative">${svg}<div id="mapchoose"></div></div><div class="cities">${cs.filter(c=>c.n).map(c=>`<button class="cchip" data-city="${esc(c.name)}" aria-pressed="${ui.city===c.name}">${esc(c.name)}<b>${c.n}</b></button>`).join('')}</div></section>`;
+  // journey
+  const cnt=PATH.map(([v])=>posts.filter(p=>(marks[p.id]||{}).state===v).length);
+  let top=-1;cnt.forEach((n,i)=>{if(n)top=i;});
+  const msg=cnt[4]?`拿到 ${cnt[4]} 个录用了，恭喜！`:cnt[3]?`有 ${cnt[3]} 个面试在路上，加油。`:cnt[2]?`已经投出 ${cnt[2]} 份，每一份都算数。`:top>=0?'已经在路上了。材料备齐就可以投。':'还没开始也没关系。打开一个岗位点“关注”，路就从这里开始。';
+  const jH=`<section class="journey" aria-label="我的进度"><div class="htitle" style="margin:0 2px 6px"><h2>我的进度</h2></div><div class="jpath"><span class="jfill" style="width:${top>0?top/4*80:0}%"></span>${PATH.map(([v,l],i)=>`<button class="jn${cnt[i]?' on':''}" data-tab="mine"><i>${cnt[i]}</i><span>${l}</span></button>`).join('')}</div><p class="jmsg">${esc(msg)}</p></section>`;
+  const nx=up[0];const nxa=nx?(apply[nx.id]||{}):{};const act=nx?((nxa.method||[]).includes('email')?'看申请信':(nxa.method||[]).length?'看报名步骤':'看详情'):'';
+  const lead=nx?`<section class="lead" aria-label="下一颗"><p class="lk">下一颗 · ${esc(md(nx.deadline))}截止</p><div class="lrow"><h2 class="ln">${esc(school(nx))}<small>${esc(String(nx.unit).replace(school(nx),'').trim())}</small></h2><div class="ld"><b>${daysLeft(nx)}</b><span>天</span></div></div><button class="lbtn" data-open="${esc(nx.id)}">${act}</button></section>`:'';
+  const V=ui.view||'sky';
+  const tabs=`<div class="vseg" role="tablist" aria-label="视图">${[['sky','星图'],['map','地图']].map(([v,l])=>`<button role="tab" aria-selected="${V===v}" data-view="${v}">${l}</button>`).join('')}</div>`;
+  let view='';
+  if(V==='map')view=mapH;
+  else if(V==='all')view=ovwHtml();
+  else view=`<section class="skycard" aria-label="岗位星图"><div class="skyw">${skySvg({W:400,H:400,id:'sky',anim:!mapShown,bk:ui.showBk})}<div id="spop">${ui.star?starPop(ui.star):''}</div></div><p class="skey"><span class="k hot"></span>两周内截止<span class="k hol"></span>其他岗位（离中心越近越快截止）</p>${(()=>{const nb=skyPosts(true).length;return nb?`<button class="bkt" data-bk aria-pressed="${!!ui.showBk}">${ui.showBk?'隐藏':'显示'}一本备选 ${nb} 个</button>`:'';})()}</section>`;
+  mapShown=true;
+  return lead+tabs+view+nextH+jH;
+}
+function nFilters(){return (ui.city?1:0)+ui.sec.length+ui.fit.length+ui.tier.length+ui.flags.length+(ui.sort!=='deadline'?1:0);}
+function renderList(){
+  const L=posts.filter(p=>active(p)&&isFocus(p)&&!isBk(p));
+  const soon=L.filter(p=>{const n=daysLeft(p);return urgentOk(p)&&n!==null&&n>=0&&n<=14;}).length;
+  const applied=posts.filter(p=>['applied','interview','offer'].includes((marks[p.id]||{}).state)).length;
+  const nR=L.filter(p=>p.section==='research').length;
+  $('sum').innerHTML=posts.length?`<b>${L.length-nR}</b> 教职${nR?` · <b>${nR}</b> 研究员岗`:''} · <b class="${soon?'hot':''}">${soon}</b> 个两周内截止${applied?` · 已投 <b>${applied}</b>`:''}`:($('sum').textContent||'正在读取数据…');
+  for(const b of $('tabs').children)b.setAttribute('aria-pressed',String(b.dataset.tab===ui.tab));
+  $('fBtn').classList.toggle('on',nFilters()>0);
+  const act=[];
+  for(const g of ['sec','fit','tier','flags'])for(const v of ui[g]){const l=(F[g].find(x=>x[0]===v)||[])[1];if(l)act.push(`<button class="pill" data-rm="${g}:${esc(v)}">${esc(l)}<span aria-hidden="true">×</span><i class="vh">取消</i></button>`);}
+  if(ui.city)act.push(`<button class="pill" data-rm="city:">${esc(ui.city)}<span aria-hidden="true">×</span><i class="vh">取消</i></button>`);
+  if(ui.sort!=='deadline')act.push(`<button class="pill" data-rm="sort:">${esc(SORTS.find(s=>s[0]===ui.sort)[1])}<span aria-hidden="true">×</span></button>`);
+  $('activeF').innerHTML=act.join('');
+  document.body.classList.toggle('cvtab',ui.tab==='cv');
+  if(ui.tab==='cv'){$('hero').innerHTML='';$('hero').hidden=true;$('activeF').innerHTML='';$('list').innerHTML=cvHtml();return;}
+  $('hero').innerHTML=ui.q?'':heroHtml();$('hero').hidden=!!ui.q;
+  if(!posts.length){$('list').innerHTML=`<div class="empty"><b>${$('net').textContent?'暂时读不到岗位':'正在读取岗位…'}</b></div>`;return;}
+  const shown=sorted(filtered());
+  let html='';
+  if(!shown.length){
+    html=`<div class="empty"><b>${ui.q?`没有找到“${esc(ui.q)}”`:ui.tab==='mine'?'还没有标记过的岗位':'没有符合筛选的岗位'}</b>${ui.tab==='mine'&&!ui.q&&!nFilters()?'打开一个岗位，改“我的进度”或勾选材料，就会出现在这里。':'换个关键词，或清除筛选再看看。'}${ui.q||nFilters()?'<br><button class="cbtn" data-clear>清除搜索和筛选</button>':''}</div>`;
+  }else{
+  const npl=posts.filter(p=>!isPd(p)&&!isClosed(p)&&planKind(p)==='plan').length;
+  if(ui.tab==='todo'&&!ui.q&&!nFilters()&&npl)html+=`<button class="quick" data-quick="plan"><span>要写研究、教学或工作计划的岗位</span><b>${npl}</b>${CHEV}</button>`;
+  html+=groups(shown).map(g=>g.fold?`<details class="grp fold" id="pdfold"${ui.pdOpen||ui.q?' open':''}><summary><h2>${esc(g.t)} <em>${g.items.length}</em></h2><span class="fhint">博士后岗位另列，没算进上面的数字和地图</span></summary><ul class="rows">${g.items.map(rowHtml).join('')}</ul></details>`:`<section class="grp"><h2>${esc(g.t)} <em>${g.items.length}</em></h2><ul class="rows">${g.items.map(rowHtml).join('')}</ul></section>`).join('');}
+  html+=`<p class="foot">${esc(meta.lastRun?`岗位数据 ${meta.lastRun} 更新`:'')}${(()=>{const c=posts.map(p=>p.checkedOn).filter(Boolean).sort().pop();return c?`，公告最近核验 ${c}`:''})()}。投递前以官方公告为准。</p>`;
+  $('list').innerHTML=html;
+  const fd=$('pdfold');if(fd)fd.addEventListener('toggle',()=>{if(!ui.q)ui.pdOpen=fd.open;});
+}
+
+// ---------- detail ----------
+function field(lab,val,copy){return val?`<div class="item field"><div><div class="lab">${esc(lab)}</div><div class="val">${esc(val)}</div></div>${copy?`<button class="cbtn" data-copy="${esc(val)}" aria-label="复制${esc(lab)}">复制</button>`:''}</div>`:'';}
+function mailBlock(id,e,title,key){
+  if(!e)return '';const L=v=>Array.isArray(v)?v.filter(Boolean).join('，'):(v||'');
+  const open=ui.letterOpen.includes(id+key);
+  let h=`<div class="sec"><h3>${esc(title)}</h3><div class="box">`;
+  const rcN=e.recipient_check==='confirmed'?'<span class="offm ok">官网核实过</span>':e.recipient_check?'<span class="offm no">官网上没核实到</span>':'';
+  h+=(rcN?field('收件人',L(e.to),true).replace('<div class="lab">收件人</div>','<div class="lab">收件人'+rcN+'</div>'):field('收件人',L(e.to),true))||(e.body?`<div class="item"><div class="lab" style="font-size:13px;color:var(--ink3)">收件人</div><div style="color:var(--warn);font-size:15px">公告页面没写收件邮箱，见下方提醒</div></div>`:'');
+  h+=field('抄送',L(e.cc),true);
+  if(e.subject)h+=`<div class="item field"><div><div class="lab">邮件主题</div><div class="val">${esc(e.subject)}</div>${e.subject_rule?`<p class="subj">${esc(e.subject_rule)}</p>`:''}</div><button class="cbtn" data-copy="${esc(e.subject)}" aria-label="复制邮件主题">复制</button></div>`;
+  if((e.attachments||[]).length)h+=`<div class="item"><div class="lab" style="font-size:13px;color:var(--ink3);margin-bottom:2px">附件</div><div style="font-size:15px;color:var(--ink2)">按上面“要交的材料”准备，一起附上</div></div>`;
+  if(e.body)h+=`<div class="item"><div class="lab" style="font-size:13px;color:var(--ink3);margin-bottom:6px">正文</div><pre class="letter${open?' open':''}" data-letter>${esc(e.body)}</pre>${open?'':`<button class="linkbtn" data-expand="${esc(id+key)}">展开全文</button>`}</div>`;
+  h+=`</div>`;
+  if(e.body)h+=`<div style="margin-top:12px"><button class="pbtn" data-copybody="${esc(key)}">复制正文</button></div>`;
+  return h+`</div>`;
+}
+function applyHtml(p){
+  const a=apply[p.id];
+  if(!a||!((a.method||[]).length||a.email||a.system))return `<div class="sec"><h3>怎么投递</h3><div class="box"><div class="item" style="font-size:15px;color:var(--ink2)">申请信和报名步骤还在准备。可以先按下面“岗位信息”里的联系方式和材料办理。</div></div></div>`;
+  const M={email:'发邮件',system:'网上报名',qr:'扫码投递'};
+  const ms=(a.method||[]).map(m=>M[m]||m);
+  let h='';
+  if(ms.length>1||a.recommendation_letters)h=`<div class="sec"><h3>怎么投递</h3><div class="box"><div class="item methods">${ms.length>1?`要${esc(ms.join('，也要'))}`:esc(ms[0]||'')}${a.recommendation_letters?`<div style="${ms.length?'margin-top:4px;':''}font-size:15px;color:var(--ink2)">推荐信：${esc(a.recommendation_letters)}</div>`:''}</div></div></div>`;
+  const sy=a.system;
+  if(sy){h+=`<div class="sec"><h3>${(a.method||[]).includes('qr')?'扫码投递':'网上报名'}</h3><div class="box">`;
+    if((sy.steps||[]).length)h+=`<div class="item"><ol class="steps">${sy.steps.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol></div>`;
+    if((sy.prepare||[]).length)h+=`<div class="item" style="font-size:15px;color:var(--ink2)">要准备的东西见上面“要交的材料”</div>`;
+    if(safeUrl(sy.url))h+=`<div class="item field"><div><div class="lab">报名网址</div><div class="val" style="font-size:14px">${esc(sy.url)}</div></div><button class="cbtn" data-copy="${esc(sy.url)}">复制</button></div>`;
+    h+=`</div>`;
+    if(safeUrl(sy.url))h+=`<div style="margin-top:12px"><a class="pbtn ghost" href="${esc(sy.url)}" target="_blank" rel="noopener">打开报名网站</a></div>`;
+    h+=`</div>`;}
+  h+=mailBlock(p.id,a.email,'申请邮件','e');
+  if(a.extra_email&&a.email)h+=`<p class="small twol">这个岗位有两封信，选一封发，不要两封都发</p>`;
+  if(a.extra_email)h+=mailBlock(p.id,a.extra_email,a.extra_email.label||'另一封邮件','x');
+  if((a.reminders||[]).length)h+=`<div class="sec"><h3>提醒</h3><div class="box">${a.reminders.map(x=>`<div class="item" style="font-size:15px">${esc(x)}</div>`).join('')}</div></div>`;
+  h+=`<p class="small">草稿只写不寄，发不发由你决定。${a.checked_at?'核对于 '+esc(a.checked_at)+'。':''}${a.source_check?esc(a.source_check)+'。':''}</p>`;
+  return h;
+}
+function sourcesHtml(p){const a=apply[p.id]||{};
+  return (a.sources||[]).length?`<div class="sec"><h3>申请信依据的公告</h3><div class="box">${a.sources.map(l=>safeUrl(l.url)?`<a class="lnk" href="${esc(l.url)}" target="_blank" rel="noopener"><span>${esc(l.title||l.url)}</span>${EXT}</a>`:`<div class="lnk" style="color:var(--ink)"><span>${esc(l.title)}</span></div>`).join('')}</div></div>`:'';
+  return h;
+}
+
+const KB={letter:'推荐信',sign:'要签名',get:'要去办'};
+const STEPI='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg>';
+function needHtml(p,m,mt){
+  const N=needOf(p);const ch=m.checked||{};
+  const req=N.filter(x=>REQ.includes(x.kind||'doc')),steps=N.filter(x=>x.kind==='step'),tips=N.filter(x=>x.kind==='tip');
+  const st=p.needStatus||'';
+  let h=`<div class="sec"><h3>要交的材料${req.length?` · ${mt.all} 项`:''}</h3>`;
+  if(st==='unknown')h+=`<div class="callout w" style="margin:0 0 10px"><b>没查到要交什么：</b>${esc(p.needNote||'公告没写材料。')}</div>`;
+  else if(st==='partial')h+=`<div class="callout w" style="margin:0 0 10px"><b>公告没写全：</b>${esc(p.needNote||'')}</div>`;
+  else if(p.needNote)h+=`<p class="small" style="margin:0 16px 8px">${esc(p.needNote)}</p>`;
+  if(req.length)h+=`<div class="box">${req.map(x=>`<label class="check"><input type="checkbox" data-act="mat" data-k="${esc(x.key)}"${ch[x.key]?' checked':''}><span>${esc(x.label)}${KB[x.kind]?`<span class="kbad k-${x.kind}">${KB[x.kind]}</span>`:''}${(x.kind||'doc')==='doc'&&PLANRE.test(x.label||'')?'<span class="kbad k-plan">要写</span>':''}</span></label>`).join('')}</div>`;
+  if(steps.length)h+=`<div class="box" style="margin-top:10px">${steps.map(x=>`<div class="stepl">${STEPI}<span>${esc(x.label)}</span></div>`).join('')}</div>`;
+  if(tips.length)h+=`<p class="small" style="margin:14px 16px 6px">我的建议（学校公告没要求，可以备着）</p><div class="box tipbox">${tips.map(x=>`<label class="check"><input type="checkbox" data-act="mat" data-k="${esc(x.key)}"${ch[x.key]?' checked':''}><span style="color:var(--ink2)">${esc(x.label)}</span></label>`).join('')}</div>`;
+  if(!N.length)h+=`<div class="box"><div class="item" style="font-size:15px;color:var(--ink2)">没查到要交什么，先看公告。</div></div>`;
+  if(p.needCheckedOn)h+=`<p class="small">材料核对于 ${esc(p.needCheckedOn)}</p>`;
+  return h+`</div>`;}
+function wantsLine(w){if(!w)return '';const lab={degree:'学历',age:'年龄',experience:'经历',publications:'成果',field:'方向',fresh_graduate:'应届',openings:'人数'};
+  const out=Object.entries(w).filter(([k,v])=>v&&String(v).trim()).map(([k,v])=>{const no=/公告没写|没写|没查到/.test(v);return `<li${no?' class="q"':''}><b>${esc(lab[k]||k)}</b>${esc(v)}</li>`;});return out.length?`<ul class="wl">${out.join('')}</ul>`:'';}
+function lvBlock(x,compact){
+  const meta=[];if(x.title&&x.title!==x.program&&!x.program.includes(x.title))meta.push(x.title);
+  if(x.track&&!/^公告没写/.test(x.track))meta.push(x.track.replace(/；据.*$/,''));
+  if(x.bianzhi&&!/公告没写/.test(x.bianzhi))meta.push('编制：'+x.bianzhi);
+  if(x.pay&&!/公告没写/.test(x.pay))meta.push('待遇：'+x.pay);
+  const src=(x.sources||[]).filter(s=>s&&s.url&&/^https?:\/\//.test(s.url)).slice(0,1).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||'来源')}</a>`).join('');
+  return `<div class="lv${x.rec&&!isPdLevel(x.program)?' recd':''}"><h4>${esc(x.program||x.title)}${x.rec&&!isPdLevel(x.program)?'<span class="vd rec">建议报</span>':''}${x.stretch?'<span class="vd st">值得冲</span>':''}${x.verdict?`<span class="vd ${vcls(x.verdict)}">${esc(x.verdict==='能报'?'可以报':x.verdict)}${x.competition?` · 竞争${esc(x.competition)}`:''}</span>`:''}</h4>${meta.length?`<div class="t">${esc(meta.join(' · '))}</div>`:''}${compact?'':x.wants?wantsLine(x.wants):(Array.isArray(x.req)?`<ul class="rq">${x.req.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:x.req?`<p class="t" style="margin-top:6px">${esc(x.req)}</p>`:'')}${x.blocked&&vcls(x.verdict)==='no'?`<div class="blk">公告原文：${esc(x.blocked)}</div>`:''}${x.reason?`<div class="why">${esc(x.reason)}</div>`:''}${src?`<div class="lsrc">${src}</div>`:''}</div>`;}
+function levelsHtml(p){
+  const v=lvOf(p);if(!v||!v.levels.length)return '';
+  const L=[...v.levels].sort((a,b)=>(b.rec?1:0)-(a.rec?1:0)||({ok:0,ask:1,no:2}[vcls(a.verdict)]-{ok:0,ask:1,no:2}[vcls(b.verdict)]));
+  const top=L.filter(x=>(x.rec&&!isPdLevel(x.program))||x.stretch);const rest=L.filter(x=>!top.includes(x));const shutK=x=>vcls(x.verdict)==='no'||vcls(x.verdict)==='na';
+  const open=top.length?top:rest.filter(x=>!shutK(x)),other=rest.filter(x=>!open.includes(x)&&!shutK(x)),shut=rest.filter(x=>!open.includes(x)&&shutK(x));
+  const stl=v.levels.find(x=>x.stretch);const head=recName(v)?`<div class="lvhead"><b>建议报：${esc(recName(v))}${stl&&stl.program!==recName(v)?`，也可以冲 ${esc(stl.program)}`:''}</b>${v.recWhy?`<span>${esc(v.recWhy)}</span>`:''}</div>`:(v.recWhy?`<div class="lvhead"><span>${esc(v.recWhy)}</span></div>`:'');
+  const ask=v.ask.length?`<div class="lvask"><b>先问清楚</b>${v.ask.map(a=>`<div>${esc(a)}</div>`).join('')}</div>`:'';
+  const otherHtml=other.length?`<details class="lvmore"><summary>其他 ${other.length} 档也能报或要先问${other.filter(x=>/很高/.test(x.competition)).length*2>other.length?'（多数竞争很高）':''}</summary>${other.map(x=>lvBlock(x)).join('')}</details>`:'';
+  const shutHtml=shut.length?(open.length||other.length?`<details class="lvmore"><summary>报不了或不走的 ${shut.length} 档</summary>${shut.map(x=>lvBlock(x,true)).join('')}</details>`:shut.map(x=>lvBlock(x)).join('')):'';
+  return `<div class="sec"><h3>能报哪个层级</h3>${head}${ask}<div class="box">${open.map(x=>lvBlock(x)).join('')}${otherHtml}${shutHtml}</div>${v.checked?`<p class="small">层级核对于 ${esc(v.checked)}，按 2027 年拿证判断</p>`:''}</div>`;}
+function detailHtml(p){
+  const d=due(p),m=marks[p.id]||{},fi=fitInfo(p),mt=mats(p),n=daysLeft(p);
+  const why=(p.rows||[]).find(r=>r.k==='适配理由');
+  const dls=Array.isArray(p.deadlines)&&p.deadlines.length>1?`<div class="sec"><h3>两个截止日</h3><div class="box">${p.deadlines.map(d=>`<div class="item"><div><div class="val">${esc(d.label)}</div><div class="lab">${esc(d.date)} 截止${(()=>{const n=Math.round((parseDay(d.date)-today())/864e5);return n>=0?` · 还有 ${n} 天`:''})()}</div></div></div>`).join('')}</div></div>`:'';
+  const badges=[(p.fitLabel||p.fit)?`<span class="badge ${p.fit==='高'?'a':''}">${esc(p.fitLabel||p.fit)}</span>`:'',`<span class="badge">${esc(p.kind)}</span>`].filter(Boolean);
+  if(p.addedIn===latestVer())badges.push('<span class="badge">本版新收录</span>');
+  if(p.status==='partial')badges.push('<span class="badge w">部分已截止</span>');
+  if(fi&&fi.fits===true)badges.push('<span class="badge g">2027 年拿证可报</span>');
+  let big;
+  if(isClosed(p))big=`<b>已截止</b>`;
+  else if(fi&&fi.fits===false)big=`<b style="color:var(--ink3)">你不符合条件</b>${n!==null&&n>=0?`<span>${esc(md(p.deadline))}截止</span>`:''}`;
+  else if(n!==null&&n>=0)big=`<b class="${d.c}">${n===0?'今天截止':`还有 ${n} 天`}</b><span>${esc(md(p.deadline))}截止</span>`;
+  else big=`<b>${esc(d.t==='长期'?'长期有效':d.t)}</b>`;
+  const dl=p.deadlineText&&!/^长期有效。?$/.test(p.deadlineText)?p.deadlineText:'';
+  const showRing=!isClosed(p)&&!(fi&&fi.fits===false)&&!batchUnfit(p);
+  const alv=aiLevel(p);
+  let h=`<div class="dhead"><div class="starhd">${starHead(p)}<div class="shlv">${alv?`<b class="lv-${aiTone(alv)}">${esc(alv)}</b><span>AI 估计</span>`:(pubMode?'':`<b class="lv-q">分析中</b><span>AI 估计</span>`)}</div></div><div class="dhero"><div class="grow"><h2>${esc(p.unit)}</h2><p class="dmeta">${esc(SECS[p.section]||'')} · ${esc(p.tierLabel||p.tier)} · ${esc(p.place)}</p></div></div>
+   ${n!=null||isClosed(p)?'':'<!--'}<div class="dbig" style="align-items:center">${showRing?ring(n!==null&&n>=0?n:null,72,d.c==='hot'?'hot':''):''}<div><div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">${big}</div>${dl?`<p class="dline">${esc(dl)}</p>`:''}</div></div>
+   ${n!=null||isClosed(p)?'':'-->'}<div class="badges">${badges.join('')}</div>`;
+  if(fi&&fi.fits===false)h+=`<div class="callout x"><b>你不符合条件：</b>${esc(fi.reason)}</div>`;
+  else if(fi&&fi.fits==='partial')h+=`<div class="callout w"><b>部分不符合：</b>${esc(fi.reason)}</div>`;
+  else if(fi&&fi.fits==='unsure')h+=`<div class="callout w"><b>毕业时间要先确认：</b>${esc(fi.reason)}</div>`;
+  else if(fi&&fi.fits===true&&fi.reason)h+=`<div class="callout g"><b>毕业时间：</b>${esc(fi.reason)}</div>`;
+  if(p.statusNote)h+=`<div class="callout g">${esc(p.statusNote)}</div>`;
+  if(why)h+=`<p style="font-size:16px;margin:16px 0 0;line-height:1.6">${esc(why.v)}</p>`;
+  h+=`</div>`;
+  h+=dls;
+  if(!isPd(p)&&!pubMode)h+=fitHtml(p);else if(!isPd(p))h+=`<div class="sec"><div class="box chartbox"><div class="tlw"><h4>时间线</h4>${timeline(p,null)}</div></div></div>`;
+  // progress
+  const rk=m.state in RANK?RANK[m.state]:-1;
+  if(!pubMode)h+=`<div class="sec"><h3>我的进度</h3><div class="box${m.state==='drop'?' dropped':''}"><div class="path" role="group" aria-label="我的进度"><span class="pf" style="width:${rk>0?rk/4*72:0}%"></span>${PATH.map(([v,l],i)=>`<button class="step${rk>=i?' done':''}${rk===i?' cur':''}" data-step="${v}" aria-pressed="${rk===i}"><i>${TICK}</i><span>${l}</span></button>`).join('')}</div>
+   <div class="pathx"><span>${m.state==='drop'?'已标为不投':m.state?`现在：${esc(SNAME[m.state])}`:'点一个圆圈记录进度'}</span><span>${m.state&&m.state!=='drop'?'<button data-setstate="">清除</button>':''}<button data-setstate="${m.state==='drop'?'':'drop'}">${m.state==='drop'?'恢复':'不投了'}</button></span></div></div></div>`;
+  h+=needHtml(p,m,mt);
+  if(!pubMode){h+=applyHtml(p);h+=planHtml(p);h+=levelsHtml(p);h+=reportHtml(p);}
+  if(!pubMode)h+=`<div class="sec"><h3>备注</h3><div class="box"><textarea class="note" data-act="note" aria-label="备注" placeholder="套磁记录、推荐人、提交日期…">${esc(m.note||'')}</textarea></div><p class="saved" data-saved></p></div>`;
+  // info
+  const rows=(p.rows||[]).filter(r=>r.k!=='适配理由');
+  if(p.note||rows.length)h+=`<div class="sec"><h3>岗位信息</h3><div class="box">${p.note?`<div class="item" style="font-size:15px">${esc(p.note)}</div>`:''}${rows.map(r=>`<div class="item"><dl class="kv" style="margin:0"><dt>${esc(r.k)}</dt><dd>${linkify(r.v)}</dd></dl></div>`).join('')}</div></div>`;
+  if((p.gaps||[]).length)h+=`<div class="sec"><h3>还没查清的</h3><div class="box">${p.gaps.map(g=>`<div class="item" style="font-size:15px;color:var(--warn)">${esc(g)}</div>`).join('')}</div></div>`;
+  const off=p.official||null;const lks=(()=>{const a=(p.links||[]).slice();if(off&&off.url&&safeUrl(off.url)){const i=a.findIndex(l=>l.url===off.url);const o=i>=0?a.splice(i,1)[0]:{title:'学校官网公告',url:off.url};a.unshift(o);}return a;})();
+  if(lks.length)h+=`<div class="sec"><h3>公告链接${off?(off.status==='官网已核实'?`<span class="offm ok">官网已核实 ${esc((off.checked||'').slice(5).replace('-','/'))}</span>`:`<span class="offm no">${esc(off.status==='官网打不开'?'官网打不开':'官网未核实')}</span>`):''}</h3>${off&&off.status!=='官网已核实'&&off.note?`<p class="small" style="margin:0 0 8px">${esc(off.note)}</p>`:''}<div class="box">${lks.map(l=>safeUrl(l.url)?`<a class="lnk" href="${esc(l.url)}" target="_blank" rel="noopener"><span>${esc(l.title||l.url)}</span>${EXT}</a>`:`<div class="lnk" style="color:var(--ink)"><span>${esc(l.title)}</span></div>`).join('')}</div></div>`;
+  h+=sourcesHtml(p);
+  h+=`<p class="small" style="margin-top:20px">公告最后核验 ${esc(p.checkedOn||'未知')}${p.addedIn?' · 收录于 '+esc(p.addedIn):''}</p>`;
+  return h;
+}
+function infoHtml(){
+  let h=`<div class="dhead"><h2>说明</h2><p class="dmeta">${esc(meta.lastRunNote||'')}</p></div>`;
+  if(meta.advice)h+=`<div class="sec"><h3>投递优先级建议</h3><div class="box"><div class="item" style="font-size:15px;line-height:1.65">${esc(meta.advice)}</div></div></div>`;
+  if(meta.general)h+=`<div class="sec"><h3>通用门槛</h3><div class="box"><div class="item" style="font-size:15px;line-height:1.65">${esc(meta.general)}</div></div></div>`;
+  if((meta.coverage||[]).length)h+=`<div class="sec"><h3>已查过、没见到在招心理学教职的学校</h3><div class="box"><table class="cov">${meta.coverage.map(r=>`<tr><td>${esc(r.area)}</td><td>${esc(r.result)}</td></tr>`).join('')}</table></div>${meta.coverageNote?`<p class="small">${esc(meta.coverageNote)}</p>`:''}</div>`;
+  h+=`<p class="small" style="margin-top:20px">这里列的是大陆高校心理学相关的教职和研究员岗位，内容来自各校公开的招聘公告，按截止日排列。“官网已核实”表示在学校官网上找到了原文；“官网未核实”表示只找到转载页。投递前以学校官方公告为准。</p>`;
+  return h;
+}
+function renderDetail(keepScroll){
+  const det=$('detail');const y=det.scrollTop;
+  const id=ui.sel;const p=id&&id!=='__info'?posts.find(x=>x.id===id):null;
+  if(!id||(!p&&id!=='__info')){$('dwrap').innerHTML='';$('ph').style.display='';$('app').classList.remove('show');return;}
+  $('ph').style.display='none';
+  const title=p?p.unit:'说明';
+  $('dwrap').innerHTML=`<div class="navbar" id="nav"><button class="navback" data-back><svg viewBox="0 0 13 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2 2.5 10.5 11 19"/></svg>返回</button><div class="navtitle">${esc(title)}</div><span class="navspacer"></span></div><div class="dbody"${p?` data-id="${esc(p.id)}"`:''}>${p?detailHtml(p):infoHtml()}</div>`;
+  $('app').classList.add('show');
+  det.scrollTop=keepScroll?y:0;navShade();
+}
+function navShade(){const n=$('nav');if(n)n.classList.toggle('scrolled',$('detail').scrollTop>40);}
+function render(){
+  if(wide()&&(!ui.sel||autoPicked))autoSel();
+  renderList();
+  renderUpd();
+  const f=document.activeElement;const typing=f&&$('detail').contains(f)&&f.dataset&&f.dataset.act==='note';
+  if(!typing)renderDetail(true);else detailStale=true;
+}
+let detailStale=false;
+addEventListener('focusout',e=>{if(!detailStale||!(e.target&&e.target.dataset&&e.target.dataset.act==='note'))return;setTimeout(()=>{const f=document.activeElement;if(f&&f.dataset&&f.dataset.act==='note')return;detailStale=false;renderDetail(true);},400);},true);
+function openPost(id){ui.sel=id;autoPicked=false;snap();renderDetail(false);
+  for(const r of document.querySelectorAll('.row')){if(r.dataset.open===id)r.setAttribute('aria-current','true');else r.removeAttribute('aria-current');}
+  if(!wide()&&kbd){const b=$('dwrap').querySelector('[data-back]');if(b)b.focus({preventScroll:true});}}
+let kbd=false;addEventListener('keydown',()=>{kbd=true},true);addEventListener('pointerdown',()=>{kbd=false},true);
+function closeDetail(){const id=ui.sel;ui.sel=null;snap();$('app').classList.remove('show');setTimeout(()=>{if(!ui.sel)$('dwrap').innerHTML='';},340);renderList();
+  const r=id&&document.querySelector(`.row[data-open="${CSS.escape(id)}"]`);if(r)r.focus({preventScroll:true});}
+
+// ---------- sheet ----------
+function sheetHtml(){
+  const opt=(g,v,l,multi)=>{const on=multi?ui[g].includes(v):ui[g]===v;return `<button class="opt" data-g="${g}" data-v="${esc(v)}" aria-pressed="${on}"><span>${esc(l)}</span><span class="tick">✓</span></button>`;};
+  return `<div class="sheethead"><button data-reset>重置</button><h2 id="shT">筛选和排序</h2><button class="done" data-close>完成</button></div>
+  <div class="sec" style="margin-top:12px"><h3>排序</h3><div class="box">${SORTS.map(([v,l])=>opt('sort',v,l,false)).join('')}</div></div>
+  <div class="sec" style="margin-top:20px"><h3>类别</h3><div class="box">${F.sec.map(([v,l])=>opt('sec',v,l,true)).join('')}</div></div>
+  <div class="sec" style="margin-top:20px"><h3>相符度</h3><div class="box">${F.fit.map(([v,l])=>opt('fit',v,l,true)).join('')}</div></div>
+  <div class="sec" style="margin-top:20px"><h3>学校</h3><div class="box">${F.tier.map(([v,l])=>opt('tier',v,l,true)).join('')}</div></div>
+  <div class="sec" style="margin-top:20px"><h3>只看</h3><div class="box">${F.flags.map(([v,l])=>opt('flags',v,l,true)).join('')}</div></div>
+  <p class="small" style="text-align:center;margin-top:16px" id="shCount"></p>`;
+}
+function sheetCount(){const c=$('shCount');if(c)c.textContent=`当前视图 ${filtered().length} 个岗位`;}
+let lastFocus=null;
+function openSheet(){lastFocus=document.activeElement;$('sheet').innerHTML=sheetHtml();sheetCount();$('sheet').classList.add('on');$('scrim').classList.add('on');setTimeout(()=>{const b=$('sheet').querySelector('[data-close]');if(b)b.focus();},50);}
+function closeSheet(){$('sheet').classList.remove('on');$('scrim').classList.remove('on');if(lastFocus)lastFocus.focus({preventScroll:true});}
+
+// ---------- marks ----------
+function setMark(id,patch){
+  const cur=Object.assign({},marks[id]||{});
+  if(patch.checked)patch.checked=Object.assign({},cur.checked||{},patch.checked);
+  marks[id]=Object.assign(cur,patch,{updatedAt:new Date().toISOString()});
+  save(id);}
+function flag(id,txt){const b=$('dwrap').querySelector('.dbody');if(b&&b.dataset.id===id){const el=b.querySelector('[data-saved]');if(el)el.textContent=txt;}}
+function save(id){
+  if(!db){flag(id,'没连上数据，这次的改动不会保存');return;}
+  if(pending[id]){pending[id].again=true;return;}
+  pending[id]={again:false};flag(id,'保存中…');
+  const body=JSON.parse(JSON.stringify(marks[id]));
+  db.doc('marks/'+id).set(body).then(()=>flag(id,'已保存'),e=>flag(id,'没保存成功：'+(e&&e.code||'未知原因'))).finally(()=>{const a=pending[id].again;delete pending[id];if(a)save(id);});}
+
+
+function celebrate(el,v){
+  toast(v==='offer'?'拿到录用，恭喜！':v==='interview'?'进面试了，好消息':'投出去了，又近一步');
+  if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<18;i++){const sp=document.createElement('i');sp.className='spark';const a=Math.random()*Math.PI*2,d=40+Math.random()*60;
+    sp.style.cssText=`left:${cx-4}px;top:${cy-4}px;background:hsl(${Math.round(Math.random()*360)} 80% 60%);--dx:${(Math.cos(a)*d).toFixed(0)}px;--dy:${(Math.sin(a)*d-20).toFixed(0)}px;--r:${Math.round(Math.random()*360)}deg`;
+    document.body.appendChild(sp);setTimeout(()=>sp.remove(),950);}
+}
+// ---------- copy ----------
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1600);}
+function copyText(txt,el){
+  const fallback=()=>{if(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);toast('已选中，请长按或按 ⌘C 复制');}else toast('复制失败，请长按文字手动复制');};
+  try{navigator.clipboard.writeText(txt).then(()=>toast('已复制'),fallback);}catch(_){fallback();}}
+
+// ---------- events ----------
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;ui.tab=b.dataset.tab;snap();renderList();window.scrollTo({top:0});$('side').scrollTop=0;});
+let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{ui.q=e.target.value.trim();snap();renderList();},150);});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur();});
+$('fBtn').addEventListener('click',openSheet);
+$('infoBtn').addEventListener('click',()=>openPost('__info'));
+$('refBtn').addEventListener('click',()=>refresh(false));
+$('scrim').addEventListener('click',closeSheet);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('sheet').classList.contains('on'))closeSheet();else if(ui.sel&&!wide())closeDetail();}});
+$('sheet').addEventListener('click',e=>{
+  if(e.target.closest('[data-close]')){closeSheet();return;}
+  if(e.target.closest('[data-reset]')){ui.city='';ui.sort='deadline';ui.sec=[];ui.fit=[];ui.tier=[];ui.flags=[];}
+  const b=e.target.closest('.opt');
+  if(b){const g=b.dataset.g,v=b.dataset.v;if(g==='sort')ui.sort=v;else{const a=ui[g],i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v);}}
+  for(const o of $('sheet').querySelectorAll('.opt')){const g=o.dataset.g,v=o.dataset.v;o.setAttribute('aria-pressed',String(g==='sort'?ui.sort===v:ui[g].includes(v)));}
+  snap();renderList();sheetCount();
+});
+$('side').addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]');if(o){openPost(o.dataset.open);return;}
+  if(e.target.closest('[data-bk]')){ui.showBk=!ui.showBk;renderList();return;}
+  const vw=e.target.closest('[data-view]');if(vw){ui.view=vw.dataset.view;ui.star='';snap();renderList();return;}
+  const cx=e.target.closest('[data-cvax]');if(cx){ui.cvAxis=+cx.dataset.cvax;renderList();return;}
+  const sk=e.target.closest('svg#sky');if(sk){const pt=sk.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(sk.getScreenCTM().inverse());
+    const L=(window._sky_sky||[]).map(s=>[Math.hypot(s.x-q.x,s.y-q.y),s]).filter(x=>x[0]<26).sort((a,b)=>a[0]-b[0]);
+    if(!L.length){ui.star='';}else{const id=L[0][1].p.id;if(ui.star===id){openPost(id);return;}ui.star=id;}
+    const w=$('spop');renderList();const np=$('spop');if(np&&ui.star){const st=(window._sky_sky||[]).find(s=>s.p.id===ui.star);const sv=$('sky');if(st&&sv){const r=sv.getBoundingClientRect(),k=r.width/400;const x=st.x*k,y=st.y*k;np.style.left=Math.max(4,Math.min(r.width-232,x-116))+'px';np.style.top=(y>r.height*.55?y-118:y+18)+'px';}}
+    return;}
+  const sv=e.target.closest('svg.map');if(sv&&!e.target.closest('[data-city]')){const pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(sv.getScreenCTM().inverse());
+    const near=[];const seen={};for(const p of posts){if(!inTodo(p)||!active(p))continue;const c=cityOf(p);if(!c)continue;const o=seen[c.name]||(seen[c.name]={name:c.name,n:0,ll:c.ll});o.n++;}
+    for(const c of Object.values(seen)){const [x,y]=proj(c.ll);const d=Math.hypot(x-q.x,y-q.y);if(d<70)near.push([d,c]);}
+    near.sort((a,b)=>a[0]-b[0]);const box=$('mapchoose');
+    if(near.length===1||(near.length>1&&near[1][0]-near[0][0]>45)){box.innerHTML='';const v=near[0][1].name;ui.city=ui.city===v?'':v;snap();renderList();return;}
+    if(near.length>1){const r=sv.getBoundingClientRect();box.className='mapchoose';box.style.left=Math.max(4,Math.min(r.width-220,e.clientX-r.left-100))+'px';box.style.top=Math.max(4,e.clientY-r.top-70)+'px';
+      box.innerHTML=near.slice(0,5).map(([d,c])=>`<button class="cchip" data-city="${esc(c.name)}">${esc(c.name)}<b>${c.n}</b></button>`).join('');}
+    return;}
+  const cy=e.target.closest('[data-city]');if(cy){const v=cy.dataset.city;ui.city=ui.city===v?'':v;if(ui.city&&ui.tab==='mine')ui.tab='todo';snap();renderList();if(ui.city){const l=$('tabs');const y=l.getBoundingClientRect().top+window.scrollY-8;if(!wide())window.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});else $('side').scrollTo({top:l.offsetTop-8});}return;}
+  const qk=e.target.closest('[data-quick]');if(qk){if(!ui.flags.includes(qk.dataset.quick))ui.flags.push(qk.dataset.quick);snap();renderList();window.scrollTo({top:0});return;}
+  const r=e.target.closest('[data-rm]');if(r){const [g,v]=r.dataset.rm.split(':');if(g==='sort')ui.sort='deadline';else if(g==='city')ui.city='';else ui[g]=ui[g].filter(x=>x!==v);snap();renderList();return;}
+  const t=e.target.closest('[data-tab]');if(t&&!t.closest('#tabs')){ui.tab=t.dataset.tab;snap();renderList();window.scrollTo({top:0});return;}
+  if(e.target.closest('[data-clear]')){ui.q='';$('q').value='';ui.city='';ui.sec=[];ui.fit=[];ui.tier=[];ui.flags=[];ui.sort='deadline';snap();renderList();}
+});
+$('detail').addEventListener('scroll',navShade,{passive:true});
+$('detail').addEventListener('click',e=>{
+  if(e.target.closest('[data-back]')){closeDetail();return;}
+  const x=e.target.closest('[data-expand]');if(x){ui.letterOpen.push(x.dataset.expand);snap();const pre=x.previousElementSibling;if(pre)pre.classList.add('open');x.remove();return;}
+  const st=e.target.closest('[data-step],[data-setstate]');if(st){const id=ui.sel;const v=st.hasAttribute('data-step')?st.dataset.step:st.dataset.setstate;const old=(marks[id]||{}).state||'';
+    setMark(id,{state:v});renderList();renderDetail(true);
+    if((RANK[v]??-1)>=2&&(RANK[v]>(RANK[old]??-1))){const b=$('detail').querySelector(`[data-step="${v}"] i`);celebrate(b,v);}return;}
+  const c=e.target.closest('[data-copy]');if(c){copyText(c.dataset.copy);return;}
+  const cp=e.target.closest('[data-copyplan]');if(cp){const p=posts.find(z=>z.id===ui.sel);const D=p?plansOf(p):[];const x=D[+cp.dataset.copyplan];if(x){const pl=cp.closest('.plan');const det=pl.querySelector('.plantx');const md=pl.querySelector('.md');copyText(mdPlain(x.text),{nodeType:1,_det:det,_md:md}._md&&(det.open=true,md));}return;}
+  const cb=e.target.closest('[data-copybody]');if(cb){const p=posts.find(z=>z.id===ui.sel);const a=apply[ui.sel]||{};const em=cb.dataset.copybody==='x'?a.extra_email:a.email;const pre=cb.closest('.sec').querySelector('[data-letter]');if(em&&em.body)copyText(em.body,pre);return;}
+});
+$('list').addEventListener('change',e=>{
+  if(e.target.dataset.act!=='cvchk')return;const id='_cv';
+  const cur=Object.assign({},marks[id]||{});cur.checked=Object.assign({},cur.checked||{},{[e.target.dataset.k]:e.target.checked});cur.updatedAt=new Date().toISOString();marks[id]=cur;
+  const imp=(cv&&cv.improve)||[];const n=imp.filter((x,i)=>cur.checked[x.key||'i'+(i+1)]).length;const pr=document.querySelector('[data-cvprog]');if(pr)pr.textContent=`${n}/${imp.length}`;
+  const fl=t=>{const el=document.querySelector('[data-cvsaved]');if(el)el.textContent=t;};
+  if(!db){fl('没连上数据，这次的勾选不会保存');return;}fl('保存中…');
+  pending[id]=pending[id]||{again:false};db.doc('marks/'+id).set(JSON.parse(JSON.stringify(cur))).then(()=>fl('已保存'),er=>fl('没保存成功：'+(er&&er.code||'未知原因'))).finally(()=>{delete pending[id];});
+});
+$('detail').addEventListener('change',e=>{
+  const b=e.target.closest('.dbody');if(!b||!b.dataset.id)return;const id=b.dataset.id;const act=e.target.dataset.act;
+  if(act==='state'){setMark(id,{state:e.target.value});renderList();}
+  if(act==='bf'){setMark(id,{checked:{[e.target.dataset.k]:e.target.checked}});const i=e.target.dataset.i;const n=+e.target.dataset.n;const c=(marks[id].checked)||{};let d=0;for(let j=1;j<=n;j++)if(c['bf'+i+'_'+j])d++;const el=b.querySelector(`[data-bf="${i}"]`);if(el)el.textContent=`${d}/${n}`;}
+  if(act==='mat'){setMark(id,{checked:{[e.target.dataset.k]:e.target.checked}});const p=posts.find(x=>x.id===id);const mt=mats(p);const pr=b.querySelector('[data-prog]');if(pr)pr.textContent=`${mt.done}/${mt.all}`;const br=b.querySelector('[data-bar]');if(br)br.style.width=Math.round(mt.done/mt.all*100)+'%';renderList();}
+});
+$('detail').addEventListener('input',e=>{if(e.target.dataset.act!=='note')return;const id=e.target.closest('.dbody').dataset.id;const v=e.target.value;flag(id,'输入中…');clearTimeout(timers[id]);timers[id]=setTimeout(()=>{delete timers[id];setMark(id,{note:v});},900);});
+$('detail').addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.act==='note'){const id=e.target.closest('.dbody').dataset.id;if(timers[id]){clearTimeout(timers[id]);delete timers[id];setMark(id,{note:e.target.value});}setTimeout(renderList,0);}});
+matchMedia('(min-width:900px)').addEventListener?.('change',()=>{if(wide()&&!ui.sel)autoSel();render();});
+let autoPicked=false;
+function autoSel(){if(!wide()||!posts.length)return;const s=sorted(filtered()).filter(p=>active(p));
+  if(ui.sel&&!autoPicked)return;if(ui.sel&&s.some(p=>p.id===ui.sel))return;if(s[0]){ui.sel=s[0].id;autoPicked=true;}}
+
+// ---------- hot reload state ----------
+function snap(){}
+function start(d){
+  if(d&&d.ui){const o=d.ui;for(const k of ['q','sort','tab','sel','city'])if(typeof o[k]==='string'||o[k]===null)ui[k]=o[k];for(const k of ['sec','fit','tier','flags','letterOpen'])if(Array.isArray(o[k]))ui[k]=o[k].filter(x=>typeof x==='string');}
+  if(!['todo','mine','cv'].includes(ui.tab))ui.tab='todo';if(!SORTS.some(s=>s[0]===ui.sort))ui.sort='deadline';
+  $('q').value=ui.q;render();connect();setupUpd();}
+start({});
+
+
+// ---------- update control ----------
+var WD=['日','一','二','三','四','五','六'];
+function ymd(d){return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;}
+function runsOn(sc,d){const day=ymd(d),wd=d.getUTCDay();const rules=Array.isArray(sc.rules)&&sc.rules.length?sc.rules:[{weekday:sc.weekday??1}];
+  return rules.some(r=>(!r.from||day>=r.from)&&(!r.until||day<=r.until)&&(r.days==='daily'||r.weekday==null&&r.days==null||(Array.isArray(r.weekday)?r.weekday.includes(wd):r.weekday===wd)));}
+function nextRun(sc){if(!sc||!/^\d{1,2}:\d{2}$/.test(sc.time||''))return null;const off=Number.isFinite(sc.utcOffsetMinutes)?sc.utcOffsetMinutes:480;const [hh,mm]=sc.time.split(':').map(Number);
+  const now=Date.now();const loc=new Date(now+off*60000);// clock shifted to the schedule's zone, read with UTC getters
+  for(let i=0;i<15;i++){const d=new Date(Date.UTC(loc.getUTCFullYear(),loc.getUTCMonth(),loc.getUTCDate()+i,hh,mm));if(runsOn(sc,d)&&d.getTime()-off*60000>now)return {d,off,today:i===0,tomorrow:i===1};}return null;}
+function fmtMD(d){return `${d.getUTCMonth()+1} 月 ${d.getUTCDate()} 日`;}
+var updPending=null,lastSeenRun=null;
+function runKey(m){return [m.lastRunAt||'',m.lastRun||'',m.lastRunNote||'',m.listVersion||''].join('|');}
+function renderUpd(){
+  const box=$('upd');if(!meta||(!meta.lastRun&&!meta.schedule)){box.hidden=true;return;}box.hidden=false;
+  const parts=[];if(meta.lastRun){const d=parseDay(meta.lastRun);parts.push(`<b>${d?esc(md(meta.lastRun)):esc(meta.lastRun)}</b>更新`);}
+  const nr=nextRun(meta.schedule);if(nr){const tzLocal=-new Date().getTimezoneOffset()===nr.off;parts.push(`下次自动更新${nr.today?'今天':nr.tomorrow?'明天':' '+fmtMD(nr.d)+' 周'+WD[nr.d.getUTCDay()]} ${esc(meta.schedule.time)}${tzLocal?'':'（台北）'}`);}
+  $('updWhen').innerHTML=parts.join(' · ');
+  $('updNote').textContent=meta.lastRunNote?`上次改了：${meta.lastRunNote}`:'';
+}
+function onMetaChange(){const k=runKey(meta);if(lastSeenRun!==null&&k!==lastSeenRun){const msg='清单刚更新了'+(meta.lastRunNote?'：'+meta.lastRunNote:'');toast(msg.length>60?msg.slice(0,58)+'…':msg);if(updPending){updPending=null;$('updMsg').textContent='';$('updBtn').disabled=false;}}lastSeenRun=k;}
+function setupUpd(){}
+
+
+
+// ---------- plans ----------
+var PLANRE=/计划|设想|研究陈述|教学陈述|工作思路|预期目标|规划/,RELRE=/综述/;
+function planItems(p){return needOf(p).filter(x=>(x.kind||'doc')==='doc'&&PLANRE.test(x.label||''));}
+function planKind(p){if(isPd(p))return planItems(p).length?'plan':'';if(planItems(p).length||plansOf(p).length)return 'plan';return '';}
+function plansOf(p){const a=apply[p.id]||{};const L=Array.isArray(a.plans)?a.plans:a.plan?[a.plan]:[];return L.filter(x=>x&&typeof x.text==='string'&&x.text.trim());}
+function mdInline(t){return esc(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/【拟议】/g,'<mark>【拟议】</mark>');}
+function mdHtml(t){const out=[];let list=null;const flush=()=>{if(list){out.push(`<${list.t}>${list.i.join('')}</${list.t}>`);list=null;}};
+  for(const raw of String(t).split('\n')){const l=raw.trimEnd();let m;
+    if(!l.trim()){flush();continue;}
+    if((m=/^(#{1,4})\s+(.*)$/.exec(l))){flush();out.push(`<h${Math.min(6,m[1].length+3)}>${mdInline(m[2])}</h${Math.min(6,m[1].length+3)}>`);continue;}
+    if((m=/^\s*(?:[-*]|\d+[.、])\s+(.*)$/.exec(l))){const t=/^\s*\d/.test(l)?'ol':'ul';if(!list||list.t!==t){flush();list={t,i:[]};}list.i.push(`<li>${mdInline(m[1])}</li>`);continue;}
+    flush();out.push(`<p>${mdInline(l)}</p>`);}
+  flush();return out.join('');}
+function mdPlain(t){return String(t).split('\n').map(l=>l.replace(/^#{1,4}\s+/,'').replace(/\*\*([^*]+)\*\*/g,'$1')).join('\n').replace(/\n{3,}/g,'\n\n').trim();}
+function bfParse(t){const items=[],notes=[];for(const l of String(t||'').split('\n')){const m=/^\s*\d+[.、]\s+(.*)$/.exec(l);if(m)items.push(m[1]);else if(l.trim()&&!/^#/.test(l.trim())&&!/^\*\*只有你能决定的/.test(l.trim()))notes.push(l.trim());}return {items,notes};}
+function planHtml(p){
+  const k=planKind(p);const D=plansOf(p);if(!k&&!D.length)return '';
+  const need=needOf(p).filter(x=>(x.kind||'doc')==='doc'&&(k==='related'?RELRE:PLANRE).test(x.label||''));
+  const ch=(marks[p.id]||{}).checked||{};
+  let h=`<div class="sec"><h3>${k==='related'?'综述草稿':'计划草稿'}</h3>${need.length?`<p class="small" style="margin:0 16px 8px">这个岗位要交：${esc(need.map(x=>x.label).join('、'))}</p>`:''}`;
+  if(!D.length)return h+`<div class="box"><div class="item" style="font-size:15px;color:var(--ink2)">草稿还在写，写好会出现在这里，可以直接复制。</div></div></div>`;
+  return h+D.map((x,i)=>{const bf=bfParse(x.before_final);const done=bf.items.filter((_,j)=>ch['bf'+i+'_'+(j+1)]).length;
+    return `<div class="box plan" style="margin-top:${i?10:0}px"><div class="planhd"><b>${esc(x.title||'草稿')}</b>${x.status?`<span class="vd ask">${esc(x.status)}</span>`:''}${x.lang?`<span class="small">${esc(x.lang==='zh-CN'?'中文':x.lang==='en'?'英文':x.lang)}</span>`:''}</div>
+    ${bf.items.length?`<div class="bf"><p class="bfh">定稿前只有你能决定的 · 已定 <span data-bf="${i}">${done}/${bf.items.length}</span></p>${bf.items.map((t,j)=>{const kk='bf'+i+'_'+(j+1);return `<label class="check"><input type="checkbox" data-act="bf" data-i="${i}" data-n="${bf.items.length}" data-k="${kk}"${ch[kk]?' checked':''}><span>${mdInline(t)}</span></label>`;}).join('')}${bf.notes.length?`<details class="bfn"><summary>写这份草稿时的说明</summary>${bf.notes.map(n=>`<p>${mdInline(n)}</p>`).join('')}</details>`:''}</div>`:''}
+    <details class="plantx"><summary>看全文（约 ${mdPlain(x.text).length} 字）</summary><div class="md">${mdHtml(x.text)}</div></details>
+    <div class="planbt"><button class="pbtn" data-copyplan="${i}">复制全文</button><span class="small">复制的是纯文字，不含上面要你决定的部分</span></div></div>`;}).join('')+`<p class="small">草稿是我写的，标了【拟议】的地方要改成你真想做的，投之前改成自己的话</p></div>`;}
+// ---------- AI fit ----------
+var AIL=['较高','中等','偏低','很低'];
+var DIMS=['硬性门槛','方向契合','论文成果','经历','竞争程度','时间与材料'];
+var RW={5:'很好',4:'较好',3:'一般',2:'偏弱',1:'很弱'};
+function fitOf(p){const r=fits[p.id];if(!r)return null;
+  let D=r.dimensions||r.dims||r.scores||[];
+  if(!Array.isArray(D))D=Object.entries(D).map(([k,v])=>typeof v==='object'&&v?Object.assign({name:k},v):{name:k,level:v});
+  D=D.map(x=>{const raw=x.rating??x.level??x.score??x.result??x.pass??'';const num=typeof raw==='number'?raw:(/^\d(\.\d)?$/.test(String(raw))?+raw:null);
+    let word=typeof raw==='boolean'?(raw?'通过':'不通过'):num!=null?(x.label||RW[Math.round(num)]||String(raw)):String(raw);
+    if(x.gate)word=x.gate==='pass'?'通过':x.gate==='fail'?'不通过':'待确认';return {name:String(x.name||x.dim||x.dimension||''),level:word,score:num!=null?Math.max(0,Math.min(5,Math.round(num))):lvScore(word),bar:typeof x.bar==='number'?x.bar:null,short:x.short||'',reason:x.reason||x.note||x.why||'',source:x.source||''};});
+  const ov=String(r.level||r.overall||r.success||r.odds||'');
+  const imp=r.actions||r.improve||r.how_to_improve||r.raise||[];
+  return {overall:AIL.find(l=>ov.includes(l))||ov,certainty:r.certainty||r.confidence||'',one:r.one_line||r.summary||'',strength:r.strength||r.main_strength||'',weakness:r.weakness||r.main_weakness||'',
+    actions:Array.isArray(imp)?imp:imp?[imp]:[],dims:D,sections:Array.isArray(r.sections)?r.sections.filter(x=>x&&(x.text||x.body)):[],sources:Array.isArray(r.sources)?r.sources:[],unknown:Array.isArray(r.unknown)?r.unknown:[],checked:r.checked_at||r.checkedOn||'',req:Array.isArray(r.requirements)?r.requirements:[],timeline:Array.isArray(r.timeline)?r.timeline:[],visuals:Array.isArray(r.visuals)?r.visuals:[],tags:r.tags||{},applyAs:r.apply_as||'',levelMeans:r.level_means||'',certWhy:r.certainty_why||''};}
+function aiRank(p){const f=fitOf(p);const i=f?AIL.indexOf(f.overall):-1;return i<0?9:i;}
+function aiTone(l){return l==='较高'?'ok':l==='中等'?'mid':l==='偏低'?'low':l==='很低'?'bad':'q';}
+function gateTone(v){return /不通过|不符合|未通过|不能/.test(v)?'bad':/通过|符合|能报/.test(v)?'ok':'low';}
+function aiBadge(p){const f=fitOf(p);return f&&f.overall?`<span class="aib ${aiTone(f.overall)}">AI 估计 ${esc(f.overall)}</span>`:'';}
+var STONE={'稳':'ok','一般':'mid','要问':'low','吃力':'bad','过不了':'bad'},VTONE={'硬伤':'bad','要补':'low','要问':'low','小':'q'};
+function anHtml(f,A){if(!A||!A.lead)return '';const L=x=>Array.isArray(x)?x:[];
+  const G=['过门槛','材料筛选','和别人比'];
+  let h=`<div class="sec"><h3>适不适合：${esc(A.match||'')}</h3><div class="box an"><p class="anl">${esc(A.lead)}</p>`;
+  if(L(A.fit).length)h+=`<h4 class="g">适合的地方</h4>${A.fit.map(x=>`<div class="ani"><b>${esc(x.title)}</b>${x.text?`<p>${esc(x.text)}</p>`:''}</div>`).join('')}`;
+  if(L(A.unfit).length)h+=`<h4 class="w">不适合、有风险的地方</h4>${A.unfit.map(x=>`<div class="ani"><b><span class="sv ${VTONE[x.weight]||'q'}">${esc(x.weight==='小'?'小问题':x.weight)}</span>${esc(x.title)}</b>${x.text?`<p>${esc(x.text)}</p>`:''}</div>`).join('')}`;
+  if(A.fresh&&A.fresh.text)h+=`<p class="anm"><b>应届身份：${esc({'有利':'对你有利','能报':'能报，没有写加分','不利':'反而不利','没写':'公告没写加分'}[A.fresh.effect]||'')}。</b>${esc(A.fresh.text)}</p>`;
+  h+=`</div></div><div class="sec"><h3>成功率为什么是“${esc(f.overall)}”</h3><div class="box an">`;
+  h+=L(A.stages).map((x,i)=>`<div class="ang"><i>${i+1}</i><div><b>${G[i]||''}</b><span class="sv ${STONE[x.state]||'q'}">${esc(x.state)}</span><p>${esc(x.text)}</p></div></div>`).join('');
+  if(A.why)h+=`<p class="anw">${esc(A.why)}</p>`;
+  if(A.up)h+=`<p class="anm"><b>怎样会变高：</b>${esc(A.up)}</p>`;
+  if(A.down)h+=`<p class="anm"><b>怎样会变低：</b>${esc(A.down)}</p>`;
+  if(f.certainty)h+=`<p class="anm"><b>这个估计的把握：${esc(f.certainty)}。</b>${esc(f.certWhy)}</p>`;
+  return h+`</div><p class="small">成功率指进面试的机会，是 AI 估计，不是学校给的数据。</p></div>`;}
+function dimList(f){const D=f.dims.filter(d=>d.reason);if(!D.length)return '';
+  return `<div class="dmw">${D.map(d=>{const g=/门槛/.test(d.name);const has=d.score!=null&&d.bar!=null;const w=g?d.level:has?(d.score>d.bar?'高于要求':d.score===d.bar?'刚好够':'低于要求'):'';
+    const t=g?gateTone(String(d.level)):has?(d.score>d.bar?'ok':d.score===d.bar?'mid':'bad'):'q';
+    return `<div class="dmr"><div class="dmh"><b>${esc(d.name)}</b>${w?`<span class="sv ${t}">${esc(w)}</span>`:''}${!g&&d.score!=null?`<span class="dms">你 ${d.score}${d.bar!=null?` · 岗位要求 ${d.bar}`:' · 岗位没写要求'}（满分 5${/竞争/.test(d.name)?'，越高越好争':''}）</span>`:''}</div><p>${esc(d.reason)}</p>${d.source?`<span class="src">依据：${esc(typeof d.source==='string'?d.source:(d.source.title||''))}</span>`:''}</div>`;}).join('')}</div>`;}
+function fitHtml(p){
+  const f=fitOf(p);
+  if(!f)return `<div class="aibox"><div class="aihd"><b>AI 分析</b><span class="aib q">分析中</span></div><p class="small" style="margin:4px 0 0">会从门槛、方向、论文、经历、竞争和时间六方面估计你的机会，写好后出现在这里。</p></div><div class="sec"><div class="box chartbox"><div class="tlw"><h4>时间线</h4>${timeline(p,null)}</div>${matRing(p)}</div></div>`;
+  const gate=f.dims.find(d=>/门槛/.test(d.name));
+  const tg=f.tags||{};const chips=[...(tg.strengths||[]).map(t=>`<span class="chip g">${esc(t)}</span>`),...(tg.weaknesses||tg.weak||[]).map(t=>`<span class="chip w">${esc(t)}</span>`)].join('');
+  let h=`<div class="aibox"><div class="aihd"><b>AI 估计${f.applyAs?' · 按'+esc(f.applyAs):''}</b>${gate?`<span class="gpill ${gateTone(String(gate.level))}">门槛${esc(gate.short||gate.level)}</span>`:''}</div>${f.one?`<p class="aione">${esc(f.one)}</p>`:''}${chips?`<div class="chips">${chips}</div>`:''}${(fits[p.id].would_work||[]).length?`<div class="wwk"><b>要成，这几件事得成立</b><ul>${fits[p.id].would_work.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}</div>`;
+  h+=anHtml(f,fits[p.id].analysis);
+  h+=`<div class="sec"><h3>六个方面，逐个看</h3><div class="box chartbox">${postRadar(f)}${dimList(f)}</div></div>`;
+  if(f.req.length)h+=`<div class="sec"><h3>要求对照</h3>${reqGrid(f)}</div>`;
+  h+=`<div class="sec"><div class="box chartbox"><div class="tlw"><h4>时间线</h4>${timeline(p,f)}</div>${matRing(p)}</div></div>`;
+  const vh=visHtml(f);if(vh)h+=`<div class="sec"><div class="box chartbox">${vh}</div></div>`;
+  const AS=fits[p.id].associate||[];if(AS.length)h+=`<div class="sec"><h3>副教授、副研究员这一档</h3><div class="box">${AS.map(a=>`<div class="lv"><h4>${esc(a.title)}<span class="vd ${a.likelihood==='较高'||a.likelihood==='中等'?'ok':a.likelihood==='不能报'?'no':'na'}">AI 估计 ${esc(a.likelihood)}</span>${a.line?`<span class="vd st">${esc(a.line)}</span>`:''}</h4>${a.published?`<div class="t">公告：${esc(a.published)}</div>`:''}${(a.basis||[]).length?`<ul class="rq">${a.basis.map(b=>`<li>${b.status==='met'?'✓':b.status==='not_met'?'✗':'?'} ${esc(b.item)}：${esc(b.you)}</li>`).join('')}</ul>`:''}${a.why?`<div class="why">${esc(a.why)}</div>`:''}</div>`).join('')}</div></div>`;
+  return h;}
+function reportHtml(p){const f=fitOf(p);if(!f)return '';let h='';
+
+  const parts=[];
+  for(const x of f.sections)parts.push([x.title||'分析',mdHtml(x.text||x.body||'')]);
+  if(f.actions.length)parts.push(['怎么提高机会',`<ol>${f.actions.map(a=>`<li>${esc(typeof a==='string'?a:(a.what||a.text||''))}${a&&a.when?`<span class="src">${esc(a.when)}</span>`:''}</li>`).join('')}</ol>`]);
+  if(f.unknown.length)parts.push(['还不确定的',`<ul>${f.unknown.map(u=>`<li>${esc(typeof u==='string'?u:(u.text||u.what||''))}</li>`).join('')}</ul>`]);
+  const srcs=f.sources.map(x=>typeof x==='string'?{title:x}:x).filter(x=>x&&(x.title||x.url));
+  if(srcs.length)parts.push(['参考来源',`<ul>${srcs.map(x=>`<li>${/^https:\/\//.test(x.url||"")?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title||x.url)}</a>`:esc(x.title||'')}</li>`).join('')}</ul>`]);
+  if(parts.length)h+=`<div class="sec"><h3>看完整分析</h3><p class="small" style="margin:0 16px 8px">AI 估计，用等级不用百分比${f.certainty?`；把握${esc(f.certainty)}`:''}${f.checked?` · ${esc(f.checked)}`:''}${f.levelMeans?`。${esc(f.levelMeans)}`:''}</p><div class="box rep">${parts.map(([t,b])=>`<details class="repd"><summary>${esc(t)}</summary><div class="md">${b}</div></details>`).join('')}</div></div>`;
+  return h;}
+
+// ---------- star atlas ----------
+var LVR={'较高':4,'中等':3,'偏低':2,'很低':1};
+function aiLevel(p){const f=fits[p.id];if(!f)return '';const v=String(f.level||f.overall||'');return AIL.find(l=>v.includes(l))||'';}
+function regionOf(p){const c=cityOf(p);if(!c)return '其他';const [lon,lat]=c.ll;
+  if(lat>=40&&lon>=118)return '东北';if(lon<110)return '西部';if(lat>=33.5)return '华北';if(lat<26)return '华南';if(lon>=116)return '华东';return '华中';}
+var REGS=['华北','东北','华东','华南','华中','西部','其他'];
+function skyPosts(bk){return posts.filter(p=>active(p)&&isFocus(p)&&(bk?isBk(p):!isBk(p)));}
+function starLayout(S,cx,cy,R){
+  const by={};S.forEach(p=>{const r=regionOf(p);(by[r]=by[r]||[]).push(p);});
+  const regs=REGS.filter(r=>by[r]);const n=regs.length||1;const out=[],sectors=[];
+  regs.forEach((rg,ri)=>{const a0=-Math.PI/2+ri*2*Math.PI/n,a1=a0+2*Math.PI/n;sectors.push({rg,a0,a1});
+    const L=by[rg].slice().sort((a,b)=>(daysLeft(a)??999)-(daysLeft(b)??999));
+    L.forEach((p,k)=>{const d=daysLeft(p);const t=d==null?1.06:Math.min(.98,Math.sqrt(Math.max(d,0)/150)*.98+.08);
+      const a=a0+(a1-a0)*(.14+.72*((k*0.618)%1));const lv=aiLevel(p);const sz=lv?1.6+LVR[lv]*1.1:1.4+(2-FITRANK[p.fit||'待确认'])*.9;
+      out.push({p,a,t,x:cx+Math.cos(a)*R*t,y:cy+Math.sin(a)*R*t,r:sz,filled:!!lv,hot:d!=null&&d<=14,lv});});});
+  for(let it=0;it<40;it++)for(let i=0;i<out.length;i++)for(let j=i+1;j<out.length;j++){const A=out[i],B=out[j];const dx=B.x-A.x,dy=B.y-A.y,dd=Math.hypot(dx,dy)||.01,min=A.r+B.r+7;
+    if(dd<min){const k=(min-dd)/2;A.x-=dx/dd*k;A.y-=dy/dd*k;B.x+=dx/dd*k;B.y+=dy/dd*k;}}
+  return {out,sectors};}
+function skySvg(o){
+  o=Object.assign({W:400,H:400,label:true,id:'sky',rings:true},o);
+  const cx=o.W/2,cy=o.H/2,R=Math.min(o.W,o.H)/2-44;const S=skyPosts();const {out,sectors}=starLayout(S,cx,cy,R);
+  let s='';
+  if(o.rings){[[14,'两周'],[60,'两个月'],[150,'五个月']].forEach(([d,t],i)=>{const r=R*(Math.sqrt(d/150)*.98+.08);s+=`<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" class="sk-ring${i?'':' hot'}"/><text x="${cx}" y="${(cy-r-4).toFixed(1)}" class="sk-rl">${t}</text>`;});
+    s+=`<circle cx="${cx}" cy="${cy}" r="${(R*1.06).toFixed(1)}" class="sk-ring out"/><text x="${cx}" y="${(cy+R*1.06+14).toFixed(1)}" class="sk-rl">外圈：长期招聘</text>`;
+    sectors.forEach(z=>{const x=cx+Math.cos(z.a0)*R*1.12,y=cy+Math.sin(z.a0)*R*1.12;s+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="sk-sec"/>`;
+      const m=(z.a0+z.a1)/2;s+=`<text x="${(cx+Math.cos(m)*R*1.17).toFixed(1)}" y="${(cy+Math.sin(m)*R*1.17).toFixed(1)}" class="sk-rg">${esc(z.rg)}</text>`;});
+    s+=`<circle cx="${cx}" cy="${cy}" r="3" class="sk-c"/><text x="${cx+7}" y="${cy+4}" class="sk-now">今天</text>`;}
+  // constellation lines: link stars of a region in order of days
+  const byR={};out.forEach(q=>{const r=regionOf(q.p);(byR[r]=byR[r]||[]).push(q);});
+  for(const r in byR){const L=byR[r].filter(q=>daysLeft(q.p)!=null).sort((a,b)=>daysLeft(a.p)-daysLeft(b.p));if(L.length>1)s+=`<polyline points="${L.map(q=>q.x.toFixed(1)+','+q.y.toFixed(1)).join(' ')}" class="sk-con"/>`;}
+  const anim=o.anim&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+  out.forEach((q,i)=>{const cls=`sk-st${q.hot?' hot':''}${q.filled?'':' hol'}${ui.star===q.p.id?' sel':''}`;
+    s+=`<g class="${cls}${anim?' in':''}" style="${anim?`animation-delay:${(i*22)}ms;`:''}transform-origin:${q.x.toFixed(1)}px ${q.y.toFixed(1)}px">${q.hot?`<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${(q.r+5).toFixed(1)}" class="sk-glow"/>`:''}<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${q.r.toFixed(1)}"/></g>`;});
+  if(o.label){const boxes=out.map(q=>[q.x-q.r-1,q.y-q.r-1,q.x+q.r+1,q.y+q.r+1]);const hit=b=>boxes.some(x=>!(b[2]<x[0]||b[0]>x[2]||b[3]<x[1]||b[1]>x[3]));
+    const want=out.filter(q=>q.hot||q.filled||ui.star===q.p.id).sort((a,b)=>(daysLeft(a.p)??999)-(daysLeft(b.p)??999));const done={};
+    for(const q of want){const t=short(q.p);if(done[t]&&ui.star!==q.p.id)continue;const w=[...t].length*12+2,h=13;
+      for(const [dx,dy] of [[1,0],[-1,0],[0,-1],[0,1]]){const lx=dx>0?q.x+q.r+3:dx<0?q.x-q.r-3-w:q.x-w/2,ly=dy>0?q.y+q.r+2:dy<0?q.y-q.r-2-h:q.y-h/2;const b=[lx,ly,lx+w,ly+h];
+        if(b[0]<2||b[2]>o.W-2||b[1]<2||b[3]>o.H-2||hit(b))continue;boxes.push(b);done[t]=1;s+=`<text x="${lx.toFixed(1)}" y="${(ly+11).toFixed(1)}" class="sk-lb${q.hot?' hot':''}">${esc(t)}</text>`;break;}}}
+  if(o.bk){const B=skyPosts(true);B.forEach((p,i)=>{const a=-Math.PI/2+(i+.5)*2*Math.PI/Math.max(B.length,1)+.2,rr=R*1.15;const x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;out.push({p,x,y,r:2.2,bk:true});s+=`<g class="sk-st bk"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2"/></g><text x="${x.toFixed(1)}" y="${(y-6).toFixed(1)}" class="sk-rl">${esc(short(p))}</text>`;});}
+  window['_sky_'+o.id]=out;
+  return `<svg class="sky" id="${o.id}" viewBox="0 0 ${o.W} ${o.H}" role="img" aria-label="岗位星图：中心是今天，越靠近中心越快截止；实心是已有 AI 估计，越大越有希望；外圈是长期招聘">${s}</svg>`;}
+function starPop(id){const p=posts.find(x=>x.id===id);if(!p)return '';const n=daysLeft(p),lv=aiLevel(p);
+  return `<div class="spop" role="dialog" aria-label="${esc(p.unit)}"><div class="spn">${esc(p.unit)}</div><div class="spm">${n==null?'长期招聘':n===0?'今天截止':`还有 ${n} 天`} · ${esc(p.place||'')}</div><button class="spo" data-open="${esc(p.id)}">打开这颗星</button></div>`;}
+// cover
+function coverHtml(){
+  const S=skyPosts();const nF=S.filter(p=>p.section!=='research').length,nR=S.length-nF;
+  const up=S.filter(p=>{const n=daysLeft(p);return n!=null&&n>=0&&urgentOk(p);}).sort((a,b)=>daysLeft(a)-daysLeft(b));const nx=up[0];
+  const d=new Date();const ds=`${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`;
+  return `<div class="cv-sky">${skySvg({W:420,H:560,label:false,id:'coversky',rings:true,anim:true})}</div>
+  <div class="cv-leg"><p class="cv-k">${esc(ds)}</p><h1 class="cv-t">曾鹏宇的求职星图</h1>
+  <dl><div><dt>在招</dt><dd><b>${nF}</b> 教职 · <b>${nR}</b> 研究员岗</dd></div>${nx?`<div class="hot"><dt>下一颗</dt><dd>${esc(short(nx))} · <b>${daysLeft(nx)}</b> 天后截止</dd></div>`:''}</dl>
+  <button class="cv-go" id="coverGo">进入星图</button><p class="cv-h">轻点任意处或往上滑也可以进入</p></div>`;}
+function showCover(){
+  let seen='';try{seen=localStorage.getItem('jobsky-cover')||'';}catch(_){}
+  const t=new Date();const k=`${t.getFullYear()}-${t.getMonth()+1}-${t.getDate()}`;if(seen===k||!posts.length)return;
+  const c=$('cover');c.innerHTML=coverHtml();c.hidden=false;document.body.classList.add('covered');
+  const close=()=>{try{localStorage.setItem('jobsky-cover',k);}catch(_){}c.classList.add('out');document.body.classList.remove('covered');setTimeout(()=>{c.hidden=true;c.innerHTML='';},matchMedia('(prefers-reduced-motion:reduce)').matches?0:420);removeEventListener('wheel',wh);};
+  const wh=e=>{if(e.deltaY>8)close();};
+  c.onclick=close;c.addEventListener('touchmove',close,{passive:true,once:true});addEventListener('wheel',wh,{passive:true});c.onkeydown=e=>{if(e.key)close();};
+  setTimeout(()=>{const g=$('coverGo');if(g)g.focus({preventScroll:true});},60);}
+// post star header
+function starHead(p){const lv=aiLevel(p),n=daysLeft(p),hot=n!=null&&n<=14;const r=lv?10+LVR[lv]*4:12;
+  let s=`<svg class="shead" viewBox="0 0 360 150" aria-hidden="true">`;for(let i=0;i<4;i++)s+=`<circle cx="290" cy="75" r="${28+i*20}" class="sk-ring${i?'':' hot'}"/>`;
+  for(let i=0;i<14;i++){const a=i*2.39996,rr=18+((i*37)%110);s+=`<circle cx="${(290+Math.cos(a)*rr*1.2).toFixed(1)}" cy="${(75+Math.sin(a)*rr*.6).toFixed(1)}" r="${(.6+(i%3)*.4).toFixed(1)}" class="sk-dust"/>`;}
+  s+=`<g class="sk-st big${hot?' hot':''}${lv?'':' hol'}"><circle cx="290" cy="75" r="${r+9}" class="sk-glow"/><circle cx="290" cy="75" r="${r}"/></g>`;
+  s+=`<line x1="290" y1="${75-r-14}" x2="290" y2="${75-r-30}" class="sk-tick"/><line x1="290" y1="${75+r+14}" x2="290" y2="${75+r+30}" class="sk-tick"/>`;
+  return s+`</svg>`;}
+// radar: you (rating) with the post's bar as ticks
+function postRadar(f){const D=f.dims.filter(d=>!/门槛/.test(d.name)&&d.score!=null);if(D.length<3)return '';
+  const n=D.length,R=86,c=R+94,W=c*2;const two=(t,a,x)=>{const C=[...String(t)];if(a==='middle'||C.length<=6)return esc(t);const k=Math.ceil(C.length/2);return `${esc(C.slice(0,k).join(''))}<tspan x="${x}" dy="14">${esc(C.slice(k).join(''))}</tspan>`;};const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [c+Math.cos(a)*R*v/5,c+Math.sin(a)*R*v/5];};
+  let g='';for(let k=1;k<=5;k++)g+=`<polygon points="${D.map((_,i)=>pt(i,k).join(',')).join(' ')}" class="rd-g${k===5?' o':''}"/>`;
+  D.forEach((_,i)=>{const [x,y]=pt(i,5);g+=`<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" class="rd-ax"/>`;});
+  const bars=D.map((d,i)=>d.bar!=null?(()=>{const a=-Math.PI/2+i*2*Math.PI/n,[x,y]=pt(i,d.bar),nx=-Math.sin(a)*8,ny=Math.cos(a)*8;return `<line x1="${x-nx}" y1="${y-ny}" x2="${x+nx}" y2="${y+ny}" class="rd-bar"/>`;})():'').join('');
+  const P=D.map((d,i)=>pt(i,d.score));
+  g+=`<polygon points="${P.map(q=>q.join(',')).join(' ')}" class="rd-you"/>`+P.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.2" class="rd-pt"/>`).join('')+bars;
+  g+=D.map((d,i)=>{const [x,y]=pt(i,6.25);const a=Math.abs(x-c)<8?'middle':x>c?'start':'end';return `<text x="${x}" y="${y-6}" text-anchor="${a}" class="rd-l">${esc(d.name)}</text><text x="${x}" y="${y+10}" text-anchor="${a}" class="rd-v">${two(d.short||d.level,a,x)}</text>`;}).join('');
+  const hasBar=D.some(d=>d.bar!=null);
+  return `<div class="rdw"><svg viewBox="0 ${c-R-44} ${W} ${2*R+96}" role="img" aria-label="六个方面的 AI 估计">${g}</svg><p class="rdk"><span class="k1"></span>你的情况${hasBar?'<span class="k2"></span>岗位要求':''}</p></div>`;}
+function reqGrid(f){const R=f.req;if(!R.length)return '';const M={met:['✓','ok','符合'],unmet:['✗','no','不符合'],unclear:['?','q','要问']};
+  return `<div class="rq6">${R.map(x=>{const m=M[x.status]||M.unclear;return `<div class="${m[1]}"><span class="mk" aria-label="${m[2]}">${m[0]}</span><b>${esc(x.item)}</b><small>${esc(x.has||'')}</small></div>`;}).join('')}</div>`;}
+function pday(s){s=String(s||'');let m;if((m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s)))return new Date(+m[1],m[2]-1,+m[3]);if((m=/^(\d{4})-(\d{2})$/.exec(s)))return new Date(+m[1],m[2]-1,15);if((m=/^(\d{4})$/.exec(s)))return new Date(+m[1],6,1);return null;}
+function timeline(p,f){const now=new Date();now.setHours(0,0,0,0);const L=[{label:'今天',d:now,k:'now'}];
+  if(p.deadline){const d=parseDay(p.deadline);if(d)L.push({label:'截止',d,k:'dl',txt:md(p.deadline)});}
+  (f&&f.timeline||[]).forEach(t=>{const d=pday(t.date);if(d)L.push({label:t.label,d,k:t.kind||'',txt:String(t.date)});});
+  L.sort((a,b)=>a.d-b.d);const t0=L[0].d,t1=L[L.length-1].d,span=Math.max(1,t1-t0);
+  return `<div class="tln">${L.map((x,i)=>`<div class="tli ${x.k}${x.d<now?' past':''}" style="--p:${((x.d-t0)/span*100).toFixed(1)}%"><i></i><span><b>${esc(x.label)}</b>${x.txt?`<small>${esc(x.txt)}</small>`:''}</span></div>`).join('')}</div>`;}
+function visHtml(f){return (f.visuals||[]).filter(v=>v&&v.type==='bar'&&Array.isArray(v.data)&&v.data.length).map(v=>{const mx=Math.max(...v.data.map(d=>+d.value||0))||1;
+  return `<div class="vis"><p class="vt">${esc(v.title||'')}</p>${v.data.map(d=>`<div class="vb"><span>${esc(d.label)}</span><i style="width:${((+d.value||0)/mx*100).toFixed(0)}%"></i><b>${esc(d.value)}</b></div>`).join('')}</div>`;}).join('');}
+function matRing(p){return '';const mt=mats(p);if(!mt.all)return '';const r=30,C=2*Math.PI*r,f=mt.done/mt.all;
+  return `<div class="mring"><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="${r}" class="mr-t"/><circle cx="38" cy="38" r="${r}" class="mr-v" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 38 38)"/></svg><div><b data-prog2>${mt.done}/${mt.all}</b><span>材料已备</span></div></div>`;}
+// row icons
+var ICO={letter:'<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.5 4.5 5.5 4 5.5-4"/></svg>',sign:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 11.5c2-4 3-6 4-6s0 4 2 4 1-3 3-3"/><path d="M2 14h12"/></svg>',get:'<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="10" height="12" rx="1.5"/><circle cx="8" cy="7" r="2"/><path d="M5.5 11.5h5"/></svg>',plan:'<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="10" height="12" rx="1.5"/><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"/></svg>',mail:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8 14 2l-3 12-3-5z"/></svg>',web:'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12"/></svg>'};
+function letterN(p){let n=0;for(const x of needOf(p))if(x.kind==='letter'){const m=/(\d+)\s*封/.exec(x.label||'');n+=m?+m[1]:1;}return n;}
+function rowIcons(p){const N=needOf(p),a=apply[p.id]||{},ms=a.method||[];const out=[];const ln=letterN(p);
+  if(ln)out.push(`<span class="ri" title="推荐信">${ICO.letter}${ln}</span>`);
+  if(N.some(x=>x.kind==='sign'))out.push(`<span class="ri" title="要签名">${ICO.sign}签</span>`);
+  if(N.some(x=>x.kind==='get'))out.push(`<span class="ri" title="要去办的证明">${ICO.get}证</span>`);
+  if(planKind(p)==='plan')out.push(`<span class="ri" title="要写计划">${ICO.plan}计划</span>`);
+  if(ms.includes('email'))out.push(`<span class="ri" title="发邮件">${ICO.mail}邮件</span>`);else if(ms.includes('system')||ms.includes('qr'))out.push(`<span class="ri" title="网上报名">${ICO.web}网报</span>`);
+  return out.length?`<div class="ris" aria-label="要交的东西">${out.join('')}</div>`:'';}
+// CV constellation
+function cvConst(){const D=(cv.dimensions||[]).map(d=>({n:d.name,l:d.level,v:lvScore(d.level)??3,r:d.reason}));if(D.length<3)return '';
+  const n=D.length,R=90,c=R+86,W=c*2;const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [c+Math.cos(a)*R*v/5,c+Math.sin(a)*R*v/5];};
+  let g='';for(let k=1;k<=5;k++)g+=`<polygon points="${D.map((_,i)=>pt(i,k).join(',')).join(' ')}" class="rd-g${k===5?' o':''}"/>`;
+  const P=D.map((d,i)=>pt(i,d.v));g+=`<polygon points="${P.map(q=>q.join(',')).join(' ')}" class="rd-you"/>`;
+  g+=P.map((q,i)=>`<g class="sk-st${ui.cvAxis===i?' sel':''}"><circle cx="${q[0]}" cy="${q[1]}" r="${2.5+D[i].v*.9}"/></g>`).join('');
+  g+=D.map((d,i)=>{const [x,y]=pt(i,6.3);const a=Math.abs(x-c)<8?'middle':x>c?'start':'end';return `<text x="${x}" y="${y-6}" text-anchor="${a}" class="rd-l">${esc(d.n)}</text><text x="${x}" y="${y+10}" text-anchor="${a}" class="rd-v">${esc(d.l)}</text>`;}).join('');
+  const ax=ui.cvAxis??0,sel=D[ax]||D[0];
+  return `<div class="cvsky"><svg viewBox="0 ${c-R-44} ${W} ${2*R+88}" role="img" aria-label="你的简历六个方面">${g}</svg></div>
+  <div class="cvax" role="tablist">${D.map((d,i)=>`<button role="tab" aria-selected="${i===ax}" data-cvax="${i}">${esc(d.n)}</button>`).join('')}</div>
+  <p class="cvwhy"><b>${esc(sel.n)} · ${esc(sel.l)}</b>${esc(sel.r||'')}</p>`;}
+function papersChart(){const P=Array.isArray(cv.papers)?cv.papers:[];if(!P.length)return '';const mx=Math.max(...P.map(x=>(x.first||0)+(x.co||0)+(x.conf||0)+(x.pre||0)))||1;
+  const seg=(n,c,t)=>n?`<i class="${c}" style="height:${(n/mx*100).toFixed(0)}%" title="${t} ${n}"></i>`:'';
+  return `<div class="pap">${P.map(x=>`<div class="pc"><div class="pbar">${seg(x.pre,'pre','预印本')}${seg(x.conf,'conf','会议全文')}${seg(x.co,'co','合作')}${seg(x.first,'first','第一作者')}</div><b>${esc(x.year)}</b><small>${(x.first||0)+(x.co||0)+(x.conf||0)+(x.pre||0)}</small></div>`).join('')}</div>
+  <p class="pkey"><span class="first"></span>一作期刊<span class="conf"></span>一作会议<span class="co"></span>合作期刊<span class="pre"></span>预印本或在审</p>`;}
+
+// ---------- CV analysis ----------
+var LV={'很强':5,'强':5,'高':5,'较强':4,'较高':4,'中上':4,'中等':3,'中':3,'中下':2,'偏弱':2,'较弱':2,'偏低':2,'较低':2,'弱':1,'很弱':1,'低':1,'很低':1};
+function lvScore(x){if(typeof x==='number')return x>5?Math.round(x/20):Math.max(0,Math.min(5,Math.round(x)));return LV[String(x||'').trim()]??null;}
+function lvTone(n){return n>=4?'ok':n===3?'mid':n!=null?'low':'q';}
+function bars(n){let h='';for(let i=1;i<=5;i++)h+=`<i${n!=null&&i<=n?' class="on"':''}></i>`;return `<span class="bars ${lvTone(n)}" aria-hidden="true">${h}</span>`;}
+function cvHtml(){
+  if(!cv)return `<div class="empty"><b>${db?'简历分析还没放进来':'正在读取…'}</b></div>`;
+  const D=Array.isArray(cv.dimensions)?cv.dimensions:[];const ch=(marks._cv||{}).checked||{};
+  const L=(a)=>Array.isArray(a)?a.filter(Boolean):[];
+  const card=(t,body,cls='')=>body?`<section class="cvc ${cls}"><h3>${esc(t)}</h3>${body}</section>`:'';
+  const ul=(a)=>L(a).length?`<ul class="cvl">${L(a).map(x=>`<li>${esc(typeof x==='string'?x:(x.text||x.what||''))}</li>`).join('')}</ul>`:'';
+  const imp=L(cv.improve);const done=imp.filter((x,i)=>ch[x.key||'i'+(i+1)]).length;
+  const tags=(a,c)=>L(a).map(t=>`<span class="chip ${c}">${esc(t)}</span>`).join('');
+  let h=`<section class="cvc cvhead"><p class="cvtag">${esc(cv.label||'AI 分析')}${cv.updated?` · ${esc(cv.updated)}`:''}</p>${cv.summary?`<p class="cvsum">${esc(cv.summary)}</p>`:''}</section>`;
+  h+=`<section class="cvc"><h3>你的星座 · 点一个方面看理由</h3>${cvConst()}</section>`;
+  if(L(cv.strength_tags).length||L(cv.weak_tags).length)h+=`<section class="cvc"><div class="chips">${tags(cv.strength_tags,'g')}${tags(cv.weak_tags,'w')}</div></section>`;
+  const pc=papersChart();if(pc)h+=`<section class="cvc"><h3>论文 · 按年份和作者位置</h3>${pc}<p class="small" style="margin:8px 0 0">期刊分区还在核对，核对后加上分区图</p></section>`;
+  if(cv.story)h+=`<section class="cvc story"><h3>建议的主线</h3><p class="cvp">${esc(cv.story)}</p></section>`;
+  if(imp.length)h+=`<section class="cvc"><h3>要改进的 · 已做 <span data-cvprog>${done}/${imp.length}</span></h3><div class="cvimp">${imp.map((x,i)=>{const k=x.key||'i'+(i+1);return `<label class="chk"><input type="checkbox" data-act="cvchk" data-k="${esc(k)}"${ch[k]?' checked':''}><span class="box2">${TICK}</span><span class="cvit"><span>${esc(x.what||'')}</span>${x.when?`<small>${esc(x.when)}</small>`:''}</span></label>`;}).join('')}</div><p class="saved" data-cvsaved></p></section>`;
+  const fold=(t,b)=>b?`<details class="repd cvf"><summary>${esc(t)}</summary><div class="md">${b}</div></details>`:'';
+  h+=`<section class="cvc rep">${fold('优势',ul(cv.strengths))}${fold('短板',ul(cv.weaknesses))}${fold('比较适合投',ul(cv.best_for))}${fold('会比较难',ul(cv.harder_for))}${fold('还要你确认',ul(cv.ask_user))}</section>`;
+  h+=`<p class="foot">这是 AI 根据你的简历做的分析，只有你能看到。勾选会在手机和电脑同步。</p>`;
+  return h;}
+
+
+
+
+// ---------- overview (整体分析) ----------
+const LVC={'较高':'var(--ok)','中等':'var(--accent)','偏低':'var(--ink3)','很低':'rgba(127,127,127,.45)','不能报':'var(--red)'};
+function hbars(data,total,opt){opt=opt||{};const mx=total||Math.max(1,...data.map(d=>d.value||0));
+  return `<div class="hb">${data.map(d=>`<div class="hbr"><span class="hbl">${esc(d.label)}</span><span class="hbt"><i style="width:${Math.round((d.value||0)/mx*100)}%;background:${opt.color?opt.color(d):'var(--accent)'}"></i></span><b>${d.value}${total&&opt.of?`<small>/${total}</small>`:''}</b></div>`).join('')}</div>`;}
+function stackBar(parts){const t=parts.reduce((a,b)=>a+(b.value||0),0)||1;return `<span class="stk">${parts.filter(x=>x.value).map(x=>`<i title="${esc(x.label)} ${x.value}" style="width:${x.value/t*100}%;background:${LVC[x.label]||'var(--accent)'}"></i>`).join('')}</span>`;}
+function ovCard(t,line,body,id){return `<section class="ovc"${id?` id="${id}"`:''}><h3>${esc(t)}</h3>${line?`<p class="ovl">${esc(line)}</p>`:''}${body}</section>`;}
+function ovwHtml(){
+  const O=ovw;if(!O)return `<section class="skycard"><div class="ovw"><p class="ovt">整体分析</p><p>${db?'整体分析还没放进来。':'正在读取…'}</p></div></section>`;
+  let h=`<section class="ovhead"><p class="ovk">${esc(O.title||'整体分析')}</p><p class="ovm">${esc(O.conclusion||'')}</p>${O.sample?`<p class="ovs">${esc(O.sample.note||'')} ${esc(O.sample.estimate||'')}</p>`:''}</section>`;
+  const leg=`<p class="lvleg">${Object.keys(LVC).map(k=>`<span><i style="background:${LVC[k]}"></i>${k}</span>`).join('')}</p>`;
+  if(O.levels)h+=ovCard(O.levels.title||'你的整体位置',O.levels.line,hbars(O.levels.data,0,{color:d=>LVC[d.label]}));
+  if(O.strategy){const G=O.strategy.groups||[];h+=ovCard(O.strategy.title||'怎么分配力气',O.strategy.line,G.map(g=>`<div class="ovg${g.backup?' bk':''}"><div class="ovgh"><b>${esc(g.name)}</b><span>${g.posts.length} 个${g.backup?' · 不计入总数':''}</span></div>${g.why?`<p class="ovgw">${esc(g.why)}</p>`:''}${g.posts.map(x=>`<button class="ovp" data-open="${esc(x.id)}"><span class="ovpn">${esc(x.name)}</span><span class="ovpl" style="color:${LVC[x.level]||'inherit'}">${esc(x.level||'')}</span><span class="ovpx">${esc(x.line||'')}</span></button>`).join('')}</div>`).join('')+((O.strategy.missing||[]).length?`<div class="ovmiss"><b>组合里还缺</b>${O.strategy.missing.map(m=>`<p>${esc(m)}</p>`).join('')}</div>`:''));}
+  if(O.calendar){const I=(O.calendar.items||[]).slice();const K={deadline:'截止',send:'寄出',ask:'先问',prepare:'准备',watch:'留意'};h+=ovCard(O.calendar.title||'什么时候寄什么',O.calendar.line,`<div class="ovcal">${I.map(x=>`<div class="ovci k-${esc(x.kind)}"><span class="ovcd">${esc(String(x.date).replace(/^2026-|^2027-/,m=>m==='2027-'?'27年 ':'').replace('-','/'))}</span><span class="ovck">${esc(K[x.kind]||x.kind)}</span><span class="ovct">${esc(x.text)}</span></div>`).join('')}</div>`);}
+  if(O.levers)h+=ovCard(O.levers.title||'能抬高最多岗位的事',O.levers.line,(O.levers.items||[]).map(x=>`<div class="ovlv"><div class="ovlvh"><b>${esc(x.title)}</b><span>${x.posts}/${x.of} 个岗位</span></div><span class="hbt"><i style="width:${Math.round(x.posts/(x.of||1)*100)}%"></i></span><p>${esc(x.text)}</p></div>`).join(''));
+  if(O.standing){const S=O.standing;h+=ovCard(S.title||'什么最常拖住你',S.line,`<p class="ovs">每一条单独数，一个岗位可以同时占几条，分母都是 ${S.held_total} 个岗位。</p>`+hbars(S.held,S.held_total,{of:true,color:()=>'var(--hot,#e0785a)'})+((S.lines||[]).length?`<h4 class="ovsub">三条研究主线各对上几个岗位</h4>${S.lines.map(l=>`<div class="ovln"><span class="hbl">${esc(l.label)}</span><b>${l.value}</b>${l.levels?stackBar(l.levels):''}</div>`).join('')}${leg}`:''));}
+  if(O.requirements){const R=O.requirements;h+=ovCard(R.title||'公告都在要什么',R.line,(R.rows||[]).map(r=>`<div class="ovrq"><div class="ovrqh"><b>${esc(r.item)}</b><span class="rqs ${r.status==='met'?'ok':r.status==='not_met'?'no':'ask'}">${r.status==='met'?'✓':r.status==='not_met'?'✗':'?'}</span></div>${hbars(r.need,0)}<p class="ovyou">你：${esc(r.you||'')}</p></div>`).join(''));}
+  if(O.market)h+=ovCard(O.market.title||'现在的市场',O.market.line,(O.market.charts||[]).map(c=>`<h4 class="ovsub">${esc(c.title)}</h4>`+(c.type==='stack'?c.data.map(d=>`<div class="ovln"><span class="hbl">${esc(d.label)}</span><b>${d.parts.reduce((a,b)=>a+b.value,0)}</b>${stackBar(d.parts)}</div>`).join('')+leg:hbars(c.data,0))).join(''));
+  if(O.associate){const A=O.associate,X=assoc;h+=ovCard(A.title||'副教授、副研究员这一档',A.line,`${A.sample?`<p class="ovs">有这一档的岗位 ${A.sample} 个。</p>`:''}${hbars(A.data,0,{color:d=>LVC[d.label]})}${X&&X.top?`<h4 class="ovsub">最值得争取的</h4>${X.top.map(t=>`<button class="ovp" data-open="${esc(t.id)}"><span class="ovpn">${esc(t.title)}</span><span class="ovpx">${esc(t.line)}</span></button>`).join('')}`:''}${X&&(X.pattern||[]).length?`<ul class="ovpat">${X.pattern.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${X&&(X.items||[]).length?`<details class="lvmore"><summary>逐个看 ${X.items.length} 个副高档</summary>${X.items.map(it=>`<div class="ovai"><div class="ovaih"><b>${esc(it.school)} · ${esc(it.title)}</b><span style="color:${LVC[it.likelihood]||'inherit'}">${esc(it.likelihood)}</span></div><p>${esc(it.why||'')}</p><p class="ovs">${esc(it.line||'')}</p></div>`).join('')}</details>`:''}`);}
+  return h;}
+
+// ---------- public snapshot (no personal data; used when the live data can't be read) ----------
+var pubMode=false,ovw=null,assoc=null;
+function useSnap(S){
+  if(!S||!Array.isArray(S.posts)){$('net').textContent='暂时读不到岗位数据，请稍后再打开。';renderList();return;}
+  pubMode=true;posts=S.posts.slice();marks={};apply={};levels={};fits={};cv=null;meta={lastRun:S.date};
+  document.body.classList.add('pub');
+  $('net').textContent='';const sn=document.getElementById('snapnote');if(sn)sn.textContent=`清单更新于 ${S.date.slice(5).replace('-','月')}日 · 只列学校公告上的信息，投之前请以官网为准`;
+  render();if(!coverTried){coverTried=true;showCover();}}
+
+// ---------- subscriptions & refresh ----------
+var unsubs=[],coverTried=false;
+function subscribe(onPosts,onPostsErr,onAll){
+  for(const u of unsubs)try{u&&u();}catch(_){}unsubs=[];
+  const want=new Set(['posts','marks','apply','levels','fit','cv','meta']);const got=()=>{};
+  const seen=n=>{if(!want.has(n))return;want.delete(n);if(!want.size&&onAll)onAll();};
+  const on=(n,ref,fn,er)=>{const u=ref.onSnapshot(x=>{fn(x);seen(n);},e=>{if(er)er(e);seen(n);});unsubs.push(u);};
+  on('posts',db.collection('posts'),s=>{posts=s.docs.map(x=>Object.assign({id:x.id},x.data()));if(!s.metadata||!s.metadata.fromCache){if(onPosts)onPosts();}render();},onPostsErr);
+  on('marks',db.collection('marks'),s=>{const m={};for(const x of s.docs)m[x.id]=Object.assign({},x.data());for(const id in pending)if(marks[id])m[id]=marks[id];for(const id in timers)if(marks[id])m[id]=marks[id];marks=m;render();});
+  on('apply',db.collection('apply'),s=>{const m={};for(const x of s.docs)m[x.id]=x.data();apply=m;render();});
+  on('levels',db.collection('levels'),s=>{const m={};for(const x of s.docs)m[x.id]=x.data();levels=m;render();});
+  on('fit',db.collection('fit'),s=>{const m={};for(const x of s.docs)m[x.id]=x.data();fits=m;render();});
+  on('cv',db.doc('cv/analysis'),s=>{cv=s.exists?s.data():null;if(ui.tab==='cv')renderList();});
+  on('meta',db.doc('meta/info'),s=>{meta=s.exists?s.data():{};onMetaChange();render();});
+  on('ovw',db.doc('meta/overview'),s=>{ovw=s.exists?s.data():null;if(ui.view==='all')renderList();});
+  on('assoc',db.doc('meta/associate'),s=>{assoc=s.exists?s.data():null;if(ui.view==='all')renderList();});
+}
+function sig(){return JSON.stringify([posts.length,posts.map(p=>p.checkedOn+p.deadline+p.status).join(),Object.keys(levels).length,Object.keys(fits).length,Object.keys(apply).length,runKey(meta||{}),cv&&cv.updated]);}
+var refreshing=false,hiddenAt=0;
+function hhmm(){const d=new Date();return `${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;}
+function refresh(quiet){
+  if(pubMode&&!db){loadPublic(!quiet);return;}
+  if(!db||refreshing)return;refreshing=true;const b=$('refBtn');b.classList.add('spin');b.setAttribute('aria-busy','true');
+  const before=sig(),nBefore=posts.length;let done=false;
+  const finish=(ok)=>{if(done)return;done=true;refreshing=false;b.classList.remove('spin');b.removeAttribute('aria-busy');
+    if(quiet)return;if(!ok){toast('暂时连不上，显示的可能不是最新');return;}
+    const after=sig();if(after===before)toast(`已是最新 · ${hhmm()}`);else{const dn=posts.length-nBefore;toast(dn>0?`更新了：多了 ${dn} 个岗位`:dn<0?`更新了：少了 ${-dn} 个岗位`:'更新了：有岗位信息改了');}};
+  setTimeout(()=>finish(false),10000);
+  try{subscribe(null,null,()=>setTimeout(()=>finish(true),150));}catch(_){finish(false);}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();return;}if(hiddenAt&&Date.now()-hiddenAt>3*60*1000)refresh(true);hiddenAt=0;});
+
+// ---------- data ----------
+let first=true;
+function connect(){loadPublic(false);}
+function loadPublic(again){
+  fetch('data/posts.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(S=>{useSnap(S);if(again)toast('已是最新');})
+    .catch(()=>{if(!posts.length){$('sum').textContent='暂时读不到岗位数据，请稍后再打开。';renderList();}else if(again)toast('暂时连不上，显示的是上次读到的清单');});
+}
+try{const u=icon(192);for(const r of ['icon','apple-touch-icon']){const l=document.createElement('link');l.rel=r;l.href=u;document.head.appendChild(l);}}catch(e){}
+
+}
+</script>
+</body>
+</html>
