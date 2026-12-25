@@ -956,7 +956,7 @@ function applyHtml(p){
   if(a.extra_email&&a.email)h+=`<p class="small twol">这个岗位有两封信，选一封发，不要两封都发</p>`;
   if(a.extra_email)h+=mailBlock(p.id,a.extra_email,a.extra_email.label||'另一封邮件','x');
   if((a.reminders||[]).length)h+=`<div class="sec"><h3>提醒</h3><div class="box">${a.reminders.map(x=>`<div class="item" style="font-size:15px">${esc(x)}</div>`).join('')}</div></div>`;
-  h+=`<p class="small">草稿只写不寄，发不发由你决定。${a.checked_at?'核对于 '+esc(a.checked_at)+'。':''}${a.source_check?esc(a.source_check)+'。':''}</p>`;
+  h+=`<p class="small">${a.checked_at?'核对于 '+esc(a.checked_at)+'。':''}${a.source_check?esc(a.source_check)+'。':''}</p>`;
   return h;
 }
 function sourcesHtml(p){const a=apply[p.id]||{};
@@ -1262,13 +1262,13 @@ function planHtml(p){
   const k=planKind(p);const D=plansOf(p);if(!k&&!D.length)return '';
   const need=needOf(p).filter(x=>(x.kind||'doc')==='doc'&&(k==='related'?RELRE:PLANRE).test(x.label||''));
   const ch=(marks[p.id]||{}).checked||{};
-  let h=`<div class="sec"><h3>${k==='related'?'综述草稿':'计划草稿'}</h3>${need.length?`<p class="small" style="margin:0 16px 8px">这个岗位要交：${esc(need.map(x=>x.label).join('、'))}</p>`:''}`;
-  if(!D.length)return h+`<div class="box"><div class="item" style="font-size:15px;color:var(--ink2)">草稿还在写，写好会出现在这里，可以直接复制。</div></div></div>`;
+  let h=`<div class="sec"><h3>${k==='related'?'综述':'计划书'}</h3>${need.length?`<p class="small" style="margin:0 16px 8px">这个岗位要交：${esc(need.map(x=>x.label).join('、'))}</p>`:''}`;
+  if(!D.length)return h+`<div class="box"><div class="item" style="font-size:15px;color:var(--ink2)">计划书还没放上来。</div></div></div>`;
   return h+D.map((x,i)=>{const bf=bfParse(x.before_final);const done=bf.items.filter((_,j)=>ch['bf'+i+'_'+(j+1)]).length;
-    return `<div class="box plan" style="margin-top:${i?10:0}px"><div class="planhd"><b>${esc(x.title||'草稿')}</b>${x.status?`<span class="vd ask">${esc(x.status)}</span>`:''}${x.lang?`<span class="small">${esc(x.lang==='zh-CN'?'中文':x.lang==='en'?'英文':x.lang)}</span>`:''}</div>
+    return `<div class="box plan" style="margin-top:${i?10:0}px"><div class="planhd"><b>${esc(x.title||'计划书')}</b>${x.status?`<span class="vd ask">${esc(x.status)}</span>`:''}${x.lang?`<span class="small">${esc(x.lang==='zh-CN'?'中文':x.lang==='en'?'英文':x.lang)}</span>`:''}</div>
     ${bf.items.length?`<div class="bf"><p class="bfh">定稿前只有你能决定的 · 已定 <span data-bf="${i}">${done}/${bf.items.length}</span></p>${bf.items.map((t,j)=>{const kk='bf'+i+'_'+(j+1);return `<label class="check"><input type="checkbox" data-act="bf" data-i="${i}" data-n="${bf.items.length}" data-k="${kk}"${ch[kk]?' checked':''}><span>${mdInline(t)}</span></label>`;}).join('')}${bf.notes.length?`<details class="bfn"><summary>写这份草稿时的说明</summary>${bf.notes.map(n=>`<p>${mdInline(n)}</p>`).join('')}</details>`:''}</div>`:''}
     <details class="plantx"><summary>看全文（约 ${mdPlain(x.text).length} 字）</summary><div class="md">${mdHtml(x.text)}</div></details>
-    <div class="planbt"><button class="pbtn" data-copyplan="${i}">复制全文</button><span class="small">复制的是纯文字，不含上面要你决定的部分</span></div></div>`;}).join('')+`<p class="small">草稿是我写的，标了【拟议】的地方要改成你真想做的，投之前改成自己的话</p></div>`;}
+    <div class="planbt"><button class="pbtn" data-copyplan="${i}">复制全文</button><span class="small">复制的是纯文字</span></div></div>`;}).join('')+`</div>`;}
 // ---------- AI fit ----------
 var AIL=['较高','中等','偏低','很低'];
 var DIMS=['硬性门槛','方向契合','论文成果','经历','竞争程度','时间与材料'];
