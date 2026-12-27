@@ -28,7 +28,7 @@
  window.claude={use:function(n){return Promise.resolve(n==='db'?db:null);}};
  data().then(function(d){var go=function(){var el=document.getElementById('ronote');if(el&&d.date)el.textContent='只读公开版 · 数据更新于 '+d.date.slice(5).replace('-','月')+'日 · 投递前以学校官方公告为准';};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();}).catch(function(){});
  /* nothing can be changed here */
- document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-step],[data-setstate],label.check,[data-act]');if(t){e.preventDefault();e.stopPropagation();}},true);
+ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-step],[data-setstate],label.check,[data-act],[data-fav],[data-pri]');if(t){e.preventDefault();e.stopPropagation();}},true);
 })();
 </script>
 <style>
@@ -613,10 +613,51 @@ body.covered{overflow:hidden}
 }
 @media(min-width:1700px){.dbody.desk{max-width:1280px}.dcols{grid-template-columns:minmax(0,1fr) 360px;gap:56px}}
 @media(min-width:2200px){.dbody.desk{max-width:1440px}.dcols{grid-template-columns:minmax(0,1fr) 400px}}
+/* fav 12-27 */
+.seg.s4{grid-template-columns:1.35fr 1fr 1fr 1fr}
+.seg.s4 button{font-size:14px;padding:0 2px;white-space:nowrap}
+.rows>li{display:flex;align-items:stretch}
+.rows>li>.row{flex:1;min-width:0}
+.favb{flex:none;width:46px;border:0;background:transparent;color:var(--ink3);display:flex;align-items:center;justify-content:center;padding:0 6px 0 0}
+.favb svg{width:22px;height:22px}
+.favb[aria-pressed=true]{color:var(--fav)}
+.favb:active{background:var(--fill2)}
+.rows>li:has(.row[aria-current=true])>.favb{background:var(--accentBg)}
+.r3 .fv{color:var(--favt);font-weight:600}
+.favhd{width:max-content;justify-self:start;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;min-height:40px;padding:0 16px 0 12px;background:var(--fill2);color:var(--ink);font-size:15px;font-weight:600;margin-top:12px}
+.favhd svg{width:20px;height:20px;color:var(--ink3)}
+.favhd[aria-pressed=true]{background:var(--favBg);color:var(--favt)}
+.favhd[aria-pressed=true] svg{color:var(--fav)}
+.prirow{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:.5px solid var(--sep);flex-wrap:wrap}
+.prirow .lab{font-size:15px;color:var(--ink2)}
+.priseg{display:grid;grid-template-columns:repeat(3,1fr);flex:1;min-width:180px;max-width:280px;background:var(--fill);border-radius:10px;padding:2px}
+.priseg button{border:0;background:transparent;border-radius:8px;height:36px;font-size:15px;color:var(--ink)}
+.priseg button[aria-pressed=true]{background:var(--card);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12);color:var(--favt)}
+@media(prefers-color-scheme:dark){.priseg button[aria-pressed=true]{background:#636366}}
+.favoff{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:.5px solid var(--sep);font-size:15px;color:var(--ink2)}
+.fsheet .sec{margin-top:14px}
+.fsheet .fsname{font-size:15px;color:var(--ink2);margin:12px 4px 0;line-height:1.45}
+:root{--fav:#f2a900;--favt:#a86f00;--favBg:rgba(242,169,0,.16)}
+@media(prefers-color-scheme:dark){:root{--fav:#ffcc33;--favt:#ffcc4d;--favBg:rgba(255,204,51,.16)}}
+/* xkpg 12-27 */
+.xg{display:inline-block;min-width:30px;text-align:center;font-weight:700;font-size:13px;line-height:20px;border-radius:7px;padding:0 7px;background:var(--fill2);color:var(--ink2)}
+.xg.a{background:var(--accent);color:#fff}.xg.b{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--ink)}.xg.c{background:var(--fill2);color:var(--ink2)}.xg.n{background:none;border:.5px solid var(--sep);color:var(--ink3);font-weight:500}
+.xg.sm{font-size:11px;line-height:17px;min-width:0;padding:0 5px;margin-right:5px;vertical-align:1px}
+.xkrow{display:flex;justify-content:space-between;align-items:center;gap:12px}.xkrow>span:first-child{font-size:15px;color:var(--ink)}.xkrow .xg{flex:none}
+.xkall{width:100%;background:none;border:0;font:inherit;text-align:left;cursor:pointer}
+.xkl{padding:14px 16px}.xkhd .small{margin:4px 0 8px}
+.xkg{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:.5px solid var(--sep)}
+.xkg>.xg{margin-top:8px}
+.xks{display:flex;flex-wrap:wrap;gap:6px}
+.xks1{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:.5px solid var(--sep);border-radius:10px;padding:6px 10px;background:var(--card);color:var(--ink);font-size:14px;text-align:left;min-height:44px}
+.xks1 span{font-size:12px;color:var(--ok)}.xks1.none span{color:var(--ink3)}.xks1[disabled]{cursor:default;opacity:.8}
+.xkf{border-top:.5px solid var(--sep);margin-top:4px;padding-top:6px}.xkf p{font-size:13px;color:var(--ink2);line-height:1.6;margin:8px 0}
 .ronote{color:var(--ink3)}
 label.check,.path .step,.pathx button,[data-setstate]{pointer-events:none;cursor:default}
 .pathx button,#upd,#updBtn,#updCopy{display:none!important}
 .sec:has(textarea.note),[data-saved]{display:none!important}
+.favb,.favhd,#tabs [data-tab=fav],.r3 .fv{display:none!important}
+#tabs.s4{grid-template-columns:1.35fr 1fr 1fr}
 </style>
 </head>
 <body>
@@ -645,8 +686,9 @@ label.check,.path .step,.pathx button,[data-setstate]{pointer-events:none;cursor
       <label class="search"><span class="vh">搜索</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="学校、方向、导师、邮箱" autocomplete="off" enterkeyhint="search"></label>
       <button class="iconbtn fbtn" id="fBtn" aria-label="筛选和排序"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><i class="dot"></i></button>
     </div>
-    <div class="seg" role="group" aria-label="岗位列表" id="tabs">
+    <div class="seg s4" role="group" aria-label="岗位列表" id="tabs">
       <button data-tab="todo" aria-pressed="true">教职·研究员</button>
+      <button data-tab="fav" aria-pressed="false">收藏</button>
       <button data-tab="mine" aria-pressed="false">我的进度</button>
       <button data-tab="cv" aria-pressed="false">我的简历</button>
     </div>
@@ -676,8 +718,9 @@ const FITRANK={'高':0,'部分':1,'待确认':2};
 const F={sec:[['faculty','心理院系教职'],['cross','交叉院系'],['postdoc','博士后'],['research','研究员岗']],
   fit:[['高','高相符'],['部分','部分相符'],['待确认','待确认']],
   tier:[['985','985'],['211','211'],['非211','非 211'],['中科院','中科院']],
+  xk:[['A','A 档（A+、A-）'],['B','B 档（B+、B、B-）'],['C','C 档（C+、C、C-）'],['none','心理学评估未上榜'],['na','不在评估范围（中科院等）']],
   flags:[['plan','要写研究、教学或工作计划'],['soon','14 天内截止'],['new','本版新增'],['gap','有待补信息']]};
-const SORTS=[['deadline','按截止日'],['ai','按 AI 估计的成功率'],['fit','按相符度'],['order','按清单顺序'],['checked','按核验日期']];
+const SORTS=[['deadline','按截止日'],['xk','按心理学评估等级（第四轮）'],['ai','按 AI 估计的成功率'],['fit','按相符度'],['order','按清单顺序'],['checked','按核验日期']];
 const CHEV='<svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 1.5 5 5-5 5"/></svg>';
 const EXT='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5.5 2.5h-3v9h9v-3M8 2.5h3.5V6M11.5 2.5 6.5 7.5"/></svg>';
 
@@ -701,11 +744,13 @@ function proj([lon,lat]){return [(lon-X0)*KX/MW*1000,(Y1-lat)/MH*1000*MH/MW];}
 function ring(n,size,cls){
   const r=size/2-4,c=2*Math.PI*r,f=n===null?0:Math.max(.06,Math.min(1,1-n/45));
   return `<svg class="ring ${cls||''}" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle class="trk" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke-width="5"/><circle class="val" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-f)).toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/><text class="n" x="50%" y="${size/2+(size>60?2:1)}" text-anchor="middle" dominant-baseline="middle" font-size="${size>60?22:17}">${n===null?'∞':n}</text><text class="u" x="50%" y="${size/2+(size>60?19:15)}" text-anchor="middle" font-size="${size>60?11:9.5}">${n===null?'长期':'天'}</text></svg>`;}
+const PRI=[['high','高'],['mid','中'],['low','低']];const PRIN=Object.fromEntries(PRI);
+const STAR=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.55 5.2 5.75.84-4.16 4.05.98 5.72L12 16.72l-5.12 2.69.98-5.72L3.7 9.64l5.75-.84z" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>`;
 const PATH=[['watch','关注'],['prep','准备'],['applied','已投'],['interview','面试'],['offer','录用']];
 const RANK={watch:0,prep:1,applied:2,interview:3,offer:4};
 let posts=[],marks={},meta={},apply={},db=null;
 let cv=null,fits={};
-let ui={view:'sky',star:'',cvAxis:0,q:'',sort:'deadline',tab:'todo',sec:[],fit:[],tier:[],flags:[],sel:null,letterOpen:[],city:''};
+let ui={view:'sky',star:'',cvAxis:0,q:'',sort:'deadline',tab:'todo',sec:[],fit:[],tier:[],flags:[],xk:[],sel:null,letterOpen:[],city:''};
 const pending={},timers={};
 const wide=()=>matchMedia('(min-width:900px)').matches;
 
@@ -759,7 +804,7 @@ function urgentOk(p){return !isUnfit(p)&&!batchUnfit(p);}
 function live(p){return !isClosed(p)&&!isUnfit(p);}
 function dropped(p){return (marks[p.id]||{}).state==='drop';}
 function active(p){return live(p)&&!dropped(p);}
-function hasMark(m){return !!(m&&(m.state||m.note||Object.values(m.checked||{}).some(Boolean)));}
+function hasMark(m){return !!(m&&(m.fav||m.state||m.note||Object.values(m.checked||{}).some(Boolean)));}
 function md(s){const d=parseDay(s);return d?`${d.getMonth()+1} 月 ${d.getDate()} 日`:'';}
 function due(p){
   const n=daysLeft(p);
@@ -774,13 +819,39 @@ function due(p){
 function mats(p){const m=marks[p.id]||{};const ch=m.checked||{};const L=needOf(p).filter(x=>REQ.includes(x.kind||'doc'));return {done:L.filter(x=>ch[x.key]).length,all:L.length};}
 
 // ---------- filtering ----------
+/* xkpg 12-27 */
+const XKR={'A+':0,'A':1,'A-':2,'B+':3,'B':4,'B-':5,'C+':6,'C':7,'C-':8,'未上榜':9,'不在范围':10};
+const XK0={"round": "第四轮", "year": 2017, "released": "2017-12-28", "discipline": "0402 心理学", "source": {"title": "教育部学位与研究生教育发展中心 · 0402 心理学第四轮学科评估结果", "url": "https://www.cdgdc.edu.cn/dslxkpgjggb/xkpm/rwskl/a0402_xlx.htm"}, "check": {"title": "中国教育在线转载（2017-12-28）", "url": "https://kaoyan.eol.cn/nnews/201712/t20171228_1577045.shtml"}, "scope": "全国有心理学博士授权的高校 24 所，参评 23 所；另有部分硕士授权高校参评，参评高校共 51 所。公布名单只列 36 所，同等级按学校代码排列，没有学校得 A。", "unlisted": "没进公布名单的学校标“未上榜”：名单只公布了 51 所参评学校中的 36 所，所以分不出没进名单和没参评。", "later": "第五轮学科评估 2022 年完成，结果只发给各校，官方没有向社会公布，网上流传的名单都不是官方的。所以第四轮是最近一次官方公布的结果。", "otherSource": "交叉院系的本学科等级来自同一轮官方结果：新闻传播学在学位中心官网核对过，其余学科经高考雷达（gkzs.net）转录，抽查几所与官网一致。", "checkedOn": "2026-12-27", "list": [{"grade": "A+", "schools": [{"code": "10001", "name": "北京大学"}, {"code": "10027", "name": "北京师范大学"}, {"code": "10574", "name": "华南师范大学"}]}, {"grade": "A", "schools": []}, {"grade": "A-", "schools": [{"code": "10269", "name": "华东师范大学"}, {"code": "10635", "name": "西南大学"}]}, {"grade": "B+", "schools": [{"code": "10065", "name": "天津师范大学"}, {"code": "10319", "name": "南京师范大学"}, {"code": "10335", "name": "浙江大学"}, {"code": "10511", "name": "华中师范大学"}, {"code": "10718", "name": "陕西师范大学"}]}, {"grade": "B", "schools": [{"code": "10028", "name": "首都师范大学"}, {"code": "10165", "name": "辽宁师范大学"}, {"code": "10270", "name": "上海师范大学"}, {"code": "10445", "name": "山东师范大学"}, {"code": "91030", "name": "空军军医大学（第四军医大学）"}]}, {"grade": "B-", "schools": [{"code": "10200", "name": "东北师范大学"}, {"code": "10345", "name": "浙江师范大学"}, {"code": "10414", "name": "江西师范大学"}, {"code": "10533", "name": "中南大学"}, {"code": "10542", "name": "湖南师范大学"}, {"code": "10558", "name": "中山大学"}]}, {"grade": "C+", "schools": [{"code": "10285", "name": "苏州大学"}, {"code": "10394", "name": "福建师范大学"}, {"code": "10590", "name": "深圳大学"}, {"code": "10736", "name": "西北师范大学"}]}, {"grade": "C", "schools": [{"code": "10135", "name": "内蒙古师范大学"}, {"code": "10346", "name": "杭州师范大学"}, {"code": "10475", "name": "河南大学"}, {"code": "10663", "name": "贵州师范大学"}, {"code": "11078", "name": "广州大学"}]}, {"grade": "C-", "schools": [{"code": "10003", "name": "清华大学"}, {"code": "10043", "name": "北京体育大学"}, {"code": "10094", "name": "河北师范大学"}, {"code": "10183", "name": "吉林大学"}, {"code": "10366", "name": "安徽医科大学"}, {"code": "10446", "name": "曲阜师范大学"}]}]};
+var xkm=null;
+function xkM(){return xkm||XK0;}
+function xkOf(p){return p&&p.xkpg||null;}
+function xkBand(p){const x=xkOf(p);if(!x)return '';return x.psy==='未上榜'?'none':x.psy==='不在范围'?'na':String(x.psy)[0];}
+function xkRank(p){const x=xkOf(p);return x&&x.psy in XKR?XKR[x.psy]:11;}
+function xkYear(){return xkM().year||2017;}
+function xkShort(p){const x=xkOf(p);if(!x||x.psy==='不在范围')return '';return (x.psy==='未上榜'?'心理学评估未上榜':'心理学 '+x.psy)+'（'+xkYear()+'）';}
+function xkPill(p){const x=xkOf(p);if(!x||x.psy==='不在范围')return '';const un=x.psy==='未上榜';return `<span class="xg sm ${un?'n':xkTone(x.psy)}" title="心理学学科评估${un?'未上榜':' '+esc(x.psy)}（第四轮，${xkYear()} 年公布）">心理${un?'未上榜':' '+esc(x.psy)}</span>`;}
+function xkTone(g){return /^A/.test(g)?'a':/^B/.test(g)?'b':/^C/.test(g)?'c':'n';}
+function xkSec(p){const x=xkOf(p);if(!x)return '';const M=xkM();const sm=t=>t?`<p class="small" style="margin:6px 0 0">${esc(t)}</p>`:'';
+ let r=`<div class="item"><div class="xkrow"><span>${x.psySchool?esc(x.psySchool)+' · ':''}心理学（0402）</span><span class="xg ${xkTone(x.psy)}">${esc(x.psy)}</span></div>${sm(x.psyWhy)}${x.psy==='未上榜'?sm(M.unlisted):''}${sm(x.psyNote)}</div>`;
+ for(const o of x.other||[])r+=`<div class="item"><div class="xkrow"><span>另一个学科：${esc(o.name)}（${esc(o.code)}）</span><span class="xg ${xkTone(o.grade)}">${esc(o.grade)}</span></div></div>`;
+ if(x.otherNote)r+=`<div class="item small">${esc(x.otherNote)}</div>`;
+ return `<div class="sec"><h3>学科评估 · 第四轮（${xkYear()} 年公布）</h3><div class="box">${r}<button class="lnk xkall" data-xkgo><span>看心理学完整名单</span>${CHEV}</button></div><p class="small">${esc(M.later||'')}</p></div>`;}
+function xkListHtml(){const M=xkM();const by={};for(const p of posts){const k=(p.xkpg||{}).psySchool;if(k)(by[k]=by[k]||[]).push(p);}
+ let h=`<section class="skycard xkl" aria-label="心理学学科评估"><div class="xkhd"><p class="ovt">心理学学科评估 · 第四轮</p><p class="small">教育部学位中心 ${esc(M.released||'2017-12-28')} 公布。${esc(M.scope||'')}</p></div>`;
+ for(const g of M.list||[]){h+=`<div class="xkg"><span class="xg ${xkTone(g.grade)}">${esc(g.grade)}</span><div class="xks">${g.schools.length?g.schools.map(k=>{const ps=by[k.name]||[];const lv=ps.filter(p=>active(p));return `<button class="xks1${lv.length?'':' none'}" data-xkq="${esc(k.name)}"${ps.length?'':' disabled'}><b>${esc(k.name)}</b><span>${lv.length?lv.length+' 个在招岗位':ps.length?'岗位已截止或不投':'app 里暂无岗位'}</span></button>`;}).join(''):'<span class="small" style="padding-top:8px">这一档没有学校</span>'}</div></div>`;}
+ const uu=[...new Set(posts.filter(p=>(p.xkpg||{}).psy==='未上榜'&&active(p)).map(p=>school(p)))];
+ const na=[...new Set(posts.filter(p=>(p.xkpg||{}).psy==='不在范围').map(p=>school(p)))];
+ h+=`<div class="xkf">${uu.length?`<p><b>app 里有岗位、但没进公布名单的学校（${uu.length} 所）：</b>${esc(uu.join('、'))}。${esc(M.unlisted||'')}</p>`:''}${na.length?`<p><b>不在评估范围：</b>${esc(na.join('、'))}。这一轮心理学只评了高校，中科院研究所和后来新建、合办的大学不在里面。</p>`:''}<p>${esc(M.later||'')}</p><p>${esc(M.otherSource||'')}</p>${M.source&&safeUrl(M.source.url)?`<a class="lnk" href="${esc(M.source.url)}" target="_blank" rel="noopener"><span>${esc(M.source.title)}</span>${EXT}</a>`:''}</div></section>`;
+ return h;}
 function filtered(){return posts.filter(p=>{
   const m=marks[p.id];
   if(ui.tab==='mine'&&!hasMark(m))return false;
+  if(ui.tab==='fav'&&!(m&&m.fav))return false;
   if(ui.city){const c=cityOf(p);if(!c||c.name!==ui.city)return false;}
   if(ui.sec.length&&!ui.sec.includes(p.section))return false;
   if(ui.fit.length&&!ui.fit.includes(p.fit))return false;
   if(ui.tier.length&&!ui.tier.includes(p.tier))return false;
+  if(ui.xk.length&&!ui.xk.includes(xkBand(p)))return false;
   const n=daysLeft(p);
   if(ui.flags.includes('soon')&&!(active(p)&&urgentOk(p)&&n!==null&&n>=0&&n<=14))return false;
   if(ui.flags.includes('new')&&p.addedIn!==latestVer())return false;
@@ -794,12 +865,14 @@ function sorted(a){a=a.slice();
   if(ui.sort==='deadline')a.sort((x,y)=>dk(x)-dk(y)||FITRANK[x.fit]-FITRANK[y.fit]||x.order-y.order);
   else if(ui.sort==='fit')a.sort((x,y)=>(isClosed(x)-isClosed(y))||(isUnfit(x)-isUnfit(y))||FITRANK[x.fit]-FITRANK[y.fit]||dk(x)-dk(y)||x.order-y.order);
   else if(ui.sort==='ai')a.sort((x,y)=>aiRank(x)-aiRank(y)||dk(x)-dk(y)||x.order-y.order);
+  else if(ui.sort==='xk')a.sort((x,y)=>xkRank(x)-xkRank(y)||dk(x)-dk(y)||x.order-y.order);
   else if(ui.sort==='checked')a.sort((x,y)=>String(x.checkedOn).localeCompare(String(y.checkedOn))||x.order-y.order);
   else a.sort((x,y)=>x.order-y.order);
   return a;}
 function groups(list){
   const out=[];const add=(t,items,note)=>{if(items.length)out.push({t,items,note});};
-  if(ui.tab==='mine'){for(const [v,l] of STATES.slice(1).concat([['','有备注或勾选']]))add(l,list.filter(p=>((marks[p.id]||{}).state||'')===v));return out;}
+  if(ui.tab==='fav'){for(const [v,l] of PRI)add('优先级：'+l,list.filter(p=>(marks[p.id]||{}).pri===v));add('还没选优先级',list.filter(p=>!PRIN[(marks[p.id]||{}).pri]));return out;}
+  if(ui.tab==='mine'){for(const [v,l] of STATES.slice(1).concat([['','有收藏、备注或勾选']]))add(l,list.filter(p=>((marks[p.id]||{}).state||'')===v));return out;}
   const pd=ui.tab==='todo'?list.filter(isPd):[];if(pd.length)list=list.filter(p=>!isPd(p));
   const bk=ui.tab==='todo'?list.filter(p=>isBk(p)&&!isClosed(p)):[];if(bk.length)list=list.filter(p=>!bk.includes(p));
   const rest=list.filter(p=>active(p));const drop=list.filter(p=>live(p)&&dropped(p));const closed=list.filter(p=>isClosed(p));const unfit=list.filter(p=>!isClosed(p)&&isUnfit(p));
@@ -809,6 +882,9 @@ function groups(list){
   }else if(ui.sort==='ai'){
     for(const l of AIL)add('AI 估计：'+l,rest.filter(p=>fitOf(p)&&fitOf(p).overall===l));
     add('AI 估计：分析中',rest.filter(p=>!fitOf(p)||!AIL.includes(fitOf(p).overall)));
+  }else if(ui.sort==='xk'){
+    for(const g of Object.keys(XKR))add(g==='未上榜'?'心理学评估：未上榜':g==='不在范围'?'不在学科评估范围':'心理学评估 '+g+'（第四轮）',rest.filter(p=>(p.xkpg||{}).psy===g));
+    add('还没标学科评估',rest.filter(p=>!p.xkpg));
   }else if(ui.sort==='deadline'){
     add('14 天内截止',rest.filter(p=>{const n=daysLeft(p);return urgentOk(p)&&n!==null&&n>=0&&n<=14;}));
     add('之后截止',rest.filter(p=>{const n=daysLeft(p);return urgentOk(p)&&n!==null&&n>14;}));
@@ -832,9 +908,10 @@ function rowHtml(p){
     else if(fi&&fi.fits==='partial')bits.push('<span class="w">近一批不符合</span>');
   }
   const ab=!isClosed(p)&&!isPd(p)?aiBadge(p):'';if(ab)bits.unshift(ab);
+  if(m.fav)bits.unshift(`<span class="fv">★ 收藏${PRIN[m.pri]?' · 优先级'+PRIN[m.pri]:''}</span>`);
   return `<li><button class="row${isClosed(p)?' closed':''}" data-open="${esc(p.id)}"${ui.sel===p.id?' aria-current="true"':''}>
-   ${tile(p)}<div><div class="r1">${esc(p.unit)}</div><div class="r2">${esc(SECS[p.section]||p.kind)} · ${esc(p.tierLabel||p.tier)} · ${esc((p.place||'').replace(/ · /g,' '))}</div>${bits.length?`<div class="r3">${bits.join(' · ')}</div>`:''}${isClosed(p)?'':recLine(p)+(isUnfit(p)?'':rowIcons(p))}</div>
-   <div class="due ${d.c}">${esc(d.t)}${d.s?`<small>${esc(d.s)}</small>`:''}</div>${CHEV}</button></li>`;}
+   ${tile(p)}<div><div class="r1">${esc(p.unit)}</div><div class="r2">${xkPill(p)}${esc(SECS[p.section]||p.kind)} · ${esc(p.tierLabel||p.tier)} · ${esc((p.place||'').replace(/ · /g,' '))}</div>${bits.length?`<div class="r3">${bits.join(' · ')}</div>`:''}${isClosed(p)?'':recLine(p)+(isUnfit(p)?'':rowIcons(p))}</div>
+   <div class="due ${d.c}">${esc(d.t)}${d.s?`<small>${esc(d.s)}</small>`:''}</div>${CHEV}</button>${pubMode?'':`<button class="favb" data-fav="${esc(p.id)}" aria-pressed="${!!m.fav}" aria-label="${m.fav?'取消收藏':'收藏'}：${esc(p.unit)}">${STAR(!!m.fav)}</button>`}</li>`;}
 
 const TICK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>';
 let mapShown=false;
@@ -882,15 +959,16 @@ function heroHtml(){
   const nx=up[0];const nxa=nx?(apply[nx.id]||{}):{};const act=nx?((nxa.method||[]).includes('email')?'看申请信':(nxa.method||[]).length?'看报名步骤':'看详情'):'';
   const lead=nx?`<section class="lead" aria-label="下一颗"><p class="lk">下一颗 · ${esc(md(nx.deadline))}截止</p><div class="lrow"><h2 class="ln">${esc(school(nx))}<small>${esc(String(nx.unit).replace(school(nx),'').trim())}</small></h2><div class="ld"><b>${daysLeft(nx)}</b><span>天</span></div></div><button class="lbtn" data-open="${esc(nx.id)}">${act}</button></section>`:'';
   const V=ui.view||'sky';
-  const tabs=`<div class="vseg" role="tablist" aria-label="视图">${[['sky','星图'],['map','地图'],['all','整体']].map(([v,l])=>`<button role="tab" aria-selected="${V===v}" data-view="${v}">${l}</button>`).join('')}</div>`;
+  const tabs=`<div class="vseg" role="tablist" aria-label="视图">${[['sky','星图'],['map','地图'],['all','整体'],['xk','学科评估']].map(([v,l])=>`<button role="tab" aria-selected="${V===v}" data-view="${v}">${l}</button>`).join('')}</div>`;
   let view='';
   if(V==='map')view=mapH;
   else if(V==='all')view=ovwHtml();
+  else if(V==='xk')view=xkListHtml();
   else view=`<section class="skycard" aria-label="岗位星图"><div class="skyw">${skySvg({W:400,H:400,id:'sky',anim:!mapShown,bk:ui.showBk})}<div id="spop">${ui.star?starPop(ui.star):''}</div></div><p class="skey"><span class="k hot"></span>两周内截止<span class="k fil"></span>已有 AI 估计（越大越有希望）<span class="k hol"></span>还在分析</p>${(()=>{const nb=skyPosts(true).length;return nb?`<button class="bkt" data-bk aria-pressed="${!!ui.showBk}">${ui.showBk?'隐藏':'显示'}一本备选 ${nb} 个</button>`:'';})()}</section>`;
   mapShown=true;
   return lead+tabs+view+nextH+jH;
 }
-function nFilters(){return (ui.city?1:0)+ui.sec.length+ui.fit.length+ui.tier.length+ui.flags.length+(ui.sort!=='deadline'?1:0);}
+function nFilters(){return (ui.city?1:0)+ui.sec.length+ui.fit.length+ui.tier.length+ui.xk.length+ui.flags.length+(ui.sort!=='deadline'?1:0);}
 function renderList(){
   const L=posts.filter(p=>active(p)&&isFocus(p)&&!isBk(p));
   const soon=L.filter(p=>{const n=daysLeft(p);return urgentOk(p)&&n!==null&&n>=0&&n<=14;}).length;
@@ -900,18 +978,18 @@ function renderList(){
   for(const b of $('tabs').children)b.setAttribute('aria-pressed',String(b.dataset.tab===ui.tab));
   $('fBtn').classList.toggle('on',nFilters()>0);
   const act=[];
-  for(const g of ['sec','fit','tier','flags'])for(const v of ui[g]){const l=(F[g].find(x=>x[0]===v)||[])[1];if(l)act.push(`<button class="pill" data-rm="${g}:${esc(v)}">${esc(l)}<span aria-hidden="true">×</span><i class="vh">取消</i></button>`);}
+  for(const g of ['sec','fit','tier','xk','flags'])for(const v of ui[g]){const l=(F[g].find(x=>x[0]===v)||[])[1];if(l)act.push(`<button class="pill" data-rm="${g}:${esc(v)}">${esc(l)}<span aria-hidden="true">×</span><i class="vh">取消</i></button>`);}
   if(ui.city)act.push(`<button class="pill" data-rm="city:">${esc(ui.city)}<span aria-hidden="true">×</span><i class="vh">取消</i></button>`);
   if(ui.sort!=='deadline')act.push(`<button class="pill" data-rm="sort:">${esc(SORTS.find(s=>s[0]===ui.sort)[1])}<span aria-hidden="true">×</span></button>`);
   $('activeF').innerHTML=act.join('');
   document.body.classList.toggle('cvtab',ui.tab==='cv');
   if(ui.tab==='cv'){$('hero').innerHTML='';$('hero').hidden=true;$('activeF').innerHTML='';$('list').innerHTML=cvHtml();return;}
-  $('hero').innerHTML=ui.q?'':heroHtml();$('hero').hidden=!!ui.q;
+  $('hero').innerHTML=ui.q||ui.tab==='fav'?'':heroHtml();$('hero').hidden=!!ui.q||ui.tab==='fav';
   if(!posts.length){$('list').innerHTML=`<div class="empty"><b>${$('net').textContent?'暂时读不到岗位':'正在读取岗位…'}</b></div>`;return;}
   const shown=sorted(filtered());
   let html='';
   if(!shown.length){
-    html=`<div class="empty"><b>${ui.q?`没有找到“${esc(ui.q)}”`:ui.tab==='mine'?'还没有标记过的岗位':'没有符合筛选的岗位'}</b>${ui.tab==='mine'&&!ui.q&&!nFilters()?'打开一个岗位，改“我的进度”或勾选材料，就会出现在这里。':'换个关键词，或清除筛选再看看。'}${ui.q||nFilters()?'<br><button class="cbtn" data-clear>清除搜索和筛选</button>':''}</div>`;
+    html=`<div class="empty"><b>${ui.q?`没有找到“${esc(ui.q)}”`:ui.tab==='fav'?'还没有收藏的岗位':ui.tab==='mine'?'还没有标记过的岗位':'没有符合筛选的岗位'}</b>${ui.tab==='fav'&&!ui.q&&!nFilters()?'点岗位右边的 ☆，或岗位页上的“收藏”，就会出现在这里，按优先级排好。':ui.tab==='mine'&&!ui.q&&!nFilters()?'打开一个岗位，改“我的进度”或勾选材料，就会出现在这里。':'换个关键词，或清除筛选再看看。'}${ui.q||nFilters()?'<br><button class="cbtn" data-clear>清除搜索和筛选</button>':''}</div>`;
   }else{
   const npl=posts.filter(p=>!isPd(p)&&!isClosed(p)&&planKind(p)==='plan').length;
   if(ui.tab==='todo'&&!ui.q&&!nFilters()&&npl)html+=`<button class="quick" data-quick="plan"><span>要写研究、教学或工作计划的岗位</span><b>${npl}</b>${CHEV}</button>`;
@@ -999,12 +1077,27 @@ function levelsHtml(p){
   const otherHtml=other.length?`<details class="lvmore"><summary>其他 ${other.length} 档也能报或要先问${other.filter(x=>/很高/.test(x.competition)).length*2>other.length?'（多数竞争很高）':''}</summary>${other.map(x=>lvBlock(x)).join('')}</details>`:'';
   const shutHtml=shut.length?(open.length||other.length?`<details class="lvmore"><summary>报不了或不走的 ${shut.length} 档</summary>${shut.map(x=>lvBlock(x,true)).join('')}</details>`:shut.map(x=>lvBlock(x)).join('')):'';
   return `<div class="sec"><h3>能报哪个层级</h3>${head}${ask}<div class="box">${open.map(x=>lvBlock(x)).join('')}${otherHtml}${shutHtml}</div>${v.checked?`<p class="small">层级核对于 ${esc(v.checked)}，按 2027 年拿证判断</p>`:''}</div>`;}
+function priSeg(id,pri){return `<div class="prirow"><span class="lab">优先级</span><div class="priseg" role="group" aria-label="优先级">${PRI.map(([v,l])=>`<button data-pri="${v}" data-id="${esc(id)}" aria-pressed="${pri===v}">${l}</button>`).join('')}</div></div>`;}
+function favSecHtml(p,m){
+  const top=m.fav?priSeg(p.id,m.pri):`<div class="favoff"><span>收藏后可以选优先级</span><button class="cbtn" data-fav="${esc(p.id)}">☆ 收藏</button></div>`;
+  return `<div class="sec"><h3>收藏和备注</h3><div class="box">${top}<textarea class="note" data-act="note" aria-label="备注" placeholder="为什么收藏、套磁记录、推荐人、提交日期…">${esc(m.note||'')}</textarea></div><p class="saved" data-saved></p></div>`;}
+let favSheetId=null;
+function favSheetHtml(id){const p=posts.find(x=>x.id===id);const m=marks[id]||{};
+  return `<div class="fsheet"><div class="sheethead"><span></span><h2 id="shT">已收藏</h2><button class="done" data-close>完成</button></div><p class="fsname">${esc(p?p.unit:'')}</p>
+  <div class="sec"><div class="box">${priSeg(id,m.pri)}</div></div>
+  <div class="sec"><h3>备注（和岗位页上的是同一份）</h3><div class="box"><textarea class="note" data-act="fnote" data-id="${esc(id)}" aria-label="备注" placeholder="为什么收藏、套磁记录、推荐人…">${esc(m.note||'')}</textarea></div><p class="small" style="margin:6px 16px 0" data-fsaved></p></div>
+  <p class="small" style="text-align:center;margin-top:14px">在“收藏”那一栏里按优先级排。再点一次 ★ 取消收藏。</p></div>`;}
+function openFavSheet(id){lastFocus=document.activeElement;favSheetId=id;$('sheet').innerHTML=favSheetHtml(id);$('sheet').classList.add('on');$('scrim').classList.add('on');setTimeout(()=>{const b=$('sheet').querySelector('[data-pri]');if(b)b.focus();},50);}
+function toggleFav(id,fromList){const on=!(marks[id]||{}).fav;setMark(id,on?{fav:true,favAt:new Date().toISOString()}:{fav:false});renderList();if(ui.sel===id)renderDetail(true);
+  if(on&&fromList)openFavSheet(id);else toast(on?'已收藏，可以选优先级':'已取消收藏');}
+function setPri(id,v){const cur=(marks[id]||{}).pri;setMark(id,{pri:cur===v?'':v});const nv=(marks[id]||{}).pri;for(const b of document.querySelectorAll(`[data-pri][data-id="${CSS.escape(id)}"]`))b.setAttribute('aria-pressed',String(b.dataset.pri===nv));renderList();if(ui.sel===id&&!favSheetId)renderDetail(true);}
 function detailHtml(p){
   const d=due(p),m=marks[p.id]||{},fi=fitInfo(p),mt=mats(p),n=daysLeft(p);
   const why=(p.rows||[]).find(r=>r.k==='适配理由');
   const dls=Array.isArray(p.deadlines)&&p.deadlines.length>1?`<div class="sec"><h3>两个截止日</h3><div class="box">${p.deadlines.map(d=>`<div class="item"><div><div class="val">${esc(d.label)}</div><div class="lab">${esc(d.date)} 截止${(()=>{const n=Math.round((parseDay(d.date)-today())/864e5);return n>=0?` · 还有 ${n} 天`:''})()}</div></div></div>`).join('')}</div></div>`:'';
   const badges=[(p.fitLabel||p.fit)?`<span class="badge ${p.fit==='高'?'a':''}">${esc(p.fitLabel||p.fit)}</span>`:'',`<span class="badge">${esc(p.kind)}</span>`].filter(Boolean);
   if(p.addedIn===latestVer())badges.push('<span class="badge">本版新收录</span>');
+  if(xkShort(p))badges.push(`<span class="badge">${esc(xkShort(p))}</span>`);
   if(p.status==='partial')badges.push('<span class="badge w">部分已截止</span>');
   if(fi&&fi.fits===true)badges.push('<span class="badge g">2027 年拿证可报</span>');
   let big;
@@ -1017,7 +1110,7 @@ function detailHtml(p){
   const alv=aiLevel(p);
   let h=`<div class="dhead"><div class="starhd">${starHead(p)}<div class="shlv">${alv?`<b class="lv-${aiTone(alv)}">${esc(alv)}</b><span>AI 估计</span>`:`<b class="lv-q">分析中</b><span>AI 估计</span>`}</div></div><div class="dhero"><div class="grow"><h2>${esc(p.unit)}</h2><p class="dmeta">${esc(SECS[p.section]||'')} · ${esc(p.tierLabel||p.tier)} · ${esc(p.place)}</p></div></div>
    ${n!=null||isClosed(p)?'':'<!--'}<div class="dbig" style="align-items:center">${showRing?ring(n!==null&&n>=0?n:null,72,d.c==='hot'?'hot':''):''}<div><div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">${big}</div>${dl?`<p class="dline">${esc(dl)}</p>`:''}</div></div>
-   ${n!=null||isClosed(p)?'':'-->'}<div class="badges">${badges.join('')}</div>`;
+   ${n!=null||isClosed(p)?'':'-->'}<div class="badges">${badges.join('')}</div>${pubMode?'':`<button class="favhd" data-fav="${esc(p.id)}" aria-pressed="${!!m.fav}">${STAR(!!m.fav)}<span>${m.fav?`已收藏${PRIN[m.pri]?' · 优先级'+PRIN[m.pri]:''}`:'收藏'}</span></button>`}`;
   if(fi&&fi.fits===false)h+=`<div class="callout x"><b>你不符合条件：</b>${esc(fi.reason)}</div>`;
   else if(fi&&fi.fits==='partial')h+=`<div class="callout w"><b>部分不符合：</b>${esc(fi.reason)}</div>`;
   else if(fi&&fi.fits==='unsure')h+=`<div class="callout w"><b>毕业时间要先确认：</b>${esc(fi.reason)}</div>`;
@@ -1027,6 +1120,7 @@ function detailHtml(p){
   h+=`</div>`;
   h+=dls;
   if(!isPd(p))h+=fitHtml(p);
+  if(!pubMode)h+=favSecHtml(p,m);
   // progress
   const rk=m.state in RANK?RANK[m.state]:-1;
   if(!pubMode)h+=`<div class="sec"><h3>我的进度</h3><div class="box${m.state==='drop'?' dropped':''}"><div class="path" role="group" aria-label="我的进度"><span class="pf" style="width:${rk>0?rk/4*72:0}%"></span>${PATH.map(([v,l],i)=>`<button class="step${rk>=i?' done':''}${rk===i?' cur':''}" data-step="${v}" aria-pressed="${rk===i}"><i>${TICK}</i><span>${l}</span></button>`).join('')}</div>
@@ -1036,11 +1130,11 @@ function detailHtml(p){
   h+=planHtml(p);
   h+=levelsHtml(p);
   h+=reportHtml(p);
-  if(!pubMode)h+=`<div class="sec"><h3>备注</h3><div class="box"><textarea class="note" data-act="note" aria-label="备注" placeholder="套磁记录、推荐人、提交日期…">${esc(m.note||'')}</textarea></div><p class="saved" data-saved></p></div>`;
   // info
   const rows=(p.rows||[]).filter(r=>r.k!=='适配理由');
   if(p.note||rows.length)h+=`<div class="sec"><h3>岗位信息</h3><div class="box">${p.note?`<div class="item" style="font-size:15px">${esc(p.note)}</div>`:''}${rows.map(r=>`<div class="item"><dl class="kv" style="margin:0"><dt>${esc(r.k)}</dt><dd>${linkify(r.v)}</dd></dl></div>`).join('')}</div></div>`;
   if((p.gaps||[]).length)h+=`<div class="sec"><h3>还没查清的</h3><div class="box">${p.gaps.map(g=>`<div class="item" style="font-size:15px;color:var(--warn)">${esc(g)}</div>`).join('')}</div></div>`;
+  h+=xkSec(p);
   const off=p.official||null;const lks=(()=>{const a=(p.links||[]).slice();if(off&&off.url&&safeUrl(off.url)){const i=a.findIndex(l=>l.url===off.url);const o=i>=0?a.splice(i,1)[0]:{title:'学校官网公告',url:off.url};a.unshift(o);}return a;})();
   if(lks.length)h+=`<div class="sec"><h3>公告链接${off?(off.status==='官网已核实'?`<span class="offm ok">官网已核实 ${esc((off.checked||'').slice(5).replace('-','/'))}</span>`:`<span class="offm no">${esc(off.status==='官网打不开'?'官网打不开':'官网未核实')}</span>`):''}</h3>${off&&off.status!=='官网已核实'&&off.note?`<p class="small" style="margin:0 0 8px">${esc(off.note)}</p>`:''}<div class="box">${lks.map(l=>safeUrl(l.url)?`<a class="lnk" href="${esc(l.url)}" target="_blank" rel="noopener"><span>${esc(l.title||l.url)}</span>${EXT}</a>`:`<div class="lnk" style="color:var(--ink)"><span>${esc(l.title)}</span></div>`).join('')}</div></div>`;
   h+=sourcesHtml(p);
@@ -1071,7 +1165,7 @@ function deskLayout(){const b=document.querySelector('#dwrap .dbody');if(!b||!DE
  const sv=b.querySelector('.starhd svg.shead');if(sv)sv.setAttribute('viewBox','190 -25 200 200');
  const head=b.querySelector(':scope>.dhead');
  const h3=e=>((e.querySelector(':scope>h3')||{}).textContent||'');
- const aside=e=>e.matches('p.small')||!!e.querySelector(':scope>.box.chartbox>.tlw')&&e.children.length===1||!!e.querySelector(':scope .path')||!!e.querySelector(':scope textarea.note')||/^(公告链接|申请信依据|两个截止日)/.test(h3(e));
+ const aside=e=>e.matches('p.small')||!!e.querySelector(':scope>.box.chartbox>.tlw')&&e.children.length===1||!!e.querySelector(':scope .path')||!!e.querySelector(':scope textarea.note')||/^(公告链接|申请信依据|两个截止日|学科评估)/.test(h3(e));
  const m=document.createElement('div');m.className='dmain';const s=document.createElement('aside');s.className='daside';
  [...b.children].forEach(e=>{if(e!==head)(aside(e)?s:m).appendChild(e);});
  const c=document.createElement('div');c.className='dcols';c.append(m,s);b.appendChild(c);b.classList.add('desk');}
@@ -1101,13 +1195,14 @@ function sheetHtml(){
   <div class="sec" style="margin-top:20px"><h3>类别</h3><div class="box">${F.sec.map(([v,l])=>opt('sec',v,l,true)).join('')}</div></div>
   <div class="sec" style="margin-top:20px"><h3>相符度</h3><div class="box">${F.fit.map(([v,l])=>opt('fit',v,l,true)).join('')}</div></div>
   <div class="sec" style="margin-top:20px"><h3>学校</h3><div class="box">${F.tier.map(([v,l])=>opt('tier',v,l,true)).join('')}</div></div>
+  <div class="sec" style="margin-top:20px"><h3>心理学学科评估（第四轮，2017 年公布）</h3><div class="box">${F.xk.map(([v,l])=>opt('xk',v,l,true)).join('')}</div></div>
   <div class="sec" style="margin-top:20px"><h3>只看</h3><div class="box">${F.flags.map(([v,l])=>opt('flags',v,l,true)).join('')}</div></div>
   <p class="small" style="text-align:center;margin-top:16px" id="shCount"></p>`;
 }
 function sheetCount(){const c=$('shCount');if(c)c.textContent=`当前视图 ${filtered().length} 个岗位`;}
 let lastFocus=null;
-function openSheet(){lastFocus=document.activeElement;$('sheet').innerHTML=sheetHtml();sheetCount();$('sheet').classList.add('on');$('scrim').classList.add('on');setTimeout(()=>{const b=$('sheet').querySelector('[data-close]');if(b)b.focus();},50);}
-function closeSheet(){$('sheet').classList.remove('on');$('scrim').classList.remove('on');if(lastFocus)lastFocus.focus({preventScroll:true});}
+function openSheet(){favSheetId=null;lastFocus=document.activeElement;$('sheet').innerHTML=sheetHtml();sheetCount();$('sheet').classList.add('on');$('scrim').classList.add('on');setTimeout(()=>{const b=$('sheet').querySelector('[data-close]');if(b)b.focus();},50);}
+function closeSheet(){if(favSheetId){const id=favSheetId;favSheetId=null;const ta=$('sheet').querySelector('[data-act=fnote]');if(timers[id]){clearTimeout(timers[id]);delete timers[id];if(ta)setMark(id,{note:ta.value});}renderList();if(ui.sel===id)renderDetail(true);}$('sheet').classList.remove('on');$('scrim').classList.remove('on');if(lastFocus)lastFocus.focus({preventScroll:true});}
 
 // ---------- marks ----------
 function setMark(id,patch){
@@ -1149,15 +1244,18 @@ $('scrim').addEventListener('click',closeSheet);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('sheet').classList.contains('on'))closeSheet();else if(ui.sel&&!wide())closeDetail();}});
 $('sheet').addEventListener('click',e=>{
   if(e.target.closest('[data-close]')){closeSheet();return;}
-  if(e.target.closest('[data-reset]')){ui.city='';ui.sort='deadline';ui.sec=[];ui.fit=[];ui.tier=[];ui.flags=[];}
+  if(favSheetId){const pr=e.target.closest('[data-pri]');if(pr)setPri(pr.dataset.id,pr.dataset.pri);return;}
+  if(e.target.closest('[data-reset]')){ui.city='';ui.sort='deadline';ui.sec=[];ui.fit=[];ui.tier=[];ui.xk=[];ui.flags=[];}
   const b=e.target.closest('.opt');
   if(b){const g=b.dataset.g,v=b.dataset.v;if(g==='sort')ui.sort=v;else{const a=ui[g],i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v);}}
   for(const o of $('sheet').querySelectorAll('.opt')){const g=o.dataset.g,v=o.dataset.v;o.setAttribute('aria-pressed',String(g==='sort'?ui.sort===v:ui[g].includes(v)));}
   snap();renderList();sheetCount();
 });
 $('side').addEventListener('click',e=>{
+  const fv=e.target.closest('[data-fav]');if(fv){toggleFav(fv.dataset.fav,true);return;}
   const o=e.target.closest('[data-open]');if(o){openPost(o.dataset.open);return;}
   if(e.target.closest('[data-bk]')){ui.showBk=!ui.showBk;renderList();return;}
+  const xq=e.target.closest('[data-xkq]');if(xq){ui.q=xq.dataset.xkq;$('q').value=ui.q;snap();renderList();return;}
   const vw=e.target.closest('[data-view]');if(vw){ui.view=vw.dataset.view;ui.star='';snap();renderList();return;}
   const cx=e.target.closest('[data-cvax]');if(cx){ui.cvAxis=+cx.dataset.cvax;renderList();return;}
   const sk=e.target.closest('svg#sky');if(sk){const pt=sk.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(sk.getScreenCTM().inverse());
@@ -1177,11 +1275,14 @@ $('side').addEventListener('click',e=>{
   const qk=e.target.closest('[data-quick]');if(qk){if(!ui.flags.includes(qk.dataset.quick))ui.flags.push(qk.dataset.quick);snap();renderList();window.scrollTo({top:0});return;}
   const r=e.target.closest('[data-rm]');if(r){const [g,v]=r.dataset.rm.split(':');if(g==='sort')ui.sort='deadline';else if(g==='city')ui.city='';else ui[g]=ui[g].filter(x=>x!==v);snap();renderList();return;}
   const t=e.target.closest('[data-tab]');if(t&&!t.closest('#tabs')){ui.tab=t.dataset.tab;snap();renderList();window.scrollTo({top:0});return;}
-  if(e.target.closest('[data-clear]')){ui.q='';$('q').value='';ui.city='';ui.sec=[];ui.fit=[];ui.tier=[];ui.flags=[];ui.sort='deadline';snap();renderList();}
+  if(e.target.closest('[data-clear]')){ui.q='';$('q').value='';ui.city='';ui.sec=[];ui.fit=[];ui.tier=[];ui.xk=[];ui.flags=[];ui.sort='deadline';snap();renderList();}
 });
 $('detail').addEventListener('scroll',navShade,{passive:true});
 $('detail').addEventListener('click',e=>{
   if(e.target.closest('[data-back]')){closeDetail();return;}
+  const xg=e.target.closest('[data-xkgo]');if(xg){ui.view='xk';ui.tab='todo';ui.q='';$('q').value='';snap();if(!wide())closeDetail();else renderList();(wide()?$('side'):window).scrollTo({top:0});return;}
+  const fv=e.target.closest('[data-fav]');if(fv){toggleFav(fv.dataset.fav,false);return;}
+  const pr=e.target.closest('[data-pri]');if(pr){setPri(pr.dataset.id,pr.dataset.pri);return;}
   const x=e.target.closest('[data-expand]');if(x){ui.letterOpen.push(x.dataset.expand);snap();const pre=x.previousElementSibling;if(pre)pre.classList.add('open');x.remove();return;}
   const st=e.target.closest('[data-step],[data-setstate]');if(st){const id=ui.sel;const v=st.hasAttribute('data-step')?st.dataset.step:st.dataset.setstate;const old=(marks[id]||{}).state||'';
     setMark(id,{state:v});renderList();renderDetail(true);
@@ -1204,6 +1305,7 @@ $('detail').addEventListener('change',e=>{
   if(act==='bf'){setMark(id,{checked:{[e.target.dataset.k]:e.target.checked}});const i=e.target.dataset.i;const n=+e.target.dataset.n;const c=(marks[id].checked)||{};let d=0;for(let j=1;j<=n;j++)if(c['bf'+i+'_'+j])d++;const el=b.querySelector(`[data-bf="${i}"]`);if(el)el.textContent=`${d}/${n}`;}
   if(act==='mat'){setMark(id,{checked:{[e.target.dataset.k]:e.target.checked}});const p=posts.find(x=>x.id===id);const mt=mats(p);const pr=b.querySelector('[data-prog]');if(pr)pr.textContent=`${mt.done}/${mt.all}`;const br=b.querySelector('[data-bar]');if(br)br.style.width=Math.round(mt.done/mt.all*100)+'%';renderList();}
 });
+$('sheet').addEventListener('input',e=>{if(e.target.dataset.act!=='fnote')return;const id=e.target.dataset.id;const v=e.target.value;const fl=t=>{const el=$('sheet').querySelector('[data-fsaved]');if(el)el.textContent=t;};fl('输入中…');clearTimeout(timers[id]);timers[id]=setTimeout(()=>{delete timers[id];setMark(id,{note:v});fl(db?'已保存':'没连上数据，这次的改动不会保存');},900);});
 $('detail').addEventListener('input',e=>{if(e.target.dataset.act!=='note')return;const id=e.target.closest('.dbody').dataset.id;const v=e.target.value;flag(id,'输入中…');clearTimeout(timers[id]);timers[id]=setTimeout(()=>{delete timers[id];setMark(id,{note:v});},900);});
 $('detail').addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.act==='note'){const id=e.target.closest('.dbody').dataset.id;if(timers[id]){clearTimeout(timers[id]);delete timers[id];setMark(id,{note:e.target.value});}setTimeout(renderList,0);}});
 matchMedia('(min-width:900px)').addEventListener?.('change',()=>{if(wide()&&!ui.sel)autoSel();render();});
@@ -1214,8 +1316,8 @@ function autoSel(){if(!wide()||!posts.length)return;const s=sorted(filtered()).f
 // ---------- hot reload state ----------
 function snap(){try{window.claude?.hot?.snapshot(()=>({ui}));}catch(_){}}
 function start(d){
-  if(d&&d.ui){const o=d.ui;for(const k of ['q','sort','tab','sel','city'])if(typeof o[k]==='string'||o[k]===null)ui[k]=o[k];for(const k of ['sec','fit','tier','flags','letterOpen'])if(Array.isArray(o[k]))ui[k]=o[k].filter(x=>typeof x==='string');}
-  if(!['todo','mine','cv'].includes(ui.tab))ui.tab='todo';if(!SORTS.some(s=>s[0]===ui.sort))ui.sort='deadline';
+  if(d&&d.ui){const o=d.ui;for(const k of ['q','sort','tab','sel','city'])if(typeof o[k]==='string'||o[k]===null)ui[k]=o[k];for(const k of ['sec','fit','tier','xk','flags','letterOpen'])if(Array.isArray(o[k]))ui[k]=o[k].filter(x=>typeof x==='string');}
+  if(!['todo','fav','mine','cv'].includes(ui.tab))ui.tab='todo';if(!SORTS.some(s=>s[0]===ui.sort))ui.sort='deadline';
   $('q').value=ui.q;render();connect();setupUpd();}
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
 
@@ -1515,6 +1617,7 @@ function subscribe(onPosts,onPostsErr,onAll){
   on('fit',db.collection('fit'),s=>{const m={};for(const x of s.docs)m[x.id]=x.data();fits=m;render();});
   on('cv',db.doc('cv/analysis'),s=>{cv=s.exists?s.data():null;if(ui.tab==='cv')renderList();});
   on('meta',db.doc('meta/info'),s=>{meta=s.exists?s.data():{};onMetaChange();render();});
+  on('xkpg',db.doc('meta/xkpg'),s=>{xkm=s.exists?s.data():null;if(ui.view==='xk')renderList();});
   on('ovw',db.doc('meta/overview'),s=>{ovw=s.exists?s.data():null;if(ui.view==='all')renderList();});
   on('assoc',db.doc('meta/associate'),s=>{assoc=s.exists?s.data():null;if(ui.view==='all')renderList();});
 }
