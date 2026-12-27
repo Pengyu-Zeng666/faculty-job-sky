@@ -652,6 +652,16 @@ body.covered{overflow:hidden}
 .xks1{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:.5px solid var(--sep);border-radius:10px;padding:6px 10px;background:var(--card);color:var(--ink);font-size:14px;text-align:left;min-height:44px}
 .xks1 span{font-size:12px;color:var(--ok)}.xks1.none span{color:var(--ink3)}.xks1[disabled]{cursor:default;opacity:.8}
 .xkf{border-top:.5px solid var(--sep);margin-top:4px;padding-top:6px}.xkf p{font-size:13px;color:var(--ink2);line-height:1.6;margin:8px 0}
+/* dean-phd 12-27 */
+.ri.ph{font-weight:600}.ri.ph.yes{color:var(--ok)}.ri.ph.master{color:var(--warn)}
+.tagp{background:var(--accentBg);color:var(--accent)}
+.anx{margin-top:6px}.anx>summary{list-style:none;cursor:pointer;font-size:14px;color:var(--accent);min-height:32px;display:flex;align-items:center}.anx>summary::-webkit-details-marker{display:none}.anx>summary::after{content:"▾";margin-left:4px;font-size:12px}.anx[open]>summary::after{content:"▴"}
+.anx .hdp{padding:8px 0;border-top:.5px solid var(--sep)}.anx .hn{display:flex;gap:6px 8px;align-items:center;flex-wrap:wrap}.anx .hn strong{font-size:15px;font-weight:600;color:var(--ink)}.anx .hn em{font-style:normal;font-size:13px;color:var(--ink2)}
+.ani p.tk{color:var(--ink);border-left:3px solid var(--accent);padding-left:10px;margin:8px 0 2px}
+.vd.st4{background:rgba(52,199,89,.14);color:var(--ok)}.vd.st3{background:var(--accentBg);color:var(--accent)}
+.phsrc{padding:4px 0 6px;font-size:13px;color:var(--ink2);line-height:1.6}.phsrc a{color:var(--accent)}
+.anw p{margin:0}.anw p+p{margin-top:8px}
+.tg2{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:.5px solid var(--sep);padding:10px 2px;color:inherit;font:inherit;cursor:pointer;min-height:44px}.tg2 b{font-weight:500;font-size:15px}.tg2 b small{display:block;font-size:12px;font-weight:400;color:var(--ink2)}.tg2 .vd{white-space:nowrap}
 .ronote{color:var(--ink3)}
 label.check,.path .step,.pathx button,[data-setstate]{pointer-events:none;cursor:default}
 .pathx button,#upd,#updBtn,#updCopy{display:none!important}
@@ -719,7 +729,7 @@ const F={sec:[['faculty','心理院系教职'],['cross','交叉院系'],['postdo
   fit:[['高','高相符'],['部分','部分相符'],['待确认','待确认']],
   tier:[['985','985'],['211','211'],['非211','非 211'],['中科院','中科院']],
   xk:[['A','A 档（A+、A-）'],['B','B 档（B+、B、B-）'],['C','C 档（C+、C、C-）'],['none','心理学评估未上榜'],['na','不在评估范围（中科院等）']],
-  flags:[['plan','要写研究、教学或工作计划'],['soon','14 天内截止'],['new','本版新增'],['gap','有待补信息']]};
+  flags:[['plan','要写研究、教学或工作计划'],['soon','14 天内截止'],['new','本版新增'],['gap','有待补信息'],['phd','有博士点'],['nophd','只有硕士点，或要问']]};
 const SORTS=[['deadline','按截止日'],['xk','按心理学评估等级（第四轮）'],['ai','按 AI 估计的成功率'],['fit','按相符度'],['order','按清单顺序'],['checked','按核验日期']];
 const CHEV='<svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 1.5 5 5-5 5"/></svg>';
 const EXT='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5.5 2.5h-3v9h9v-3M8 2.5h3.5V6M11.5 2.5 6.5 7.5"/></svg>';
@@ -857,6 +867,7 @@ function filtered(){return posts.filter(p=>{
   if(ui.flags.includes('new')&&p.addedIn!==latestVer())return false;
   if(ui.flags.includes('gap')&&!(p.gaps||[]).length)return false;
   if(ui.flags.includes('plan')&&!planKind(p))return false;
+  if(ui.flags.includes('phd')||ui.flags.includes('nophd')){const d=phds[p.id];if(!d||!ui.flags.includes(d.state==='yes'?'phd':'nophd'))return false;}
   if(ui.q){const a=apply[p.id]||{};const hay=[p.unit,p.note,p.place,p.kind,p.deadlineText,SECS[p.section],p.tierLabel,...(p.rows||[]).map(r=>r.v),...(p.links||[]).map(l=>l.title),(m&&m.note)||'',...((a.email||{}).to||[])].join(' ').toLowerCase();
     if(!ui.q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>hay.includes(w)))return false;}
   return true;});}
@@ -1390,15 +1401,15 @@ function aiTone(l){return l==='较高'?'ok':l==='中等'?'mid':l==='偏低'?'low
 function gateTone(v){return /不通过|不符合|未通过|不能/.test(v)?'bad':/通过|符合|能报/.test(v)?'ok':'low';}
 function aiBadge(p){const f=fitOf(p);return f&&f.overall?`<span class="aib ${aiTone(f.overall)}">AI 估计 ${esc(f.overall)}</span>`:'';}
 var STONE={'稳':'ok','一般':'mid','要问':'low','吃力':'bad','过不了':'bad'},VTONE={'硬伤':'bad','要补':'low','要问':'low','小':'q'};
-function anHtml(f,A){if(!A||!A.lead)return '';const L=x=>Array.isArray(x)?x:[];
+function anHtml(f,A,p){if(!A||!A.lead)return '';const L=x=>Array.isArray(x)?x:[];const X=anExtra(p);
   const G=['过门槛','材料筛选','和别人比'];
   let h=`<div class="sec"><h3>适不适合：${esc(A.match||'')}</h3><div class="box an"><p class="anl">${esc(A.lead)}</p>`;
-  if(L(A.fit).length)h+=`<h4 class="g">适合的地方</h4>${A.fit.map(x=>`<div class="ani"><b>${esc(x.title)}</b>${x.text?`<p>${esc(x.text)}</p>`:''}</div>`).join('')}`;
-  if(L(A.unfit).length)h+=`<h4 class="w">不适合、有风险的地方</h4>${A.unfit.map(x=>`<div class="ani"><b><span class="sv ${VTONE[x.weight]||'q'}">${esc(x.weight==='小'?'小问题':x.weight)}</span>${esc(x.title)}</b>${x.text?`<p>${esc(x.text)}</p>`:''}</div>`).join('')}`;
+  if(L(A.fit).length||X.good)h+=`<h4 class="g">适合的地方</h4>${X.good}${L(A.fit).map(x=>`<div class="ani"><b>${esc(x.title)}</b>${x.text?`<p>${esc(x.text)}</p>`:''}</div>`).join('')}`;
+  if(L(A.unfit).length||X.bad)h+=`<h4 class="w">不适合、有风险的地方</h4>${X.bad}${L(A.unfit).map(x=>`<div class="ani"><b><span class="sv ${VTONE[x.weight]||'q'}">${esc(x.weight==='小'?'小问题':x.weight)}</span>${esc(x.title)}</b>${x.text?`<p>${esc(x.text)}</p>`:''}</div>`).join('')}`;
   if(A.fresh&&A.fresh.text)h+=`<p class="anm"><b>应届身份：${esc({'有利':'对你有利','能报':'能报，没有写加分','不利':'反而不利','没写':'公告没写加分'}[A.fresh.effect]||'')}。</b>${esc(A.fresh.text)}</p>`;
   h+=`</div></div><div class="sec"><h3>成功率为什么是“${esc(f.overall)}”</h3><div class="box an">`;
   h+=L(A.stages).map((x,i)=>`<div class="ang"><i>${i+1}</i><div><b>${G[i]||''}</b><span class="sv ${STONE[x.state]||'q'}">${esc(x.state)}</span><p>${esc(x.text)}</p></div></div>`).join('');
-  if(A.why)h+=`<p class="anw">${esc(A.why)}</p>`;
+  if(A.why||X.why)h+=`<div class="anw">${A.why?`<p>${esc(A.why)}</p>`:''}${X.why?`<p>${esc(X.why)}</p>`:''}</div>`;
   if(A.up)h+=`<p class="anm"><b>怎样会变高：</b>${esc(A.up)}</p>`;
   if(A.down)h+=`<p class="anm"><b>怎样会变低：</b>${esc(A.down)}</p>`;
   if(f.certainty)h+=`<p class="anm"><b>这个估计的把握：${esc(f.certainty)}。</b>${esc(f.certWhy)}</p>`;
@@ -1413,13 +1424,25 @@ function fitHtml(p){
   const gate=f.dims.find(d=>/门槛/.test(d.name));
   const tg=f.tags||{};const chips=[...(tg.strengths||[]).map(t=>`<span class="chip g">${esc(t)}</span>`),...(tg.weaknesses||tg.weak||[]).map(t=>`<span class="chip w">${esc(t)}</span>`)].join('');
   let h=`<div class="aibox"><div class="aihd"><b>AI 估计${f.applyAs?' · 按'+esc(f.applyAs):''}</b>${gate?`<span class="gpill ${gateTone(String(gate.level))}">门槛${esc(gate.short||gate.level)}</span>`:''}</div>${f.one?`<p class="aione">${esc(f.one)}</p>`:''}${chips?`<div class="chips">${chips}</div>`:''}${(fits[p.id].would_work||[]).length?`<div class="wwk"><b>要成，这几件事得成立</b><ul>${fits[p.id].would_work.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}</div>`;
-  h+=anHtml(f,fits[p.id].analysis);
+  h+=anHtml(f,fits[p.id].analysis,p);
   h+=`<div class="sec"><h3>六个方面，逐个看</h3><div class="box chartbox">${postRadar(f)}${dimList(f)}</div></div>`;
   if(f.req.length)h+=`<div class="sec"><h3>要求对照</h3>${reqGrid(f)}</div>`;
   h+=`<div class="sec"><div class="box chartbox"><div class="tlw"><h4>时间线</h4>${timeline(p,f)}</div>${matRing(p)}</div></div>`;
   const vh=visHtml(f);if(vh)h+=`<div class="sec"><div class="box chartbox">${vh}</div></div>`;
   const AS=fits[p.id].associate||[];if(AS.length)h+=`<div class="sec"><h3>副教授、副研究员这一档</h3><div class="box">${AS.map(a=>`<div class="lv"><h4>${esc(a.title)}<span class="vd ${a.likelihood==='较高'||a.likelihood==='中等'?'ok':a.likelihood==='不能报'?'no':'na'}">AI 估计 ${esc(a.likelihood)}</span>${a.line?`<span class="vd st">${esc(a.line)}</span>`:''}</h4>${a.published?`<div class="t">公告：${esc(a.published)}</div>`:''}${(a.basis||[]).length?`<ul class="rq">${a.basis.map(b=>`<li>${b.status==='met'?'✓':b.status==='not_met'?'✗':'?'} ${esc(b.item)}：${esc(b.you)}</li>`).join('')}</ul>`:''}${a.why?`<div class="why">${esc(a.why)}</div>`:''}</div>`).join('')}</div></div>`;
   return h;}
+const YOUST={yes:['ok','你去了就能带'],later:['st','要先升职称或满条件'],no:['no','本校带不了心理学博士'],ask:['ask','能不能带，要问']};
+function srcLine(L,checked){const a=(L||[]).filter(x=>x&&x.title).map(x=>safeUrl(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title));return a.length||checked?`<div class="phsrc">${a.length?'来源：'+a.join('、')+'。':''}${checked?`${esc(md(checked))}查`:''}</div>`:'';}
+function linkPill(l){return `<span class="vd ${l==='强'?'st4':l==='部分'?'st3':l==='没有'?'no':'na'}">${({'强':'很近','部分':'能接一部分','弱':'关系不大','没有':'没有交集'})[l]||'还没查清'}</span>`;}
+/* the dean and the doctoral point, as items of the analysis; heads is empty for anyone but roc and on the public page */
+function anExtra(p){const o={good:'',bad:'',why:''};if(!p)return o;const d=pubMode?null:heads[p.id],q=phds[p.id];
+  const it=(tag,t,body)=>`<div class="ani"><b><span class="sv tagp">${tag}</span>${esc(t)}</b>${body}</div>`;
+  
+  if(q&&q.title){const y=YOUST[q.you_state]||YOUST.ask;
+    o[q.good?'good':'bad']+=it('博士点',q.title,`<p>${esc(q.means||'')}</p><details class="anx"><summary>学位点、规定和来源</summary><p>${esc(q.field||'')}</p><p>${esc(q.you||'')}</p>${srcLine(q.sources,q.checked)}</details>`);}
+  o.why=d&&d.both?d.both:q?q.odds||'':'';return o;}
+function phdOvHtml(){const L=posts.filter(p=>active(p)&&!isPd(p)&&phds[p.id]);if(!L.length)return '';const c=k=>L.filter(p=>phds[p.id].state===k);const N=L.filter(p=>phds[p.id].state!=='yes'&&['较高','中等'].includes(aiLevel(p)));
+  return ovCard('哪些单位有博士点',`${L.length} 个还能投的岗位里，${c('yes').length} 个单位有博士点。`,hbars([{label:'有博士点',value:c('yes').length},{label:'只有硕士点',value:c('master').length},{label:'要问',value:c('ask').length}],0)+(N.length&&(pubMode||!headOv)?`<h4 class="ovsub">机会中等以上，但没有心理学博士点</h4>${N.map(p=>`<button class="ovp" data-open="${esc(p.id)}"><span class="ovpn">${esc(p.unit)}</span><span class="ovpl" style="color:${LVC[aiLevel(p)]||'inherit'}">${esc(aiLevel(p))}</span><span class="ovpx">${esc(phds[p.id].field)}</span></button>`).join('')}`:''));}
 function reportHtml(p){const f=fitOf(p);if(!f)return '';let h='';
 
   const parts=[];
@@ -1524,13 +1547,13 @@ function matRing(p){const mt=mats(p);if(!mt.all)return '';const r=30,C=2*Math.PI
 // row icons
 var ICO={letter:'<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.5 4.5 5.5 4 5.5-4"/></svg>',sign:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 11.5c2-4 3-6 4-6s0 4 2 4 1-3 3-3"/><path d="M2 14h12"/></svg>',get:'<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="10" height="12" rx="1.5"/><circle cx="8" cy="7" r="2"/><path d="M5.5 11.5h5"/></svg>',plan:'<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="10" height="12" rx="1.5"/><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"/></svg>',mail:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8 14 2l-3 12-3-5z"/></svg>',web:'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12"/></svg>'};
 function letterN(p){let n=0;for(const x of needOf(p))if(x.kind==='letter'){const m=/(\d+)\s*封/.exec(x.label||'');n+=m?+m[1]:1;}return n;}
-function rowIcons(p){const N=needOf(p),a=apply[p.id]||{},ms=a.method||[];const out=[];const ln=letterN(p);
+function rowIcons(p){const N=needOf(p),a=apply[p.id]||{},ms=a.method||[];const out=[];const ln=letterN(p);const pt=phds[p.id];if(pt)out.push(`<span class="ri ph ${esc(pt.state)}" title="博士点">${pt.state==='ask'?'博士点要问':esc(pt.tag)}</span>`);
   if(ln)out.push(`<span class="ri" title="推荐信">${ICO.letter}${ln}</span>`);
   if(N.some(x=>x.kind==='sign'))out.push(`<span class="ri" title="要签名">${ICO.sign}签</span>`);
   if(N.some(x=>x.kind==='get'))out.push(`<span class="ri" title="要去办的证明">${ICO.get}证</span>`);
   if(planKind(p)==='plan')out.push(`<span class="ri" title="要写计划">${ICO.plan}计划</span>`);
   if(ms.includes('email'))out.push(`<span class="ri" title="发邮件">${ICO.mail}邮件</span>`);else if(ms.includes('system')||ms.includes('qr'))out.push(`<span class="ri" title="网上报名">${ICO.web}网报</span>`);
-  return out.length?`<div class="ris" aria-label="要交的东西">${out.join('')}</div>`:'';}
+  return out.length?`<div class="ris" aria-label="博士点和要交的东西">${out.join('')}</div>`:'';}
 // CV constellation
 function cvConst(){const D=(cv.dimensions||[]).map(d=>({n:d.name,l:d.level,v:lvScore(d.level)??3,r:d.reason}));if(D.length<3)return '';
   const n=D.length,R=90,c=R+86,W=c*2;const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [c+Math.cos(a)*R*v/5,c+Math.sin(a)*R*v/5];};
@@ -1585,6 +1608,7 @@ function ovwHtml(){
   let h=`<section class="ovhead"><p class="ovk">${esc(O.title||'整体分析')}</p><p class="ovm">${esc(O.conclusion||'')}</p>${O.sample?`<p class="ovs">${esc(O.sample.note||'')} ${esc(O.sample.estimate||'')}</p>`:''}</section>`;
   const leg=`<p class="lvleg">${Object.keys(LVC).map(k=>`<span><i style="background:${LVC[k]}"></i>${k}</span>`).join('')}</p>`;
   if(O.levels)h+=ovCard(O.levels.title||'你的整体位置',O.levels.line,hbars(O.levels.data,0,{color:d=>LVC[d.label]}));
+  h+=phdOvHtml();
   if(O.strategy){const G=O.strategy.groups||[];h+=ovCard(O.strategy.title||'怎么分配力气',O.strategy.line,G.map(g=>`<div class="ovg${g.backup?' bk':''}"><div class="ovgh"><b>${esc(g.name)}</b><span>${g.posts.length} 个${g.backup?' · 不计入总数':''}</span></div>${g.why?`<p class="ovgw">${esc(g.why)}</p>`:''}${g.posts.map(x=>`<button class="ovp" data-open="${esc(x.id)}"><span class="ovpn">${esc(x.name)}</span><span class="ovpl" style="color:${LVC[x.level]||'inherit'}">${esc(x.level||'')}</span><span class="ovpx">${esc(x.line||'')}</span></button>`).join('')}</div>`).join('')+((O.strategy.missing||[]).length?`<div class="ovmiss"><b>组合里还缺</b>${O.strategy.missing.map(m=>`<p>${esc(m)}</p>`).join('')}</div>`:''));}
   if(O.calendar){const I=(O.calendar.items||[]).slice();const K={deadline:'截止',send:'寄出',ask:'先问',prepare:'准备',watch:'留意'};h+=ovCard(O.calendar.title||'什么时候寄什么',O.calendar.line,`<div class="ovcal">${I.map(x=>`<div class="ovci k-${esc(x.kind)}"><span class="ovcd">${esc(String(x.date).replace(/^2026-|^2027-/,m=>m==='2027-'?'27年 ':'').replace('-','/'))}</span><span class="ovck">${esc(K[x.kind]||x.kind)}</span><span class="ovct">${esc(x.text)}</span></div>`).join('')}</div>`);}
   if(O.levers)h+=ovCard(O.levers.title||'能抬高最多岗位的事',O.levers.line,(O.levers.items||[]).map(x=>`<div class="ovlv"><div class="ovlvh"><b>${esc(x.title)}</b><span>${x.posts}/${x.of} 个岗位</span></div><span class="hbt"><i style="width:${Math.round(x.posts/(x.of||1)*100)}%"></i></span><p>${esc(x.text)}</p></div>`).join(''));
@@ -1595,7 +1619,7 @@ function ovwHtml(){
   return h;}
 
 // ---------- public snapshot (no personal data; used when the live data can't be read) ----------
-var pubMode=false,ovw=null,assoc=null;
+var pubMode=false,ovw=null,assoc=null,phds={},heads={},headOv=null;
 function useSnap(){let S=null;try{S=JSON.parse(document.getElementById('snap').textContent);}catch(_){}
   if(!S||!Array.isArray(S.posts)){$('net').textContent='暂时读不到岗位数据，请稍后再打开。';renderList();return;}
   pubMode=true;posts=S.posts.slice();marks={};apply={};levels={};fits={};cv=null;meta={lastRun:S.date};
@@ -1619,6 +1643,8 @@ function subscribe(onPosts,onPostsErr,onAll){
   on('meta',db.doc('meta/info'),s=>{meta=s.exists?s.data():{};onMetaChange();render();});
   on('xkpg',db.doc('meta/xkpg'),s=>{xkm=s.exists?s.data():null;if(ui.view==='xk')renderList();});
   on('ovw',db.doc('meta/overview'),s=>{ovw=s.exists?s.data():null;if(ui.view==='all')renderList();});
+  on('phd',db.doc('meta/phd'),s=>{phds=s.exists?(s.data().items||{}):{};render();});
+  
   on('assoc',db.doc('meta/associate'),s=>{assoc=s.exists?s.data():null;if(ui.view==='all')renderList();});
 }
 function sig(){return JSON.stringify([posts.length,posts.map(p=>p.checkedOn+p.deadline+p.status).join(),Object.keys(levels).length,Object.keys(fits).length,Object.keys(apply).length,runKey(meta||{}),cv&&cv.updated]);}
